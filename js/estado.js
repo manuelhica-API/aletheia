@@ -200,6 +200,7 @@ const Estado = {
   esNuevo(registro, app, id) { return Estado.lista(registro, 'nuevo_' + app).includes(id); },
   sinLeer(registro, app) {
     if (app === 'notas') return Notas.nuevas(registro).length;   // hasta que se archivan y se responde la pregunta
+    if (app === 'apuntes') return Estudio.pendientes(registro);   // lecciones por hacer
     return Estado.lista(registro, 'nuevo_' + app).length;
   },
   totalSinLeer(registro) {

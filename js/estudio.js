@@ -338,6 +338,14 @@ const Estudio = {
 
   modeloDisponible(r, b) { return b.lecciones.every(l => Estudio.superada(r, l.id)); },
 
+  // Lecciones que ya se pueden hacer y aún no están superadas (el globo de Apuntes)
+  pendiente(r, b, i) { return Estudio.disponible(r, b, i) && !Estudio.superada(r, b.lecciones[i].id); },
+  pendientes(r) {
+    let n = 0;
+    APUNTES.forEach(b => { if (Estudio.abierto(r, b)) b.lecciones.forEach((l, i) => { if (Estudio.pendiente(r, b, i)) n++; }); });
+    return n;
+  },
+
   hechas(r, b) { return b.lecciones.filter(l => Estudio.superada(r, l.id)).length; },
 
   ganado(r, b) { return r.get('estTope_' + b.id) || 0; },

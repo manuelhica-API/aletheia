@@ -764,7 +764,7 @@ class MovilScene extends Phaser.Scene {
           accion: () => this.mensaje('Se abre más adelante') };
       }
       return { titulo: b.titulo, detalle: Estudio.hechas(r, b) + '/' + b.lecciones.length,
-        nuevo: b.lecciones.some(l => Estado.esNuevo(r, 'apuntes', l.id)),
+        nuevo: b.lecciones.some((l, i) => Estudio.pendiente(r, b, i)),
         accion: () => this.abrir({ tipo: 'bloque', id: b.id }) };
     }), { arriba: TEL.cy + 36 });
     this.txt(TEL.sx + 20, TEL.cy + 36 + APUNTES.length * 46 + 14,
@@ -796,8 +796,8 @@ class MovilScene extends Phaser.Scene {
       if (!Estudio.disponible(r, b, i)) return { titulo: n, detalle: l.cuando || 'Bloqueada', colorDetalle: '#8b93a3', accion: () => this.mensaje(l.cuando ? 'Se abre en la historia' : 'Supera la anterior') };
       const m = Estudio.mejor(r, l.id);
       return { titulo: n, detalle: Estudio.superada(r, l.id) ? '✓ ' + m + '/3' : (m ? m + '/3' : 'Nueva'),
-        colorDetalle: Estudio.superada(r, l.id) ? '#3f6212' : '#b9566f', nuevo: Estado.esNuevo(r, 'apuntes', l.id),
-        accion: () => this.visto('apuntes', l.id) || this.abrir({ tipo: 'leccion', bloque: b.id, i, pag: 0 }) };
+        colorDetalle: Estudio.superada(r, l.id) ? '#3f6212' : '#b9566f', nuevo: !Estudio.superada(r, l.id),
+        accion: () => this.abrir({ tipo: 'leccion', bloque: b.id, i, pag: 0 }) };
     });
     const libre = Estudio.modeloDisponible(r, b);
     filas.push({ titulo: 'Modelo resuelto', detalle: libre ? '' : 'Bloqueado', colorDetalle: libre ? '#385487' : '#8b93a3',
