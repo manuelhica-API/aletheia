@@ -6,6 +6,54 @@
 
 const ALEX_LADO = { ancho: 280, alto: 400, andar: [0, 1, 2, 3], quieto: 4, mirarAtras: 5, deslumbrado: 6, sentado: 7 };
 
+// Bruma de sueño: niebla que se mueve despacio, bordes oscuros y color algo apagado
+const Bruma = {
+  textura(escena) {
+    if (escena.textures.exists('bruma_sueno')) return;
+    const w = 512, h = 256, c = escena.textures.createCanvas('bruma_sueno', w, h), ctx = c.getContext();
+    let semilla = 7;
+    const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 42; i++) {
+      const x = azar() * w, y = 40 + azar() * (h - 80), r = 40 + azar() * 90, a = 0.10 + azar() * 0.16;
+      [x - w, x, x + w].forEach(px => {   // repetida a los lados: se puede poner en bucle sin cortes
+        const g = ctx.createRadialGradient(px, y, 0, px, y, r);
+        g.addColorStop(0, 'rgba(214,216,240,' + a + ')');
+        g.addColorStop(1, 'rgba(214,216,240,0)');
+        ctx.fillStyle = g; ctx.fillRect(px - r, y - r, r * 2, r * 2);
+      });
+    }
+    c.refresh();
+    const v = escena.textures.createCanvas('vineta_sueno', 1280, 720), vc = v.getContext();
+    const g = vc.createRadialGradient(640, 360, 220, 640, 360, 760);
+    g.addColorStop(0, 'rgba(6,7,16,0)');
+    g.addColorStop(1, 'rgba(6,7,16,0.62)');
+    vc.fillStyle = g; vc.fillRect(0, 0, 1280, 720);
+    v.refresh();
+  },
+
+  crear(escena) {
+    Bruma.textura(escena);
+    const capa = (alfa, escala, vel, y) => {
+      const t = escena.add.tileSprite(0, y, 1280 / escala, 720 / escala, 'bruma_sueno').setOrigin(0)
+        .setScale(escala).setScrollFactor(0).setDepth(20).setAlpha(alfa);
+      t.vel = vel;
+      return t;
+    };
+    const capas = [capa(0.55, 2.6, 7, -40), capa(0.35, 1.7, -4, 120)];
+    escena.add.image(0, 0, 'vineta_sueno').setOrigin(0).setScrollFactor(0).setDepth(21);
+    if (escena.brumaUpdate) escena.events.off('update', escena.brumaUpdate);
+    escena.brumaUpdate = (t, d) => capas.forEach((c, i) => {
+      if (!c.active) return;
+      c.tilePositionX += c.vel * d / 1000;
+      c.tilePositionY = Math.sin(t / 4000 + i * 2) * 6;
+    });
+    escena.events.on('update', escena.brumaUpdate);
+    // Color algo apagado (solo con WebGL)
+    const cam = escena.cameras.main;
+    if (cam.postFX) { cam.postFX.clear(); cam.postFX.addColorMatrix().saturate(-0.3, true); }
+  }
+};
+
 const SUENOS = {
   // Sueño 1 (noche del capítulo 0): el pasillo que no se acaba
   pasillo: {
@@ -96,6 +144,7 @@ class SuenoScene extends Phaser.Scene {
     this.animAndar = 'lado-andar-' + genero;
     this.alex = this.add.sprite(s.inicio, s.suelo, this.claveAlex, ALEX_LADO.mirarAtras).setOrigin(0.5, 0.97).setScale(0.82).setDepth(10);
 
+    Bruma.crear(this);
     this.crearInterfaz();
     this.teclas = this.input.keyboard.createCursorKeys();
     this.teclaE = this.input.keyboard.addKey('E');
@@ -470,6 +519,7 @@ class SuenoCuevaScene extends SuenoScene {
     this.camino = CUEVA_SUELO;
     this.limites = [150, 1530];
     this.add.image(0, 0, 'sueno_cueva').setOrigin(0).setDepth(0);
+    Bruma.crear(this);
     this.cameras.main.setBounds(0, 0, 1680, 720);
 
     // Sombras que pasan por la pared del fondo
@@ -543,6 +593,7 @@ class SuenoCuevaScene extends SuenoScene {
     this.camino = EXTERIOR_SUELO;
     this.limites = [220, 1590];
     this.add.image(0, 0, 'sueno_exterior').setOrigin(0).setDepth(0);
+    Bruma.crear(this);
     this.cameras.main.setBounds(0, 0, 1680, 720);
     this.noche = this.add.rectangle(0, 0, 1680, 720, 0x0a0820, 0.45).setOrigin(0).setDepth(3);
     this.amanecer = this.add.graphics().setDepth(4).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
