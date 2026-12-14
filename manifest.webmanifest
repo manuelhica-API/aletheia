@@ -1,0 +1,14 @@
+{
+  "name": "Aletheia",
+  "short_name": "Aletheia",
+  "description": "Un juego de filosofía.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "portada/icono.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "portada/icono_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
