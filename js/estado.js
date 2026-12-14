@@ -1,0 +1,231 @@
+// Estado de la partida: guardado, atributos, Tapadera, notas, objetos y contactos
+
+const CLAVE_GUARDADO = 'conspiracion_partida_v1';
+
+// ---------- Contenidos del móvil ----------
+
+// Fichas del cuaderno (app Notas). Se desbloquean al aprenderlas en el juego.
+const CONCEPTOS = {
+  ontologia: {
+    titulo: 'Ontología', grupo: 'Ramas de la filosofía',
+    texto: 'Parte de la filosofía que estudia el ser: qué es lo que existe y cuáles son sus rasgos fundamentales. Su pregunta de fondo es «¿qué es lo real?».'
+  },
+  epistemologia: {
+    titulo: 'Epistemología', grupo: 'Ramas de la filosofía',
+    texto: 'Teoría del conocimiento. Estudia qué podemos conocer, cómo lo conocemos, con qué criterios distinguimos lo verdadero de lo falso y cuáles son los límites del conocimiento.'
+  },
+  etica: {
+    titulo: 'Ética', grupo: 'Ramas de la filosofía',
+    texto: 'Reflexiona sobre el bien y sobre cómo debemos actuar. Examina los valores y las normas morales y busca razones para justificarlos.'
+  },
+  politica: {
+    titulo: 'Política', grupo: 'Ramas de la filosofía',
+    texto: 'Reflexiona sobre cómo organizar la vida en común: el poder, la justicia, la ley y qué hace legítimo a un gobierno.'
+  },
+  autor_platon: {
+    titulo: 'Platón', grupo: 'Autores',
+    texto: 'Atenas, 427-347 a. C. Discípulo de Sócrates. Distingue entre el mundo sensible, cambiante y engañoso, y el mundo inteligible de las Ideas, eterno y verdadero.'
+  },
+  autor_descartes: {
+    titulo: 'Descartes', grupo: 'Autores',
+    texto: 'Francia, 1596-1650. Padre del racionalismo moderno. Busca un método que dé al conocimiento la misma certeza que tienen las matemáticas.'
+  },
+  autor_nietzsche: {
+    titulo: 'Nietzsche', grupo: 'Autores',
+    texto: 'Alemania, 1844-1900. Crítico radical de la cultura occidental: de la metafísica, de la moral tradicional y de la idea de una verdad absoluta.'
+  },
+  autor_ortega: {
+    titulo: 'Ortega y Gasset', grupo: 'Autores',
+    texto: 'Madrid, 1883-1955. Su filosofía, el raciovitalismo, sitúa la vida de cada persona, siempre en su circunstancia, como la realidad radical.'
+  },
+  duda_metodica: {
+    titulo: 'La duda metódica', grupo: 'Descartes',
+    texto: 'Descartes decide dudar de todo lo que pueda ponerse en duda (los sentidos, los razonamientos, incluso si está despierto) para encontrar una verdad tan segura que sirva de fundamento a todo lo demás.'
+  },
+  cogito: {
+    titulo: 'Pienso, luego existo', grupo: 'Descartes',
+    texto: 'Aunque dude de todo, mientras dudo estoy pensando, y si pienso, existo. Es la primera verdad indudable de Descartes: el «cogito».'
+  },
+  caverna: {
+    titulo: 'La alegoría de la caverna', grupo: 'Platón',
+    texto: 'En La República, Platón imagina unos prisioneros que solo ven sombras y las toman por la realidad. Salir de la caverna representa el paso del mundo sensible al inteligible: la educación como liberación.'
+  },
+  dos_mundos: {
+    titulo: 'Los dos mundos', grupo: 'Platón',
+    texto: 'Dualismo ontológico: Platón duplica la realidad. El mundo sensible, cambiante y aparente, se capta con los sentidos y solo da opinión (doxa). El mundo inteligible de las Ideas, eterno y plenamente real, se capta con la razón y da ciencia (episteme).'
+  },
+  teoria_ideas: {
+    titulo: 'La teoría de las Ideas', grupo: 'Platón',
+    texto: 'Además de las cosas bellas o justas existen la Belleza en sí y la Justicia en sí: las Ideas. No son pensamientos en nuestra cabeza, sino realidades únicas, eternas e inmutables que solo capta la inteligencia. En la cúspide está la Idea de Bien.'
+  },
+  participacion: {
+    titulo: 'Participación e imitación', grupo: 'Platón',
+    texto: 'Las cosas del mundo sensible son copias de las Ideas: participan de ellas y las imitan. Una cosa es bella porque participa de la Idea de Belleza, y por eso podemos decir que lo es.'
+  },
+  linea: {
+    titulo: 'La línea dividida', grupo: 'Platón',
+    texto: 'Platón ordena el conocimiento en cuatro grados. En el mundo sensible, la opinión: imaginación (eikasia), que capta sombras y reflejos, y creencia (pistis), que capta las cosas. En el inteligible, la ciencia: pensamiento discursivo (dianoia), el de las matemáticas, que aún se apoya en figuras, e inteligencia (noesis), que capta las Ideas mismas por la dialéctica.'
+  },
+  doxa_episteme: {
+    titulo: 'Opinión y ciencia', grupo: 'Platón',
+    texto: 'La opinión (doxa) se refiere al mundo sensible: es cambiante y puede ser verdadera o falsa. La ciencia (episteme) se refiere a las Ideas: es universal, necesaria e inmutable, y solo la alcanza la razón.'
+  },
+  reminiscencia: {
+    titulo: 'La reminiscencia', grupo: 'Platón',
+    texto: 'Conocer es recordar (anámnesis). El alma, antes de unirse al cuerpo, contempló las Ideas; al nacer las olvida, y las cosas sensibles le ayudan a recordarlas. En el Menón, Sócrates lleva a un esclavo sin estudios a descubrir cómo duplicar un cuadrado solo haciéndole preguntas.'
+  },
+  idea_bien: {
+    titulo: 'La Idea de Bien', grupo: 'Platón',
+    texto: 'La Idea suprema, en la cúspide del mundo inteligible. Platón la compara con el sol: igual que el sol hace visibles las cosas y les da vida, el Bien hace cognoscibles las Ideas y les da el ser. Quien la conoce está preparado para gobernar, y debe volver a la caverna para liberar a los demás.'
+  },
+  alma_tripartita: {
+    titulo: 'El alma tripartita', grupo: 'Platón',
+    texto: 'En el mito del carro alado (Fedro), el alma es un auriga con dos caballos. El caballo negro es el alma concupiscible (deseos, placer). El blanco es el alma irascible (ánimo, coraje). El auriga es el alma racional, que debe guiar a los dos. Cada parte tiene su virtud: templanza, fortaleza y prudencia.'
+  },
+  justicia_platon: {
+    titulo: 'La justicia', grupo: 'Platón',
+    texto: 'La justicia es la armonía: que cada parte haga lo que le corresponde, con la razón al mando. En el Estado ideal pasa igual: productores (templanza), guardianes (fortaleza) y gobernantes-filósofos (prudencia). El Estado justo es como un alma justa en grande.'
+  },
+  giges: {
+    titulo: 'El anillo de Giges', grupo: 'Platón',
+    texto: 'En la República, Glaucón cuenta la historia de un pastor que encuentra un anillo que le vuelve invisible, y lo usa para hacer lo que quiere. La pregunta: ¿alguien sería justo si nadie pudiera verle? Para Platón, sí: la justicia es buena en sí misma, porque es la salud del alma, no solo por su reputación.'
+  },
+  recuerdo_2: {
+    titulo: 'Recuerdo: la foto de grupo', grupo: 'Recuerdos',
+    texto: 'La azotea llena de gente. Alguien grita: «¡Los de 2.º B, todos juntos!». Yo estoy en esa foto. Pero no consigo ver mi cara.'
+  },
+  comentario_pau: {
+    titulo: 'El comentario en la PAU', grupo: 'Técnicas',
+    texto: 'Tres cuestiones. 1: identificar y explicar las ideas y el problema filosófico del texto (dónde está la idea principal). 2: relacionarlas con la filosofía del autor, enlazando con la 1 y en orden (en Platón: ontología, epistemología, antropología, ética y política, y una conclusión breve con la línea o la caverna). 3: comparar el problema con una corriente de otra época y confrontarlo con un autor de esa época.'
+  },
+  recuerdo_3: {
+    titulo: 'Recuerdo: el examen', grupo: 'Recuerdos',
+    texto: 'Un examen corregido a lápiz, con mi nombre de verdad. Alguien me lo devuelve: «Te has dejado la conclusión. Como siempre». Hace dos años. 2.º B. Marín. Yo estuve aquí.'
+  },
+  recuerdo_1: {
+    titulo: 'Recuerdo: la tiza', grupo: 'Recuerdos',
+    texto: 'Una tiza en mi mano, el mismo cuadrado en el suelo del patio. Alguien detrás de mí dice: «No te lo enseño. Lo recuerdas». No sé cuándo pasó. Pero pasó.'
+  },
+  perspectivismo: {
+    titulo: 'Perspectivismo', grupo: 'Nietzsche',
+    texto: 'Para Nietzsche no hay un punto de vista absoluto desde el que conocer el mundo: todo conocimiento es una interpretación hecha desde una perspectiva vital. «No hay hechos, solo interpretaciones.»'
+  },
+  circunstancia: {
+    titulo: 'Yo soy yo y mi circunstancia', grupo: 'Ortega y Gasset',
+    texto: 'La frase completa, de Meditaciones del Quijote (1914), sigue: «y si no la salvo a ella no me salvo yo». La persona es inseparable de su entorno: vivir es estar en una circunstancia y tener que decidir en ella.'
+  },
+  comentario: {
+    titulo: 'Cómo comentar un texto', grupo: 'Técnicas',
+    texto: 'Un buen comentario identifica el tema del texto y la tesis del autor, explica su estructura y sus conceptos clave y lo relaciona con el conjunto de su pensamiento.'
+  },
+  disertacion: {
+    titulo: 'Cómo construir una disertación', grupo: 'Técnicas',
+    texto: 'Plantea el problema y defiende una tesis; apóyala con argumentos; recoge una objeción y respóndela; termina con una conclusión que retome la tesis. Una disertación de unas 400 palabras sigue este esqueleto.'
+  }
+};
+
+// Objetos de la mochila
+const OBJETOS = {
+  dossier: { nombre: 'Dossier de Marín', texto: 'Fragmentos de los apuntes del profesor. Te lo dio Irene.' },
+  tarjeta: { nombre: 'Tarjeta de acceso', texto: 'Abre las puertas de NEXUS. Y quizá alguna más.' },
+  movil_empresa: { nombre: 'Móvil de empresa', texto: 'Solo para hablar con NEXUS. Por ahora no ha sonado.' },
+  apuntes: { nombre: 'Apuntes de Filosofía', texto: 'Historia de la Filosofía, de M. Higueras y J. M. Jiménez. No recuerdas haberlos traído.' },
+  usb: { nombre: 'USB', texto: 'Herramientas, Platón, Descartes, Nietzsche y Ortega. Y una nota a lápiz.' },
+  lista_clase: { nombre: 'Lista de 2.º B', texto: 'Olvidada en la impresora. Tus futuros compañeros, con una nota a mano: «Carla Méndez, delegada». Y, al final, un nombre añadido a bolígrafo con un número: 214.' },
+  carpeta_b03: { nombre: 'Carpeta B-03', texto: 'La ficha de Tomás como alumno de 2.º B. Una nota de Marín a lápiz: «Vino a espiar y se quedó a aprender. Lástima que se lo llevaran».' },
+  nota_taquilla2: { nombre: 'Segunda nota de la taquilla', texto: '«El que ha visto el sol ya no mira igual las sombras. Cuidado con lo que cuentas.» Misma letra, a lápiz.' },
+  nota_taquilla: { nombre: 'Nota de la taquilla', texto: 'Estaba dentro de tu taquilla. A lápiz, con la misma letra que la nota del USB.' },
+  libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
+};
+
+// Contactos (se añaden al hablar con cada personaje)
+const CONTACTOS = {
+  lucas: { nombre: 'Lucas Ferrer', texto: 'Recursos Humanos de NEXUS. Amable, siempre con prisa.', rel: 'Lucas' },
+  irene: { nombre: 'Irene Solar', texto: 'Jefa de proyecto en NEXUS. Te ha encargado la misión.', rel: 'Irene' },
+  tomas: { nombre: 'Tomás', texto: 'Becario veterano de NEXUS. Sabe más de lo que dice.', rel: 'Tomas' },
+  marcos: { nombre: 'Marcos', texto: 'Técnico de documentos de NEXUS. Te dio tu nueva identidad.' },
+  marin: { nombre: 'Julián Marín', texto: 'Profesor de Historia de la Filosofía de 2.º B. Sabe de ti más de lo que debería.', rel: 'Marin' },
+  carla: { nombre: 'Carla Méndez', texto: 'Delegada de 2.º B. Cree recordarte del año pasado.', rel: 'Carla' },
+  dani: { nombre: 'Dani', texto: 'Compañero de 2.º B. Le encanta reírse de los demás.', rel: 'Dani' }
+};
+
+const ATRIBUTOS = [
+  { id: 'teoria', nombre: 'Teoría', texto: 'Saber qué dice cada autor.' },
+  { id: 'comentario', nombre: 'Comentario', texto: 'Leer e interpretar un texto filosófico.' },
+  { id: 'disertacion', nombre: 'Disertación', texto: 'Construir un argumento propio.' },
+  { id: 'ingenio', nombre: 'Ingenio', texto: 'Resolver los enigmas de la historia.' }
+];
+
+// ---------- Funciones de estado (reciben el registro del juego) ----------
+const Estado = {
+
+  // Guardado en el navegador
+  guardar(registro, escena) {
+    try {
+      localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ escena, datos: registro.getAll(), fecha: Date.now() }));
+    } catch (e) { /* sin almacenamiento disponible: se juega sin guardar */ }
+  },
+
+  cargar() {
+    try { return JSON.parse(localStorage.getItem(CLAVE_GUARDADO)); } catch (e) { return null; }
+  },
+
+  borrar() {
+    try { localStorage.removeItem(CLAVE_GUARDADO); } catch (e) { /* nada */ }
+  },
+
+  // Listas guardadas en el registro
+  lista(registro, clave) { return (registro.get(clave) || []).slice(); },
+
+  quitarDeLista(registro, clave, valor) {
+    registro.set(clave, Estado.lista(registro, clave).filter(v => v !== valor));
+  },
+
+  anadirALista(registro, clave, valor) {
+    const l = Estado.lista(registro, clave);
+    if (l.includes(valor)) return false;
+    l.push(valor);
+    registro.set(clave, l);
+    return true;
+  },
+
+  // Avisos pendientes (se muestran al volver a una escena)
+  avisar(registro, texto) { const l = Estado.lista(registro, 'avisos'); l.push(texto); registro.set('avisos', l); },
+
+  // Atributos: nota de 0 a 10
+  nota(registro, id) { return registro.get('nota_' + id) || 0; },
+
+  sumarNota(registro, id, puntos) {
+    if (puntos <= 0) return;
+    const nueva = Math.min(10, Estado.nota(registro, id) + puntos);
+    registro.set('nota_' + id, Math.round(nueva * 10) / 10);
+    const a = ATRIBUTOS.find(x => x.id === id);
+    Estado.avisar(registro, '+' + String(puntos).replace('.', ',') + ' ' + (a ? a.nombre : id));
+  },
+
+  // Tapadera: de 0 a 100
+  tapadera(registro) { const t = registro.get('tapadera'); return t === undefined ? 80 : t; },
+
+  cambiarTapadera(registro, puntos) {
+    const t = Phaser.Math.Clamp(Estado.tapadera(registro) + puntos, 0, 100);
+    registro.set('tapadera', t);
+    Estado.avisar(registro, 'Tapadera ' + (puntos > 0 ? '+' : '') + puntos);
+  },
+
+  estadoTapadera(t) {
+    if (t >= 70) return 'Sólida';
+    if (t >= 40) return 'En riesgo';
+    return 'Comprometida';
+  },
+
+  // Relación con un personaje, en palabras
+  relacion(registro, contacto) {
+    if (contacto === 'carla' && registro.get('carlaSospecha')) return 'Desconfía de ti';
+    const c = CONTACTOS[contacto];
+    if (!c || !c.rel) return 'Neutral';
+    const r = registro.get('rel' + c.rel) || 0;
+    if (r >= 1) return 'Buena';
+    if (r <= -1) return 'Tensa';
+    return 'Neutral';
+  }
+};

@@ -1,0 +1,36 @@
+SONIDOS REALES (opcional)
+
+El juego ya suena sin nada en esta carpeta: todos los efectos y ambientes se generan solos.
+Si pones aquí un archivo .mp3 con uno de estos nombres exactos, el juego usará ese
+en lugar del generado. No hace falta tocar el código.
+
+Efectos (cortos, sin silencio al principio):
+  paso.mp3              un paso en suelo de baldosa
+  paso_madera.mp3       un paso en suelo de madera (piso de Alex)
+  puerta_abrir.mp3      picaporte y puerta que se abre
+  puerta_cerrar.mp3     puerta que se cierra
+  pomo.mp3              intentar abrir una puerta cerrada con llave
+  taquilla_abrir.mp3    taquilla metálica que se abre
+  taquilla_cerrar.mp3   taquilla metálica que se cierra
+  cajon_abrir.mp3       cajón que se abre
+  cajon_cerrar.mp3      cajón que se cierra
+  armario_abrir.mp3     puertas de armario de madera que se abren
+  armario_cerrar.mp3    puertas de armario que se cierran
+  ascensor.mp3          campanita de ascensor y puertas que se abren
+  corredera.mp3         puertas automáticas de cristal
+  papel.mp3             hojas de papel
+  interruptor.mp3       interruptor de la luz
+  llave.mp3             llave en una cerradura / candado que se abre
+  teclado.mp3           tecleo corto
+  vibrar.mp3            móvil vibrando
+  megafonia.mp3         ding-dong de megafonía
+
+Ambientes (en bucle, muy suaves, de 30 s a 2 min):
+  ambiente_pasillo.mp3       pasillo de instituto con murmullo lejano
+  ambiente_aula.mp3          aula en silencio con algún ruido de sillas
+  ambiente_oficina.mp3       oficina moderna con aire acondicionado
+  ambiente_patio.mp3         patio exterior con pájaros y ciudad lejana
+  ambiente_azotea.mp3        viento en una azotea
+  ambiente_piso.mp3          piso pequeño de día, calle lejana
+  ambiente_noche.mp3         piso de noche, zumbido de nevera
+  ambiente_departamento.mp3  despacho en silencio con un reloj de pared

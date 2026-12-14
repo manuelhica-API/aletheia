@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Aletheia</title>
+  <meta name="description" content="Aletheia: un juego de filosofía para preparar la PAU de Historia de la Filosofía.">
+  <meta property="og:title" content="Aletheia">
+  <meta property="og:description" content="Un juego de filosofía.">
+  <meta property="og:image" content="portada/aletheia_portada_1260x1000.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #111827; }
+  </style>
+  <script src="lib/phaser.min.js"></script>
+</head>
+<body>
+  <script src="js/main.js"></script>
+  <script src="js/tactil.js"></script>
+  <script src="js/sonido.js"></script>
+  <script src="js/mecanismos.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/textos.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/estudio.js"></script>
+  <script src="js/movil.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/piso.js"></script>
+  <script src="js/noche.js"></script>
+  <script src="js/vestibulo.js"></script>
+  <script src="js/sala.js"></script>
+  <script src="js/documentos.js"></script>
+  <script src="js/pasillo.js"></script>
+  <script src="js/aula.js"></script>
+  <script src="js/sombras.js"></script>
+  <script src="js/caverna.js"></script>
+  <script src="js/patio.js"></script>
+  <script src="js/azotea.js"></script>
+  <script src="js/recreo.js"></script>
+  <script src="js/informe.js"></script>
+  <script src="js/sueno.js"></script>
+  <script>
+    // La primera escena de la lista es la que arranca el juego
+    config.scene = [
+      InicioScene, PisoScene, VestibuloScene, SalaScene, DocumentosScene, NocheScene, PasilloScene, AulaScene,
+      PruebaScene, EmparejarScene, ErroresScene, OrdenarScene, VisorScene, CandadoScene, CavernaScene, SombrasScene, PatioScene, CuadradoScene, AzoteaScene, LineaScene, RecreoScene, DepartamentoScene, ComentarioScene, SubrayarScene, ArgumentoScene, SalidaScene, InformeScene, CarroScene, CorreoScene, SuenoScene, SuenoCuevaScene, MovilScene, RotuloScene
+    ];
+    window.game = new Phaser.Game(config);   // global: lo usan los controles táctiles
+  </script>
+</body>
+</html>
