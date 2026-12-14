@@ -42,6 +42,14 @@ const CONCEPTOS = {
     titulo: 'La duda metódica', grupo: 'Descartes',
     texto: 'Descartes decide dudar de todo lo que pueda ponerse en duda (los sentidos, los razonamientos, incluso si está despierto) para encontrar una verdad tan segura que sirva de fundamento a todo lo demás.'
   },
+  sueno_vigilia: {
+    titulo: 'El argumento del sueño', grupo: 'Descartes',
+    texto: 'En la Meditación primera, Descartes advierte que no hay indicios seguros para distinguir la vigilia del sueño: lo que soñamos puede parecer tan real como lo que vivimos despiertos. Por eso ni siquiera puedo estar seguro de lo que percibo ahora mismo.'
+  },
+  cera: {
+    titulo: 'El trozo de cera', grupo: 'Descartes',
+    texto: 'En la Meditación segunda, Descartes acerca un trozo de cera al fuego: cambian su olor, su color, su forma y su sonido, y sin embargo sigue siendo cera. Lo que la cera es no lo captan los sentidos, sino el entendimiento.'
+  },
   metodo: {
     titulo: 'Las cuatro reglas del método', grupo: 'Descartes',
     texto: 'En el Discurso del método (1637), Descartes propone cuatro reglas para no equivocarse. Evidencia: no admitir nada como verdadero si no se conoce con claridad y distinción. Análisis: dividir cada dificultad en tantas partes como sea posible. Síntesis: ir por orden, de lo más simple a lo más complejo. Enumeración: hacer recuentos y revisiones tan completos que no se omita nada.'

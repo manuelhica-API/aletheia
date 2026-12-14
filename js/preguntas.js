@@ -40,6 +40,14 @@ const PREGUNTAS_NOTAS = {
     { p: '¿Para qué duda Descartes de todo?', ops: ['Para encontrar una verdad indudable', 'Para demostrar que nada se puede saber', 'Para no tener que dar explicaciones'] },
     { p: '¿Hasta dónde llega la duda de Descartes?', ops: ['Hasta dudar de estar despierto', 'Solo duda de lo que dicen otros', 'Solo duda de los libros antiguos'] }
   ],
+  sueno_vigilia: [
+    { p: '¿Qué afirma el argumento del sueño?', ops: ['Nada distingue con certeza el sueño de la vigilia', 'Los sueños son siempre más borrosos que la realidad', 'Solo se puede soñar con lo que se ha vivido ese día'] },
+    { p: '¿De qué hace dudar el argumento del sueño?', ops: ['De lo que percibo ahora mismo', 'De las verdades de las matemáticas', 'De la existencia de Dios'] }
+  ],
+  cera: [
+    { p: '¿Qué enseña el ejemplo del trozo de cera?', ops: ['Que la cera se conoce por el entendimiento', 'Que los sentidos captan la esencia de las cosas', 'Que el fuego destruye la naturaleza de la cera'] },
+    { p: 'Al acercar la cera al fuego, ¿qué cambia?', ops: ['Todo lo que captan los sentidos', 'Solo su color, nada más', 'Nada: la cera sigue exactamente igual'] }
+  ],
   metodo: [
     { p: '¿Qué pide la primera regla del método, la evidencia?', ops: ['No aceptar nada sin conocerlo con claridad', 'Dividir cada problema en partes pequeñas', 'Revisarlo todo al final para no olvidar nada'] },
     { p: 'Según la regla de la síntesis, ¿cómo hay que ordenar las ideas?', ops: ['De lo simple a lo complejo', 'De lo complejo a lo más simple', 'Según lo diga la autoridad del maestro'] }
