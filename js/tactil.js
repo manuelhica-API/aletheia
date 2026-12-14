@@ -21,11 +21,23 @@ const Tactil = {
     this.crearJoystick();
     this.crearPantallaCompleta();
     this.crearAvisoGirar();
+    this.vigilarTamano();
     // Después de que Phaser procese el toque (escucha en el canvas), lo leemos aquí
     window.addEventListener('pointerdown', e => this.alPulsar(e));
     window.addEventListener('pointermove', e => this.alMover(e));
     window.addEventListener('pointerup', e => this.alSoltar(e));
     window.addEventListener('pointercancel', () => this.cancelar());
+  },
+
+  // Al girar el móvil (sobre todo con el juego instalado en la pantalla de inicio), el navegador
+  // tarda en dar el tamaño nuevo: se recalcula varias veces para que el juego ocupe toda la pantalla
+  vigilarTamano() {
+    const ajustar = () => [50, 300, 800].forEach(ms => setTimeout(() => { if (window.game && game.scale) game.scale.refresh(); }, ms));
+    window.addEventListener('resize', ajustar);
+    window.addEventListener('orientationchange', ajustar);
+    if (window.visualViewport) visualViewport.addEventListener('resize', ajustar);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) ajustar(); });
+    ajustar();
   },
 
   // ---------- Teclas simuladas (keyCode: 37-40 flechas, 69 E) ----------

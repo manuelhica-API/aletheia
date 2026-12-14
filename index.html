@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aletheia">
+  <link rel="apple-touch-icon" href="portada/icono.png">
   <title>Aletheia</title>
   <meta name="description" content="Aletheia: un juego de filosofía para preparar la PAU de Historia de la Filosofía.">
   <meta property="og:title" content="Aletheia">
   <meta property="og:description" content="Un juego de filosofía.">
   <meta property="og:image" content="portada/aletheia_portada_1260x1000.png">
   <style>
-    html, body { margin: 0; height: 100%; background: #111827; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #111827; }
+    body { position: fixed; inset: 0; }
   </style>
   <script src="lib/phaser.min.js"></script>
 </head>
