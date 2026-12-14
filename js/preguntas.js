@@ -48,6 +48,18 @@ const PREGUNTAS_NOTAS = {
     { p: '¿Qué enseña el ejemplo del trozo de cera?', ops: ['Que la cera se conoce por el entendimiento', 'Que los sentidos captan la esencia de las cosas', 'Que el fuego destruye la naturaleza de la cera'] },
     { p: 'Al acercar la cera al fuego, ¿qué cambia?', ops: ['Todo lo que captan los sentidos', 'Solo su color, nada más', 'Nada: la cera sigue exactamente igual'] }
   ],
+  genio_maligno: [
+    { p: '¿Qué permite poner en duda el genio maligno que no alcanzaba el sueño?', ops: ['Las verdades matemáticas', 'Los colores y los sonidos', 'Lo que veo a lo lejos'] },
+    { p: '¿Qué nivel de la duda metódica es el genio maligno?', ops: ['El tercero, el más radical', 'El primero, el de los sentidos', 'El segundo, el de los sueños'] }
+  ],
+  criterio_verdad: [
+    { p: '¿Cuál es el criterio de verdad que Descartes saca del cogito?', ops: ['La claridad y la distinción', 'El acuerdo de todos los sabios', 'Lo que confirman los sentidos'] },
+    { p: 'Para Descartes, una idea distinta es la que...', ops: ['no se confunde con ninguna otra', 'todos los demás también aceptan', 'se recuerda mejor que las otras'] }
+  ],
+  tres_sustancias: [
+    { p: '¿Cuál es el atributo de la sustancia extensa?', ops: ['La extensión', 'El pensamiento', 'La perfección infinita'] },
+    { p: '¿Por qué Dios garantiza que no me engaño en lo claro y distinto?', ops: ['Porque es perfecto y no engaña', 'Porque lo dicen las Escrituras', 'Porque lo veo con los sentidos'] }
+  ],
   metodo: [
     { p: '¿Qué pide la primera regla del método, la evidencia?', ops: ['No aceptar nada sin conocerlo con claridad', 'Dividir cada problema en partes pequeñas', 'Revisarlo todo al final para no olvidar nada'] },
     { p: 'Según la regla de la síntesis, ¿cómo hay que ordenar las ideas?', ops: ['De lo simple a lo complejo', 'De lo complejo a lo más simple', 'Según lo diga la autoridad del maestro'] }

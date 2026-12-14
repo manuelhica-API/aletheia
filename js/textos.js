@@ -7,6 +7,7 @@
 const TRAD_REP = 'Trad. de C. Eggers Lan';
 const TRAD_FEDON = 'Trad. de C. García Gual';
 const TRAD_DISCURSO = 'Trad. de G. Quintás Alonso';
+const TRAD_MEDITACIONES = 'Trad. de V. Peña';
 
 const TEXTOS = {
   rep_ideas: {
@@ -115,6 +116,46 @@ const TEXTOS = {
       ['Enumeración', 'Cuarta regla: revisarlo todo para no omitir nada.']
     ]
   },
+  desc_med1: {
+    titulo: 'El genio maligno', ref: 'Meditaciones metafísicas, I', trad: TRAD_MEDITACIONES, autor: 'Descartes',
+    frases: [
+      'Todo lo que he admitido hasta el presente como más seguro y verdadero, lo he aprendido de los sentidos o por los sentidos; ahora bien, he experimentado a veces que tales sentidos me engañaban, y es prudente no fiarse nunca por entero de quienes nos han engañado una vez.',
+      '[...]',
+      '¡Cuántas veces no me habrá ocurrido soñar, por la noche, que estaba aquí mismo, vestido, junto al fuego, estando en realidad desnudo y en la cama!',
+      'Pero, pensándolo mejor, recuerdo haber sido engañado, mientras dormía, por ilusiones semejantes.',
+      'Y fijándome en este pensamiento, veo de un modo tan manifiesto que no hay indicios concluyentes ni señales que basten a distinguir con claridad el sueño de la vigilia, que acabo atónito, y mi estupor es tal que casi puede persuadirme de que estoy durmiendo.',
+      '[...]',
+      'Pues, duerma yo o esté despierto, dos más tres serán siempre cinco, y el cuadrado no tendrá más de cuatro lados; no pareciendo posible que verdades tan patentes puedan ser sospechosas de falsedad o incertidumbre alguna.',
+      '[...]',
+      'Así pues, supondré que hay, no un verdadero Dios —que es fuente suprema de verdad—, sino cierto genio maligno, no menos artero y engañador que poderoso, el cual ha usado de toda su industria para engañarme.',
+      'Pensaré que el cielo, el aire, la tierra, los colores, las figuras, los sonidos y las demás cosas exteriores, no son sino ilusiones y ensueños, de los que él se sirve para atrapar mi incredulidad.'
+    ],
+    claves: [
+      ['Falacia de los sentidos', 'Primer nivel de la duda: si los sentidos me engañan a veces, no puedo fiarme del todo de ellos.'],
+      ['Argumento del sueño', 'Segundo nivel: no hay señales seguras para distinguir el sueño de la vigilia. Solo resisten las matemáticas.'],
+      ['Genio maligno', 'Tercer nivel: un ser poderoso podría engañarme incluso cuando sumo dos más tres. La duda se vuelve universal.']
+    ]
+  },
+  desc_med2: {
+    titulo: 'Soy, existo', ref: 'Meditaciones metafísicas, II', trad: TRAD_MEDITACIONES, autor: 'Descartes',
+    frases: [
+      '¿Acaso no soy yo el mismo que duda casi de todo, que entiende, sin embargo, ciertas cosas, que afirma ser ésas solas las verdaderas, que niega todas las demás, que quiere conocer otras, que no quiere ser engañado, que imagina muchas cosas —aun contra su voluntad— y que siente también otras muchas, por mediación de los órganos de su cuerpo?',
+      '¿Hay algo de esto que no sea tan verdadero como es cierto que soy, que existo, aun en el caso de que estuviera siempre dormido, y de que quien me ha dado el ser empleara todas sus fuerzas en burlarme?',
+      '¿Hay alguno de esos atributos que pueda distinguirse de mi pensamiento, o que pueda estimarse separado de sí mismo?',
+      'Pues es de suyo tan evidente que soy yo quien duda, entiende y desea, que no hace falta añadir aquí nada para explicarlo.',
+      'Y también es cierto que tengo la potestad de imaginar: pues aunque pueda ocurrir (como he supuesto más arriba) que las cosas que imagino no sean verdaderas, con todo, ese poder de imaginar no deja de estar realmente en mí, y forma parte de mi pensamiento.',
+      'Por último, también soy yo el mismo que siente, es decir, que recibe y conoce las cosas como a través de los órganos de los sentidos, puesto que, en efecto, veo la luz, oigo el ruido, siento el calor.',
+      'Se me dirá, empero, que esas apariencias son falsas, y que estoy durmiendo.',
+      'Concedo que así sea: de todas formas, es al menos muy cierto que me parece ver, oír, sentir calor, y eso es propiamente lo que en mí se llama sentir, y, así precisamente considerado, no es otra cosa que «pensar».',
+      'Por donde empiezo a conocer qué soy con algo más de claridad y distinción que antes.'
+    ],
+    claves: [
+      ['Soy, existo', 'La primera verdad: aunque esté dormido o me engañe un genio maligno, mientras dudo, existo.'],
+      ['Cosa que piensa', 'Lo que soy: algo que duda, entiende, afirma, niega, quiere, imagina y siente. La res cogitans.'],
+      ['Sentir es pensar', 'Aunque lo sentido sea falso, el acto de parecerme que veo o siento es cierto: es pensamiento.'],
+      ['Claridad y distinción', 'Lo que se presenta así al espíritu es verdadero: el criterio de verdad que sale del cogito.']
+    ]
+  },
   fedon_igual: {
     titulo: 'Lo igual en sí', ref: 'Fedón, 74a-c', trad: TRAD_FEDON,
     frases: [
@@ -150,9 +191,23 @@ const TEXTOS = {
   }
 };
 
-const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas'];
+const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas', 'desc_med1', 'desc_med2'];
 
 // ---------- Preguntas de los puzles de subrayar ----------
+const SUBRAYAR_MED1 = [
+  { p: 'Subraya el primer motivo de duda: los sentidos.', c: [0], pista: 'Es la frase de quienes «nos han engañado una vez».' },
+  { p: '¿Dónde concluye que no puede distinguir el sueño de la vigilia?', c: [4], pista: 'Habla de «indicios concluyentes» y de quedarse atónito.' },
+  { p: '¿Qué verdades resisten al argumento del sueño?', c: [6], pista: 'Despierto o dormido, hay sumas que no cambian.' },
+  { p: '¿Qué hipótesis hace dudar incluso de las matemáticas?', c: [8], pista: 'Un engañador tan poderoso como artero.' }
+];
+
+const SUBRAYAR_MED2 = [
+  { p: '¿Dónde afirma que existe aunque esté dormido o alguien le engañe?', c: [1], pista: '«Soy, existo», aun en el caso de que...' },
+  { p: '¿Qué frase dice que es evidente que es él quien duda, entiende y desea?', c: [3], pista: 'No hace falta añadir nada para explicarlo.' },
+  { p: '¿Dónde dice que sentir, así considerado, es pensar?', c: [7], pista: 'Concede que pueda estar durmiendo, pero...' },
+  { p: 'Subraya la conclusión del fragmento.', c: [8], pista: 'Empieza a conocer qué es.' }
+];
+
 const SUBRAYAR_GEOMETRIA = [
   { p: 'Cuando un geómetra dibuja un cuadrado, ¿en qué está pensando de verdad?', c: [5],
     pista: 'Busca la frase que nombra el cuadrado con mayúscula.' },

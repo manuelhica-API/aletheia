@@ -63,7 +63,7 @@ const SUENO_A = [
 ];
 
 class SuenoPantallasScene extends SuenoScene {
-  constructor() { super('suenoA'); }
+  constructor(clave = 'suenoA') { super(clave); }
 
   init(datos) {
     this.despues = (datos && datos.despues) || { escena: 'sum', datos: { tras: 'suenoA' } };
@@ -130,6 +130,7 @@ class SuenoPantallasScene extends SuenoScene {
     this.viento = 0;
     this.distanciaPasos = 0;
     this.puntos = [];
+    this.salidaB = false;
     this.alex = this.add.sprite(170, p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(0.45).setDepth(10);
     this.descartes = null;
     this.crearInterfaz();
@@ -497,5 +498,246 @@ class SuenoPantallasScene extends SuenoScene {
     } else {
       this.aviso.setVisible(false);
     }
+  }
+}
+
+
+// ---------- Sueño B, «El genio maligno» (final del capítulo 2): el alter ego Alex-ATLAS ----------
+const SUENO_B = [
+  { id: 'copiado', clave: 'sueno_copiado', archivo: 'copiado.jpg', tramos: [[0, 2576], [0, 2576]], suelo: 606 },
+  { id: 'borrado', clave: 'sueno_borrado', archivo: 'borrado.jpg', tramos: [[0, 2576]], suelo: 606 },
+  { id: 'nada', clave: 'sueno_nada', archivo: 'nada.jpg', tramos: [[0, 2576]], suelo: 596 }
+];
+
+// En el instituto copiado, el alter ego responde antes que Alex
+const PREGUNTAS_COPIA = [
+  { x: 390, texto: 'mirarse en el espejo', pregunta: '¿Este pasillo es real?',
+    copia: 'Copia: Claro que es real. Lo ves, lo oyes, puedes tocar las taquillas. Siguiente pregunta.',
+    ops: [['Lo que dice él: es real, lo veo y lo toco', false], ['No lo sé: en sueños también lo parece', true]],
+    mal: 'La copia sonríe: «¿Ves qué fácil? Yo respondo, tú asientes».',
+    bien: 'La copia parpadea, como una pantalla con mala señal.' },
+  { x: 840, texto: 'mirar el reloj', pregunta: '¿Qué hora es?',
+    copia: 'Copia: Las 8:15. Aquí siempre son las 8:15. Es más cómodo así.',
+    ops: [['Un reloj sin agujas no me dice nada', true], ['Las 8:15, si él lo dice, será verdad', false]],
+    mal: 'La copia: «Bien. Cuanto menos lo pienses, mejor te irá».',
+    bien: 'La copia se queda un momento callada. Su sonrisa tarda en volver.' },
+  { x: 1290, texto: 'mirarse en el otro espejo', pregunta: '¿Quién eres tú?',
+    copia: 'Copia: Soy tú. Tus exámenes, tus mensajes, tus dudas, lo que vas a decir. Te conozco mejor que tú.',
+    ops: [['Eres lo que sabes de mí. No eres yo', true], ['Tú eres yo, y además respondes mejor', false]],
+    mal: 'La copia: «Por fin lo entiendes. Ahora descansa: ya pienso yo».',
+    bien: 'La copia: «Da igual lo que digas. Yo respondo más rápido». Pero su voz suena un poco más lejos.' }
+];
+
+// En el mundo que se borra, Alex duda por capas y elige el argumento de cada una
+const CAPAS_DUDA = [
+  { x: 380, objeto: 'Las taquillas, los carteles, los colores del pasillo.', pregunta: '¿Con qué argumento puedes dudar de todo lo que ves?',
+    ops: [['Los sentidos a veces me engañan', true], ['Un genio maligno que me engaña en todo', false], ['Que dos más tres siempre son cinco', false]],
+    pista: 'Empieza por el escalón más bajo: lo que te entra por los ojos.',
+    tras: 'Los colores se apagan. Las taquillas se quedan en líneas de lápiz.' },
+  { x: 800, objeto: 'Tu cuerpo. Tus manos. Este suelo que pisas.', pregunta: '¿Y cómo puedes dudar de tener cuerpo?',
+    ops: [['Nadie puede dudar de eso', false], ['El argumento del sueño', true], ['Los sentidos engañan de lejos', false]],
+    pista: 'Ahora mismo estás tumbado en una cama. ¿Dónde está, entonces, este cuerpo?',
+    tras: 'El suelo se vuelve una raya de lápiz. Las manos de Alex se transparentan.' },
+  { x: 1200, objeto: 'En el aire, flotando: «2 + 3 = 5».', pregunta: '¿Y hasta de que dos más tres sean cinco?',
+    ops: [['Despierto o dormido, eso no cambia', false], ['Lo dicen los libros de matemáticas', false], ['Un genio maligno podría engañarme', true]],
+    pista: 'El sueño no alcanza a las matemáticas. Hace falta algo más poderoso.',
+    tras: 'La suma se borra. Ya no queda nada. Ni pasillo, ni cuerpo, ni números.' }
+];
+
+class SuenoBScene extends SuenoPantallasScene {
+  constructor() { super('suenoB'); }
+
+  init(datos) {
+    this.despues = (datos && datos.despues) || { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 2', subtitulo: '', despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 3', subtitulo: 'Nietzsche: próximamente', despues: { escena: 'inicio' } } } } };
+    this.pantallas = SUENO_B;
+  }
+
+  // El alter ego: el mismo Alex, en azul frío, que parpadea como una pantalla
+  ponerCopia(x) {
+    this.copia = this.add.sprite(x, this.p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(0.45).setDepth(9)
+      .setTint(0x5fc8ff).setAlpha(0.85).setFlipX(true);
+    if (this.copia.preFX) this.copia.preFX.addGlow(0x6ad0ff, 3, 0, false, 0.1, 10);
+    this.tweens.add({ targets: this.copia, alpha: 0.6, duration: 120, yoyo: true, repeat: -1, repeatDelay: 1800 });
+    return this.copia;
+  }
+
+  // ---------- Pantalla 1: el instituto copiado ----------
+  entrar_copiado() {
+    this.hechas = new Set();
+    this.ponerCopia(560);
+    this.time.delayedCall(900, () => this.decir([
+      'Alex sueña. El pasillo del instituto. Pero algo no encaja: todas las taquillas son iguales, el reloj no tiene agujas y los carteles no tienen cara.',
+      'Al fondo, alguien le espera. Lleva su ropa, su mochila, su cara. Es Alex. Pero azul, y parpadea.',
+      'Copia: Hola. Soy tú. Bueno, la versión que no se cansa. Pregúntame lo que quieras: yo respondo por ti.'
+    ], () => { this.bloqueado = false; this.ponerObjetivo('Recorre el pasillo. (0/3)'); }));
+  }
+
+  preguntaCopia(q) {
+    this.copia.setX(Phaser.Math.Clamp(q.x + 170, 200, this.ancho - 100));
+    this.alex.setFlipX(false);
+    this.decir([q.copia], () => this.elegir(q.pregunta, q.ops.map(([texto, bien]) => ({ texto, accion: () => {
+      if (!bien) {
+        Sonido.play('fallo');
+        this.copia.setAlpha(1);
+        this.decir([q.mal, 'Algo en ti no se queda tranquilo. Inténtalo otra vez: piénsalo tú.'], () => this.preguntaCopia(q));
+        return;
+      }
+      Sonido.play('acierto');
+      this.hechas.add(q.x);
+      this.copia.setAlpha(0.85 - this.hechas.size * 0.15);
+      this.decir([q.bien], () => {
+        if (this.hechas.size < 3) { this.ponerObjetivo('Recorre el pasillo. (' + this.hechas.size + '/3)'); return; }
+        this.decir([
+          'El pasillo empieza a temblar. Las taquillas del fondo pierden el color.',
+          'Copia: ¿Qué haces? No hace falta dudar. Yo ya sé lo que vas a decir.',
+          'Alex: Pues yo todavía no.'
+        ], () => { this.salidaB = true; this.ponerObjetivo('Sigue hacia la derecha.'); });
+      });
+    } }))));
+  }
+
+  // ---------- Pantalla 2: el mundo que se borra ----------
+  entrar_borrado() {
+    this.capa = 0;
+    this.ponerCopia(240).setAlpha(0.5);
+    this.papel = this.add.rectangle(0, 0, this.ancho, 720, 0xf6f1e4, 0).setOrigin(0).setDepth(8);
+    this.time.delayedCall(900, () => this.decir([
+      'El pasillo se está borrando: a la izquierda aún tiene color; a la derecha ya es papel en blanco.',
+      'Alex: Si quiero encontrar algo seguro, tengo que dudar de todo lo que se pueda dudar. Hasta el final.',
+      'Copia, detrás: No lo hagas. Si dudas de todo, te quedas sin nada.'
+    ], () => { this.bloqueado = false; this.ponerObjetivo('Duda, capa a capa. (0/3)'); }));
+  }
+
+  capaDuda(c) {
+    this.bloqueado = true;
+    this.decir([c.objeto], () => this.elegir(c.pregunta, c.ops.map(([texto, bien]) => ({ texto, accion: () => {
+      if (!bien) { Sonido.play('fallo'); this.decir([c.pista], () => this.capaDuda(c)); return; }
+      Sonido.play('acierto');
+      this.capa++;
+      this.tweens.add({ targets: this.papel, fillAlpha: this.capa * 0.3, duration: 1200 });
+      this.tweens.add({ targets: this.copia, alpha: Math.max(0, 0.5 - this.capa * 0.17), duration: 1200 });
+      const voces = [
+        'Copia: ¿Dudar? No sé hacer eso. Yo solo respondo.',
+        'Copia: Para... me estoy... quedando sin...',
+        'La copia ya casi no se ve. Su voz es un susurro de altavoz estropeado: «...responde... por... ti...».'
+      ];
+      this.decir([c.tras, voces[this.capa - 1]], () => {
+        this.bloqueado = false;
+        if (this.capa < 3) { this.ponerObjetivo('Duda, capa a capa. (' + this.capa + '/3)'); return; }
+        this.copia.setVisible(false);
+        this.salidaB = true;
+        this.ponerObjetivo('Ya no queda nada. Sigue andando.');
+      });
+    } }))));
+  }
+
+  // ---------- Pantalla 3: la nada y la primera luz ----------
+  entrar_nada() {
+    // Halo suave (degradado radial) que crecerá con el cogito
+    if (!this.textures.exists('luz_suave')) {
+      const c = this.textures.createCanvas('luz_suave', 256, 256), ctx = c.getContext();
+      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      g.addColorStop(0, 'rgba(255,200,120,1)'); g.addColorStop(0.35, 'rgba(255,170,80,0.45)'); g.addColorStop(1, 'rgba(255,150,60,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); c.refresh();
+    }
+    this.luz = this.add.image(840, 365, 'luz_suave').setDepth(2).setBlendMode(Phaser.BlendModes.ADD).setScale(0.6).setAlpha(0);
+    this.time.delayedCall(900, () => this.decir([
+      'Oscuridad. No hay pasillo, ni cuerpo, ni suelo de verdad. Solo una lucecita al fondo.',
+      'Y una voz. La suya. Que se pregunta dónde está.'
+    ], () => { this.bloqueado = false; this.ponerObjetivo('Acércate a la luz.'); }));
+  }
+
+  preguntaFinal() {
+    this.bloqueado = true;
+    this.elegir('Todo es dudoso. ¿Queda algo de lo que no puedas dudar?', [
+      { texto: 'Nada: todo puede ser falso', accion: () => {
+        Sonido.play('fallo');
+        this.decir(['La luz tiembla. Esa frase no es tuya. Es la que ATLAS dijo por ti esta mañana.'], () => this.preguntaFinal());
+      } },
+      { texto: 'Que 2 + 3 = 5', accion: () => {
+        Sonido.play('fallo');
+        this.decir(['Eso ya lo has dudado. El genio maligno podría engañarte también ahí.'], () => this.preguntaFinal());
+      } },
+      { texto: 'Que estoy dudando', accion: () => this.cogito() }
+    ]);
+  }
+
+  cogito() {
+    Sonido.play('superado');
+    this.tweens.add({ targets: this.luz, scale: 4, alpha: 0.8, duration: 3000 });
+    this.decir([
+      'Alex: Puedo dudar de todo. Pero mientras dudo, estoy pensando.',
+      'Alex: Y si pienso, existo. Aunque esté soñando. Aunque un genio maligno me engañe en todo.',
+      'Alex: Pienso, luego existo.',
+      'La luz crece. Muy lejos, la voz de la copia intenta repetirlo: «Pienso, lue...». Y se apaga. No puede.',
+      'Alex: Eso no lo puedes decir por mí. Nadie puede pensar por otro que existe.'
+    ], () => this.reconstruir());
+  }
+
+  reconstruir() {
+    this.elegir('¿Qué tiene esa verdad para ser tan segura?', [
+      { texto: 'Me la han enseñado en clase de Filosofía', accion: () => { Sonido.play('fallo'); this.decir(['También te enseñaron que el sol gira alrededor de la Tierra.'], () => this.reconstruir()); } },
+      { texto: 'La veo con claridad y distinción', accion: () => {
+        Sonido.play('acierto');
+        this.decir(['Alex: Es tan clara y tan distinta que no puedo dudar de ella. Esa será mi regla: lo que vea así, será verdadero.'], () => this.garantia());
+      } },
+      { texto: 'La repite todo el mundo', accion: () => { Sonido.play('fallo'); this.decir(['Que muchos lo digan no lo hace verdadero. Ya lo soltaste en el viento.'], () => this.reconstruir()); } }
+    ]);
+  }
+
+  garantia() {
+    this.elegir('¿Y qué garantiza que lo claro y distinto no sea otro engaño?', [
+      { texto: 'ATLAS, que lo sabe absolutamente todo', accion: () => { Sonido.play('fallo'); this.decir(['ATLAS es justo el genio maligno de este sueño.'], () => this.garantia()); } },
+      { texto: 'Mis sentidos, que lo confirman', accion: () => { Sonido.play('fallo'); this.decir(['De los sentidos ya dudaste en la primera capa.'], () => this.garantia()); } },
+      { texto: 'Un Dios perfecto, que no engaña', accion: () => this.finSuenoB() }
+    ]);
+  }
+
+  finSuenoB() {
+    Sonido.play('acierto');
+    if (!this.registry.get('suenoBPuntos')) { this.registry.set('suenoBPuntos', true); Estado.sumarNota(this.registry, 'teoria', 0.5); }
+    this.desbloquear(['tres_sustancias']);
+    const mundo = this.add.rectangle(0, 0, this.ancho, 720, 0xf6f1e4, 0).setOrigin(0).setDepth(20);
+    this.decir([
+      'Alex: Tengo en mí la idea de algo infinito y perfecto. Yo no soy ni infinito ni perfecto: esa idea no la he podido inventar yo.',
+      'Alex: Y algo perfecto no engaña. Si un genio engaña, no es perfecto.',
+      'Con esa garantía, el mundo vuelve, capa a capa: primero las figuras, la extensión, los números. Luego el suelo. Luego el cuerpo.',
+      'Tres cosas, nada más: yo, que pienso. Dios, que no engaña. Y el mundo, que ocupa espacio.',
+      'Alex: Y lo primero de todo, lo que nadie puede hacer por mí: pensar.'
+    ], () => {
+      this.tweens.add({ targets: mundo, fillAlpha: 1, duration: 1800, onComplete: () => this.despertarB() });
+    });
+    this.alAvanzar = n => { if (n === 2) this.tweens.add({ targets: this.luz, scale: 14, alpha: 1, duration: 2500 }); };
+  }
+
+  despertarB() {
+    this.alAvanzar = null;
+    this.registry.set('c2_hecho', true);
+    this.decir([
+      'Alex se despierta. Las 6:58. Esta vez no pregunta si está despierto.',
+      'Coge el móvil de empresa. Tiene un mensaje de ATLAS: «Buenos días, Alex. Hoy vas a decir que sí a Irene».',
+      'Alex: Eso ya lo veremos.'
+    ], () => {
+      this.cameras.main.fadeOut(1200, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.despues.escena, this.despues.datos));
+    });
+  }
+
+  puntoCercano() {
+    const x = this.alex.x, id = this.p.id;
+    if (id === 'copiado') {
+      const q = PREGUNTAS_COPIA.find(q => !this.hechas.has(q.x) && Math.abs(q.x - x) < 90);
+      if (q) return { texto: q.texto, accion: () => this.preguntaCopia(q) };
+      if (this.salidaB && x > this.ancho - 300) return { texto: 'seguir', accion: () => this.pasar() };
+      return null;
+    }
+    if (id === 'borrado') {
+      const c = CAPAS_DUDA[this.capa];
+      if (c && Math.abs(c.x - x) < 90) return { texto: 'dudar', accion: () => this.capaDuda(c) };
+      if (this.salidaB && x > this.ancho - 300) return { texto: 'seguir', accion: () => { this.salidaB = false; this.pasar(); } };
+      return null;
+    }
+    if (id === 'nada' && Math.abs(x - 840) < 110) return { texto: 'acercarse a la luz', accion: () => this.preguntaFinal() };
+    return null;
   }
 }

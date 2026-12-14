@@ -295,7 +295,7 @@ class LaboratorioScene extends EscenaJugable {
 
   salir() {
     if (this.paso() < 6) { this.decir(['Elena: ¿Dónde vas? La práctica no ha terminado.']); return; }
-    this.irA('rotulo', { titulo: 'Capítulo 2', subtitulo: 'Continuará...', despues: { escena: 'inicio' } });
+    this.irA('rotulo', { titulo: 'Recreo', subtitulo: '', despues: { escena: 'cafeteria' } });
   }
 }
 
