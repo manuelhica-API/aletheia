@@ -42,6 +42,10 @@ const CONCEPTOS = {
     titulo: 'La duda metódica', grupo: 'Descartes',
     texto: 'Descartes decide dudar de todo lo que pueda ponerse en duda (los sentidos, los razonamientos, incluso si está despierto) para encontrar una verdad tan segura que sirva de fundamento a todo lo demás.'
   },
+  metodo: {
+    titulo: 'Las cuatro reglas del método', grupo: 'Descartes',
+    texto: 'En el Discurso del método (1637), Descartes propone cuatro reglas para no equivocarse. Evidencia: no admitir nada como verdadero si no se conoce con claridad y distinción. Análisis: dividir cada dificultad en tantas partes como sea posible. Síntesis: ir por orden, de lo más simple a lo más complejo. Enumeración: hacer recuentos y revisiones tan completos que no se omita nada.'
+  },
   cogito: {
     titulo: 'Pienso, luego existo', grupo: 'Descartes',
     texto: 'Aunque dude de todo, mientras dudo estoy pensando, y si pienso, existo. Es la primera verdad indudable de Descartes: el «cogito».'
@@ -136,6 +140,7 @@ const OBJETOS = {
   nota_taquilla2: { nombre: 'Segunda nota de la taquilla', texto: '«El que ha visto el sol ya no mira igual las sombras. Cuidado con lo que cuentas.» Misma letra, a lápiz.' },
   nota_taquilla: { nombre: 'Nota de la taquilla', texto: 'Estaba dentro de tu taquilla. A lápiz, con la misma letra que la nota del USB.' },
   foto_recepcion: { nombre: 'Foto de la pantalla de Lucas', texto: 'La hoja de becarios de ATLAS. Junto a tu nombre: «Perfil manejable. Sin vínculos con el centro». En otra pestaña, el piloto de 2.º B: el profesor J. Marín «no colabora» y el consentimiento de las familias está pendiente.' },
+  vidrio_cobalto: { nombre: 'Vidrio de cobalto', texto: 'Un cristal azul del laboratorio. Absorbe el amarillo del sodio y deja ver lo que había detrás.' },
   libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
 };
 
@@ -147,6 +152,7 @@ const CONTACTOS = {
   marcos: { nombre: 'Marcos', texto: 'Técnico de documentos de NEXUS. Te dio tu nueva identidad.' },
   marin: { nombre: 'Julián Marín', texto: 'Profesor de Historia de la Filosofía de 2.º B. Sabe de ti más de lo que debería.', rel: 'Marin' },
   carla: { nombre: 'Carla Méndez', texto: 'Delegada de 2.º B. Cree recordarte del año pasado.', rel: 'Carla' },
+  elena: { nombre: 'Elena Robles', texto: 'Profesora de Física y Química. En su laboratorio no se le pregunta nada a ATLAS.', rel: 'Elena' },
   dani: { nombre: 'Dani', texto: 'Compañero de 2.º B. Le encanta reírse de los demás.', rel: 'Dani' }
 };
 

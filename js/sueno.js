@@ -449,7 +449,7 @@ class SuenoCuevaScene extends SuenoScene {
   constructor() { super('suenoCueva'); }
 
   init(datos) {
-    this.despues = (datos && datos.despues) || { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 1', subtitulo: 'Capítulo 2 · Descartes: próximamente' } };
+    this.despues = (datos && datos.despues) || { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 1', subtitulo: '', despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 2', subtitulo: 'Descartes · El genio maligno', despues: { escena: 'laboratorio' } } } } };
   }
 
   preload() {

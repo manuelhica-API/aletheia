@@ -6,6 +6,7 @@
 
 const TRAD_REP = 'Trad. de C. Eggers Lan';
 const TRAD_FEDON = 'Trad. de C. García Gual';
+const TRAD_DISCURSO = 'Trad. de G. Quintás Alonso';
 
 const TEXTOS = {
   rep_ideas: {
@@ -95,6 +96,25 @@ const TEXTOS = {
       ['Las cuatro afecciones', 'Inteligencia, pensamiento discursivo, creencia y conjetura: de más a menos verdad y claridad.']
     ]
   },
+  desc_reglas: {
+    titulo: 'Las cuatro reglas', ref: 'Discurso del método, II', trad: TRAD_DISCURSO, autor: 'Descartes',
+    frases: [
+      'Todo esto fue la causa por la que pensaba que era preciso indagar otro método que, asimilando las ventajas de estos tres, estuviera exento de sus defectos.',
+      'Y como la multiplicidad de leyes frecuentemente sirve para los vicios de tal forma que un Estado está mejor regido cuando no existen más que unas pocas leyes que son minuciosamente observadas, de la misma forma, en lugar del gran número de preceptos del cual está compuesta la lógica, estimé que tendría suficiente con los cuatro siguientes con tal de que tomase la firme y constante resolución de no incumplir ni una sola vez su observancia.',
+      'El primero consistía en no admitir cosa alguna como verdadera si no se la había conocido evidentemente como tal.',
+      'Es decir, con todo cuidado debía evitar la precipitación y la prevención, admitiendo exclusivamente en mis juicios aquello que se presentara tan clara y distintamente a mi espíritu que no tuviera motivo alguno para ponerlo en duda.',
+      'El segundo exigía que dividiese cada una de las dificultades a examinar en tantas parcelas como fuera posible y necesario para resolverlas más fácilmente.',
+      'El tercero requería conducir por orden mis reflexiones comenzando por los objetos más simples y más fácilmente cognoscibles, para ascender poco a poco, gradualmente, hasta el conocimiento de los más complejos, suponiendo inclusive un orden entre aquellos que no se preceden naturalmente los unos a los otros.',
+      'Según el último de estos preceptos debería realizar recuentos tan completos y revisiones tan amplias que pudiese estar seguro de no omitir nada.'
+    ],
+    claves: [
+      ['Evidencia', 'Primera regla: solo es verdadero lo que se presenta clara y distintamente, sin motivo para dudar.'],
+      ['Precipitación y prevención', 'Los dos errores que evita la evidencia: juzgar con prisa y juzgar con prejuicios.'],
+      ['Análisis', 'Segunda regla: dividir cada dificultad en partes simples.'],
+      ['Síntesis', 'Tercera regla: ir por orden, de lo más simple a lo más complejo.'],
+      ['Enumeración', 'Cuarta regla: revisarlo todo para no omitir nada.']
+    ]
+  },
   fedon_igual: {
     titulo: 'Lo igual en sí', ref: 'Fedón, 74a-c', trad: TRAD_FEDON,
     frases: [
@@ -130,7 +150,7 @@ const TEXTOS = {
   }
 };
 
-const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar'];
+const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas'];
 
 // ---------- Preguntas de los puzles de subrayar ----------
 const SUBRAYAR_GEOMETRIA = [

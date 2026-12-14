@@ -40,6 +40,10 @@ const PREGUNTAS_NOTAS = {
     { p: '¿Para qué duda Descartes de todo?', ops: ['Para encontrar una verdad indudable', 'Para demostrar que nada se puede saber', 'Para no tener que dar explicaciones'] },
     { p: '¿Hasta dónde llega la duda de Descartes?', ops: ['Hasta dudar de estar despierto', 'Solo duda de lo que dicen otros', 'Solo duda de los libros antiguos'] }
   ],
+  metodo: [
+    { p: '¿Qué pide la primera regla del método, la evidencia?', ops: ['No aceptar nada sin conocerlo con claridad', 'Dividir cada problema en partes pequeñas', 'Revisarlo todo al final para no olvidar nada'] },
+    { p: 'Según la regla de la síntesis, ¿cómo hay que ordenar las ideas?', ops: ['De lo simple a lo complejo', 'De lo complejo a lo más simple', 'Según lo diga la autoridad del maestro'] }
+  ],
   cogito: [
     { p: '¿Por qué el «cogito» es indudable?', ops: ['Dudar ya es pensar, y pensar es existir', 'Porque lo confirman a la vez todos los sentidos', 'Porque así lo enseña la tradición filosófica'] },
     { p: '¿Qué lugar ocupa el «cogito» en Descartes?', ops: ['La primera verdad indudable', 'La última conclusión de su moral', 'Una duda que nunca llega a resolver'] }

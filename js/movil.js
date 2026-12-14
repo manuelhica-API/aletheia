@@ -499,9 +499,15 @@ class MovilScene extends Phaser.Scene {
         fontSize: '15px', color: '#4c566c', wordWrap: { width: TEL.sw - 40 }, lineSpacing: 5 });
       return;
     }
-    this.etiquetaGrupo(TEL.cy + 12, 'Platón');
-    this.lista(ids.map(id => ({ titulo: TEXTOS[id].titulo, detalle: TEXTOS[id].ref.split(',')[0], nuevo: Estado.esNuevo(this.registry, 'textos', id),
-      accion: () => { this.visto('textos', id); this.abrir({ tipo: 'texto', id, pag: 0 }); } })), { arriba: TEL.cy + 36, visibles: 7 });
+    // Cada texto lleva su autor en el detalle
+    const filas = [];
+    ids.forEach(id => {
+      const t = TEXTOS[id], autor = t.autor || 'Platón';
+      filas.push({ titulo: t.titulo, detalle: autor + ' · ' + t.ref.split(',')[0].replace('República', 'Rep.').replace('Discurso del método', 'Discurso'),
+        nuevo: Estado.esNuevo(this.registry, 'textos', id),
+        accion: () => { this.visto('textos', id); this.abrir({ tipo: 'texto', id, pag: 0 }); } });
+    });
+    this.lista(filas, { arriba: TEL.cy + 14, visibles: 8 });
   }
 
   // Divide un texto en páginas que caben en la pantalla; la última, las claves

@@ -520,7 +520,8 @@ class RotuloScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     // Si hay escena siguiente, se continúa con E
-    this.siguiente = datos.siguiente || null;
+    this.despues = datos.despues || null;
+    this.siguiente = datos.siguiente || (this.despues && this.despues.escena) || null;
     this.saliendo = false;
     this.teclaE = this.input.keyboard.addKey('E');
     if (this.siguiente) {
@@ -534,7 +535,9 @@ class RotuloScene extends Phaser.Scene {
     if (this.siguiente && !this.saliendo && Phaser.Input.Keyboard.JustDown(this.teclaE)) {
       this.saliendo = true;
       this.cameras.main.fadeOut(500);
-      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.siguiente));
+      this.cameras.main.once('camerafadeoutcomplete', () => this.despues
+        ? this.scene.start(this.despues.escena, this.despues.datos || {})
+        : this.scene.start(this.siguiente));
     }
   }
 }

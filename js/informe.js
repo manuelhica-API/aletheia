@@ -207,7 +207,7 @@ class InformeScene extends PisoScene {
       return;
     }
     this.decir(['Alex apaga la luz. Esta vez se duerme enseguida.'], () =>
-      this.irA('suenoCueva', { despues: { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 1', subtitulo: 'Capítulo 2 · Descartes: próximamente' } } }));
+      this.irA('suenoCueva', { despues: { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 1', subtitulo: '', despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 2', subtitulo: 'Descartes · El genio maligno', despues: { escena: 'laboratorio' } } } } } }));
   }
 }
 
