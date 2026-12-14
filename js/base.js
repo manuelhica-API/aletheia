@@ -254,6 +254,12 @@ class EscenaJugable extends Phaser.Scene {
     this.cameras.main.startFollow(this.alex, true, 0.12, 0.12);
   }
 
+  // Recorta un trozo del fondo y lo pone por delante de quien pase por detrás (marquesinas, árboles, farolas...)
+  // baseY: la línea del suelo del objeto; quien tenga los pies por encima queda tapado
+  capaDelante(x, y, w, h, baseY) {
+    return this.add.image(0, 0, this.claveFondo).setOrigin(0).setCrop(x, y, w, h).setDepth(baseY);
+  }
+
   anadirNPC(clave, x, y, dir = 'abajo') {
     const npc = this.add.sprite(x, y, clave, fotogramaQuieto(dir)).setOrigin(0.5, 0.93).setDepth(y);
     npc.clave = clave;

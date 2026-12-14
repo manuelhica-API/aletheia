@@ -78,16 +78,23 @@ class CalleScene extends EscenaJugable {
     const r = this.registry;
     this.zonas.push(new Phaser.Geom.Rectangle(0, 600, 2560, 375), new Phaser.Geom.Rectangle(1960, 540, 220, 70));
     [
-      [320, 660, 360, 250],   // marquesina
-      [270, 690, 24, 240],    // poste de la parada
-      [735, 790, 215, 120],   // banco
-      [995, 800, 60, 100],    // papelera
-      [1095, 880, 40, 70],    // farola
-      [80, 800, 130, 90],     // naranjo 1
-      [1600, 800, 120, 90],   // naranjo 2
-      [1800, 560, 30, 60],    // señal
+      [320, 880, 360, 40],    // base de la marquesina (por detrás se puede pasar)
+      [270, 900, 24, 30],     // poste de la parada
+      [735, 860, 215, 50],    // banco
+      [995, 860, 60, 40],     // papelera
+      [1095, 915, 40, 35],    // farola
+      [110, 845, 70, 45],     // tronco del naranjo 1
+      [1630, 845, 70, 45],    // tronco del naranjo 2
+      [1800, 590, 30, 30],    // señal
       [1830, 860, 730, 120]   // jardinera
     ].forEach(([x, y, w, h]) => this.bloqueos.push(new Phaser.Geom.Rectangle(x, y, w, h)));
+    // Lo que tapa a Alex cuando pasa por detrás
+    this.capaDelante(305, 645, 385, 285, 915).setAlpha(0.6);    // marquesina de cristal: se ve a través
+    this.capaDelante(255, 670, 50, 270, 925);     // poste de la parada
+    this.capaDelante(0, 520, 265, 370, 885);      // naranjo 1
+    this.capaDelante(1530, 520, 265, 370, 885);   // naranjo 2
+    this.capaDelante(1080, 615, 75, 340, 948);    // farola
+    this.capaDelante(725, 780, 235, 130, 905);    // banco
 
     this.dibujarCartelAtlas();
     this.dibujarParada();
@@ -178,7 +185,7 @@ class CalleScene extends EscenaJugable {
 
 // ---------- El salón de actos (SUM): la presentación de ATLAS ----------
 const SUM = {
-  puerta: [1280, 1180],
+  puerta: [1280, 1000],
   asiento: [1480, 800],
   pantalla: { x: 1090, y: 216, w: 380, h: 194 }
 };
@@ -206,7 +213,8 @@ class SumScene extends EscenaJugable {
       [1845, 370, 90, 230],     // altavoz derecho
       [1230, 640, 90, 130],     // proyector
       [480, 740, 640, 400],     // sillas de la izquierda
-      [1520, 740, 600, 400]     // sillas de la derecha (menos el asiento del pasillo)
+      [1520, 740, 600, 400],    // sillas de la derecha (menos el asiento del pasillo)
+      [1150, 1040, 270, 200]    // la puerta
     ].forEach(([x, y, w, h]) => this.bloqueos.push(new Phaser.Geom.Rectangle(x, y, w, h)));
 
     // Rótulo sobre la puerta
@@ -229,11 +237,11 @@ class SumScene extends EscenaJugable {
       this.anadirNPC('alumno', 1720, 900, 'arriba');
       this.anadirNPC('alumna', 596, 1000, 'arriba');
       this.anadirNPC('alumno', 1880, 1000, 'arriba');
-      this.marin = this.anadirNPC('marin', 1170, 1170, 'arriba');
+      this.marin = this.anadirNPC('marin', 1470, 1180, 'arriba');
       this.elena = this.anadirNPC('elena', 2220, 960, 'izquierda');
       this.irene = this.anadirNPC('irene', 950, 560, 'abajo');
       this.lucas = this.anadirNPC('lucas', 1340, 560, 'abajo');
-      this.anadirPunto(1170, 1170, 100, 'hablar con Marín', () => this.hablarCon(this.marin, [
+      this.anadirPunto(1470, 1180, 100, 'hablar con Marín', () => this.hablarCon(this.marin, [
         'Marín: Yo me quedo de pie, al fondo. Por si hay que salir corriendo.',
         'Marín: Fíjate bien en lo que hace esa máquina. No en lo que dice: en lo que hace.'
       ], () => this.marin.setFrame(fotogramaQuieto('arriba'))));
@@ -256,7 +264,7 @@ class SumScene extends EscenaJugable {
       this.trasElSueno();
       return;
     }
-    this.crearAlex(SUM.puerta[0], SUM.puerta[1] - 30, 'arriba');
+    this.crearAlex(SUM.puerta[0], SUM.puerta[1], 'arriba');
     this.dibujarAyuda();
     this.decir([
       'El salón de actos está lleno. Familias en las últimas filas, alumnos delante, profesores de pie por los lados.',
@@ -294,18 +302,20 @@ class SumScene extends EscenaJugable {
   }
 
   sentarse() {
-    this.bloqueado = true;
+    this.bloqueado = true;   // solo durante el giro de cámara
     this.pararAlex();
     this.alex.setPosition(SUM.asiento[0] - 40, SUM.asiento[1] + 10).setDepth(SUM.asiento[1] + 10);
     this.dir = 'arriba';
     this.alex.setFrame(fotogramaQuieto('arriba'));
     this.objetivo.setVisible(false);
+    this.cameras.main.stopFollow();
     this.cameras.main.pan(1280, 470, 900, 'Sine.easeInOut');
     this.tweens.add({ targets: this.oscuridad, fillAlpha: 0.45, duration: 1200 });
     this.time.delayedCall(1300, () => this.sesion());
   }
 
   sesion() {
+    this.bloqueado = false;   // con «bloqueado» no se podría pasar el diálogo
     const lineas = [
       'Las luces bajan. En la pantalla, la cara azul sonríe.',
       'Irene: Buenos días, familias. Buenos días, 2.º B. Soy Irene Solar, de NEXUS. Hoy os presento a ATLAS.',
@@ -354,7 +364,6 @@ class SumScene extends EscenaJugable {
   indiceLinea() { return this.linea; }
 
   trasElSueno() {
-    this.bloqueado = true;
     this.decir([
       'Alguien te zarandea. La luz encendida, el salón casi vacío.',
       'Carla: Eh. ¡Eh! Te has dormido en plena demostración. Irene Solar te ha mirado fatal.',
@@ -369,7 +378,6 @@ class SumScene extends EscenaJugable {
 
   finSum(linea) {
     this.decir([linea, 'Carla: Venga, al laboratorio. Elena no perdona los retrasos.'], () => {
-      this.bloqueado = false;
       this.ponerObjetivo('Ve al laboratorio de Física y Química.');
     });
   }
