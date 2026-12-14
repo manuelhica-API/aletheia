@@ -1,79 +1,115 @@
-// Pantalla de inicio: título, Continuar / Nueva partida y elección de Alex (chico o chica)
+// Pantalla de inicio: logo, menú clásico (Continuar partida / Nueva partida) y elección de Alex
 
 class InicioScene extends Phaser.Scene {
   constructor() { super('inicio'); }
 
   preload() {
+    this.load.image('logo_aletheia', 'assets/logo_aletheia.png');
     this.load.spritesheet('alex_chico', 'assets/alex_chico.png', { frameWidth: 150, frameHeight: 150 });
     this.load.spritesheet('alex_chica', 'assets/alex_chica.png', { frameWidth: 150, frameHeight: 150 });
   }
 
   create() {
+    this.cameras.main.setBackgroundColor('#000000');   // el mismo negro que la animación de entrada
     this.cameras.main.fadeIn(600);
     this.teclas = this.input.keyboard.createCursorKeys();
     this.teclaE = this.input.keyboard.addKey('E');
     this.teclaIntro = this.input.keyboard.addKey('ENTER');
+    this.teclaEsc = this.input.keyboard.addKey('ESC');
     this.empezado = false;
-
-    this.add.text(640, 62, 'ἀλήθεια', {
-      fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: '26px', color: '#e8be78'
-    }).setOrigin(0.5);
-    this.add.text(640, 118, 'ALETHEIA', {
-      fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '64px', color: '#f4ecde'
-    }).setOrigin(0.5).setLetterSpacing(14);
-    this.add.text(640, 178, 'UN JUEGO DE FILOSOFÍA', {
-      fontFamily: FUENTE, fontSize: '18px', color: '#9ca3af'
-    }).setOrigin(0.5).setLetterSpacing(5);
-
+    this.grupo = [];
     this.partida = Estado.cargar();
-    if (this.partida && this.partida.escena) this.mostrarMenu();
-    else this.mostrarEleccion();
+    this.hayPartida = !!(this.partida && this.partida.escena);
+    this.mostrarMenu();
   }
 
-  // ---------- Menú: Continuar / Nueva partida ----------
-  mostrarMenu() {
-    this.fase = 'menu';
+  limpiar() {
+    this.grupo.forEach(o => o.destroy());
     this.grupo = [];
-    this.seleccion = 0;
-    const fecha = new Date(this.partida.fecha || Date.now());
-    const cuando = fecha.toLocaleDateString('es-ES') + ', ' +
-      fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  }
 
-    this.opcionesMenu = [
-      { texto: 'Continuar', sub: 'Partida guardada el ' + cuando, accion: () => this.continuar() },
-      { texto: 'Nueva partida', sub: 'Empieza desde el principio', accion: () => this.limpiar(() => this.mostrarEleccion()) }
-    ];
-    this.botonesMenu = this.opcionesMenu.map((op, i) => {
-      const y = 330 + i * 110;
-      const marco = this.add.rectangle(640, y, 520, 90, 0x1f2937).setStrokeStyle(2, 0x4b5563)
+  texto(x, y, t, estilo) {
+    const o = this.add.text(x, y, t, Object.assign({ fontFamily: FUENTE, color: '#e5e7eb' }, estilo)).setOrigin(0.5);
+    this.grupo.push(o);
+    return o;
+  }
+
+  ayuda(teclado) {
+    this.texto(640, 668, Tactil.activo ? 'Toca una opción' : teclado, { fontSize: '19px', color: '#6b7280' });
+  }
+
+  // ---------- Botones del menú (vertical) ----------
+  botones(opciones, y0) {
+    this.opcionesMenu = opciones;
+    this.botonesMenu = opciones.map((op, i) => {
+      const y = y0 + i * 92;
+      const marco = this.add.rectangle(640, y, 460, 76, 0x0d0d0d).setStrokeStyle(2, 0x3a3a3a)
         .setInteractive({ useHandCursor: true });
-      const t = this.add.text(640, y - 14, op.texto, { fontFamily: FUENTE, fontSize: '28px', color: '#f3f4f6' }).setOrigin(0.5);
-      const st = this.add.text(640, y + 20, op.sub, { fontFamily: FUENTE, fontSize: '17px', color: '#9ca3af' }).setOrigin(0.5);
-      marco.on('pointerover', () => { this.seleccion = i; this.pintarMenu(); });
-      marco.on('pointerdown', () => op.accion());
-      this.grupo.push(marco, t, st);
+      const t = this.add.text(640, y - (op.sub ? 12 : 0), op.texto, {
+        fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '26px', color: op.activo === false ? '#4b4b4b' : '#f4ecde',
+        padding: { left: 6, right: 6 }
+      }).setOrigin(0.5).setLetterSpacing(3);
+      this.grupo.push(marco, t);
+      if (op.sub) this.grupo.push(this.add.text(640, y + 18, op.sub, { fontFamily: FUENTE, fontSize: '15px', color: op.activo === false ? '#4b4b4b' : '#9a8a72' }).setOrigin(0.5));
+      marco.on('pointerover', () => { if (op.activo !== false) { this.seleccion = i; this.pintarMenu(); } });
+      marco.on('pointerdown', () => { if (op.activo !== false) { this.seleccion = i; op.accion(); } });
       return marco;
     });
-    this.ayuda = this.add.text(640, 620, '↑ ↓  para elegir  ·  E  para aceptar', {
-      fontFamily: FUENTE, fontSize: '22px', color: '#9ca3af'
-    }).setOrigin(0.5);
-    this.grupo.push(this.ayuda);
     this.pintarMenu();
   }
 
   pintarMenu() {
-    this.botonesMenu.forEach((b, i) => b.setStrokeStyle(i === this.seleccion ? 3 : 2,
-      i === this.seleccion ? 0xfbbf24 : 0x4b5563));
+    this.botonesMenu.forEach((b, i) => b.setStrokeStyle(i === this.seleccion ? 2 : 1, i === this.seleccion ? 0xe8be78 : 0x3a3a3a));
   }
 
-  limpiar(despues) {
-    this.grupo.forEach(o => o.destroy());
-    despues();
+  moverMenu(paso) {
+    const n = this.opcionesMenu.length;
+    let i = this.seleccion;
+    do { i = (i + paso + n) % n; } while (this.opcionesMenu[i].activo === false && i !== this.seleccion);
+    this.seleccion = i;
+    this.pintarMenu();
+    Sonido.play('mover');
+  }
+
+  // ---------- Menú principal ----------
+  mostrarMenu() {
+    this.limpiar();
+    this.fase = 'menu';
+    const logo = this.add.image(640, 196, 'logo_aletheia').setScale(0.68);
+    this.grupo.push(logo);
+
+    let sub = 'No hay ninguna partida guardada';
+    if (this.hayPartida) {
+      const fecha = new Date(this.partida.fecha || Date.now());
+      sub = 'Guardada el ' + fecha.toLocaleDateString('es-ES') + ', ' +
+        fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    }
+    this.seleccion = this.hayPartida ? 0 : 1;
+    this.botones([
+      { texto: 'CONTINUAR PARTIDA', sub, activo: this.hayPartida, accion: () => this.continuar() },
+      { texto: 'NUEVA PARTIDA', accion: () => (this.hayPartida ? this.confirmarNueva() : this.mostrarEleccion()) }
+    ], 470);
+    this.ayuda('↑ ↓  para elegir  ·  E  para aceptar');
+  }
+
+  // Si ya hay partida, se avisa antes de empezar otra
+  confirmarNueva() {
+    this.limpiar();
+    this.fase = 'confirmar';
+    this.texto(640, 250, '¿Empezar una partida nueva?', { fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '34px', color: '#f4ecde' });
+    this.texto(640, 300, 'La partida guardada se perderá al empezar.', { fontSize: '19px', color: '#9a8a72' });
+    this.seleccion = 1;
+    this.botones([
+      { texto: 'SÍ, EMPEZAR DE NUEVO', accion: () => this.mostrarEleccion() },
+      { texto: 'VOLVER', accion: () => this.mostrarMenu() }
+    ], 420);
+    this.ayuda('↑ ↓  para elegir  ·  E  para aceptar');
   }
 
   continuar() {
-    if (this.empezado) return;
+    if (this.empezado || !this.hayPartida) return;
     this.empezado = true;
+    Sonido.play('confirmar');
     const datos = this.partida.datos || {};
     this.registry.reset();
     Object.keys(datos).forEach(k => this.registry.set(k, datos[k]));
@@ -82,41 +118,40 @@ class InicioScene extends Phaser.Scene {
 
   // ---------- Elección de Alex ----------
   mostrarEleccion() {
+    this.limpiar();
     this.fase = 'eleccion';
     this.opciones = ['chico', 'chica'];
     this.seleccion = 0;
 
-    this.add.text(640, 260, 'Elige a Alex', {
-      fontFamily: FUENTE, fontSize: '26px', color: '#e5e7eb'
-    }).setOrigin(0.5);
+    this.texto(640, 150, 'Elige a Alex', { fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '36px', color: '#f4ecde' });
 
     this.tarjetas = this.opciones.map((op, i) => {
       const x = 500 + i * 280;
-      const marco = this.add.rectangle(x, 420, 220, 240, 0x1f2937)
-        .setStrokeStyle(2, 0x4b5563).setInteractive({ useHandCursor: true });
-      this.add.sprite(x, 410, 'alex_' + op, fotogramaQuieto('abajo'));
-      this.add.text(x, 520, 'Alex ' + op, {
-        fontFamily: FUENTE, fontSize: '24px', color: '#e5e7eb'
-      }).setOrigin(0.5);
+      const marco = this.add.rectangle(x, 360, 220, 240, 0x0d0d0d)
+        .setStrokeStyle(1, 0x3a3a3a).setInteractive({ useHandCursor: true });
+      const spr = this.add.sprite(x, 350, 'alex_' + op, fotogramaQuieto('abajo'));
+      const t = this.add.text(x, 460, 'Alex ' + op, { fontFamily: FUENTE, fontSize: '24px', color: '#e5e7eb' }).setOrigin(0.5);
       marco.on('pointerover', () => { this.seleccion = i; this.pintarEleccion(); });
       marco.on('pointerdown', () => { this.seleccion = i; this.empezar(); });
+      this.grupo.push(marco, spr, t);
       return marco;
     });
 
-    this.add.text(640, 620, '← →  para elegir  ·  E  para empezar', {
-      fontFamily: FUENTE, fontSize: '22px', color: '#9ca3af'
-    }).setOrigin(0.5);
+    const volver = this.texto(640, 580, '‹ Volver', { fontSize: '20px', color: '#9a8a72' }).setInteractive({ useHandCursor: true });
+    volver.on('pointerdown', () => this.mostrarMenu());
+    this.ayuda('← →  para elegir  ·  E  para empezar  ·  Esc  para volver');
     this.pintarEleccion();
   }
 
   pintarEleccion() {
-    this.tarjetas.forEach((t, i) => t.setStrokeStyle(i === this.seleccion ? 3 : 2,
-      i === this.seleccion ? 0xfbbf24 : 0x4b5563));
+    this.tarjetas.forEach((t, i) => t.setStrokeStyle(i === this.seleccion ? 2 : 1,
+      i === this.seleccion ? 0xe8be78 : 0x3a3a3a));
   }
 
   empezar() {
     if (this.empezado) return;
     this.empezado = true;
+    Sonido.play('confirmar');
     this.registry.reset();
     this.registry.set('genero', this.opciones[this.seleccion]);
     this.registry.set('tapadera', 80);
@@ -129,15 +164,18 @@ class InicioScene extends Phaser.Scene {
   }
 
   update() {
-    const confirmar = Phaser.Input.Keyboard.JustDown(this.teclaE) || Phaser.Input.Keyboard.JustDown(this.teclaIntro);
-    if (this.fase === 'menu') {
-      if (Phaser.Input.Keyboard.JustDown(this.teclas.up)) { this.seleccion = 0; this.pintarMenu(); }
-      if (Phaser.Input.Keyboard.JustDown(this.teclas.down)) { this.seleccion = 1; this.pintarMenu(); }
+    const J = Phaser.Input.Keyboard.JustDown;
+    const confirmar = J(this.teclaE) || J(this.teclaIntro);
+    if (this.fase === 'menu' || this.fase === 'confirmar') {
+      if (J(this.teclas.up)) this.moverMenu(-1);
+      if (J(this.teclas.down)) this.moverMenu(1);
       if (confirmar) this.opcionesMenu[this.seleccion].accion();
-    } else {
-      if (Phaser.Input.Keyboard.JustDown(this.teclas.left)) { this.seleccion = 0; this.pintarEleccion(); }
-      if (Phaser.Input.Keyboard.JustDown(this.teclas.right)) { this.seleccion = 1; this.pintarEleccion(); }
+      if (this.fase === 'confirmar' && J(this.teclaEsc)) this.mostrarMenu();
+    } else if (this.fase === 'eleccion') {
+      if (J(this.teclas.left)) { this.seleccion = 0; this.pintarEleccion(); Sonido.play('mover'); }
+      if (J(this.teclas.right)) { this.seleccion = 1; this.pintarEleccion(); Sonido.play('mover'); }
       if (confirmar) this.empezar();
+      if (J(this.teclaEsc)) this.mostrarMenu();
     }
   }
 }
