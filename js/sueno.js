@@ -116,6 +116,9 @@ class SuenoScene extends Phaser.Scene {
         this.load.spritesheet('alex_lado_' + g, 'assets/sueno/alex_lado_' + g + '.png', { frameWidth: ALEX_LADO.ancho, frameHeight: ALEX_LADO.alto });
       }
     });
+    ['chico', 'chica'].forEach(g => {
+      if (!this.textures.exists('foto_grupo_' + g)) this.load.image('foto_grupo_' + g, 'assets/sueno/foto_grupo_' + g + '.jpg');
+    });
     this.load.on('loaderror', () => {});   // si aún no existe la versión chica, se usa la otra
   }
 
@@ -269,19 +272,11 @@ class SuenoScene extends Phaser.Scene {
       c.add(this.add.text(-170, -152, 'Nombre:', { fontFamily: 'Georgia, serif', fontSize: '16px', color: '#555' }));
       c.add(this.add.text(70, 104, 'Falta la conclusión', { fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: '15px', color: '#444' }).setOrigin(0.5, 0).setAngle(-4));
     } else {
-      g.fillStyle(0xf3f0e7).fillRect(-210, -160, 420, 330);
-      g.fillStyle(0x8fb0d6).fillRect(-190, -140, 380, 240);
-      g.fillStyle(0xf6e2a5).fillCircle(140, -100, 26);
-      g.fillStyle(0x9a958b).fillRect(-190, 40, 380, 60);
-      const caras = [];
-      for (let i = 0; i < 9; i++) caras.push([-150 + i * 37, i % 2 ? 0 : 12]);
-      caras.forEach(([x, y], i) => {
-        g.fillStyle([0x4a4f7a, 0x7a4a5a, 0x3f6a5a][i % 3]).fillRoundedRect(x - 15, y + 22, 30, 40, 6);
-        g.fillStyle(0xe8c9a8).fillCircle(x, y + 6, 14);
-      });
-      // la cara emborronada
-      g.fillStyle(0x8a8478, 0.95).fillCircle(caras[5][0], caras[5][1] + 6, 17);
-      g.fillStyle(0xb5ad9c, 0.6).fillEllipse(caras[5][0] + 6, caras[5][1] + 2, 26, 10);
+      // Foto de grupo en la azotea: la cara de Alex (según sea chico o chica) aparece emborronada
+      g.fillStyle(0x000000, 0.25).fillRect(-202, -162, 420, 336);
+      g.fillStyle(0xf3f0e7).fillRect(-210, -170, 420, 336);
+      const genero = this.registry.get('genero') === 'chica' ? 'chica' : 'chico';
+      c.add(this.add.image(0, -18, 'foto_grupo_' + genero).setDisplaySize(392, 294));
     }
     let borroso = null;
     if (c.postFX) borroso = c.postFX.addBlur(1, 2, 2, 2.5);
