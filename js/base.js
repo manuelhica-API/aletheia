@@ -248,7 +248,7 @@ class EscenaJugable extends Phaser.Scene {
 
   crearAlex(x, y, dir = 'abajo') {
     this.dir = dir;
-    this.alex = this.add.sprite(x, y, this.claveAlex(), fotogramaQuieto(dir)).setOrigin(0.5, 0.93);
+    this.alex = this.add.sprite(x, y, this.claveAlex(), fotogramaQuieto(dir)).setOrigin(0.5, 0.93).setDepth(y);
     this.cameras.main.startFollow(this.alex, true, 0.12, 0.12);
   }
 

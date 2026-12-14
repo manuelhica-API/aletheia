@@ -182,7 +182,7 @@ class CavernaScene extends EscenaJugable {
     this.bloqueado = true;
     this.cameras.main.fadeOut(300);
     this.cameras.main.once('camerafadeoutcomplete', () => {
-      this.alex.setPosition(AULA_C1.sitioAlex[0], AULA_C1.sitioAlex[1]);
+      this.alex.setPosition(AULA_C1.sitioAlex[0], AULA_C1.sitioAlex[1]).setDepth(AULA_C1.sitioAlex[1]);
       this.dir = 'arriba';
       this.pararAlex();
       this.alex.setDepth(this.alex.y);
