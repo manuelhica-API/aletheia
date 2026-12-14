@@ -253,6 +253,20 @@ class MovilScene extends Phaser.Scene {
 
   graf() { const g = this.add.graphics(); this.capa.add(g); return g; }
 
+  // Globo rojo con un número (cosas sin mirar)
+  globo(x, y, n) {
+    const t = n > 9 ? '9+' : String(n);
+    const g = this.graf();
+    const w = t.length > 1 ? 30 : 24;
+    g.fillStyle(0x000000, 0.25).fillRoundedRect(x - w / 2, y - 11, w, 24, 12);
+    g.fillStyle(0xd93a3a).fillRoundedRect(x - w / 2, y - 12, w, 24, 12);
+    g.lineStyle(2, 0xffffff).strokeRoundedRect(x - w / 2, y - 12, w, 24, 12);
+    this.txt(x, y, t, { fontSize: '13px', fontStyle: 'bold', color: '#ffffff' }).setOrigin(0.5);
+  }
+
+  // Abre algo y deja de contarlo como nuevo
+  visto(app, id) { Estado.quitarNuevo(this.registry, app, id); }
+
   // Barra azul con título y botón "atrás"
   barraNav(titulo, textoAtras) {
     this.img(TEL.sx, TEL.sy + 22, 'tel_nav');
@@ -312,6 +326,8 @@ class MovilScene extends Phaser.Scene {
       const cy = TEL.sy + 92 + Math.floor(i / 3) * 112;
       const anillo = this.graf();
       this.img(cx - 35, cy - 36, 'tel_icono_' + app.id);
+      const n = Estado.sinLeer(this.registry, app.id);
+      if (n) this.globo(cx + 30, cy - 32, n);
       this.txt(cx, cy + 44, app.nombre, {
         fontSize: '13px', color: '#ffffff', shadow: { offsetX: 0, offsetY: 1, color: '#000', blur: 2, fill: true }
       }).setOrigin(0.5);
@@ -345,7 +361,8 @@ class MovilScene extends Phaser.Scene {
       });
       return;
     }
-    this.lista(ids.map(id => ({ titulo: CONCEPTOS[id].titulo, detalle: CONCEPTOS[id].grupo, accion: () => this.abrir({ tipo: 'nota', id }) })),
+    this.lista(ids.map(id => ({ titulo: CONCEPTOS[id].titulo, detalle: CONCEPTOS[id].grupo, nuevo: Estado.esNuevo(this.registry, 'notas', id),
+      accion: () => { this.visto('notas', id); this.abrir({ tipo: 'nota', id }); } })),
       { estilo: 'papel' });
   }
 
@@ -371,8 +388,8 @@ class MovilScene extends Phaser.Scene {
       return;
     }
     this.etiquetaGrupo(TEL.cy + 12, 'Platón');
-    this.lista(ids.map(id => ({ titulo: TEXTOS[id].titulo, detalle: TEXTOS[id].ref.split(',')[0],
-      accion: () => this.abrir({ tipo: 'texto', id, pag: 0 }) })), { arriba: TEL.cy + 36, visibles: 7 });
+    this.lista(ids.map(id => ({ titulo: TEXTOS[id].titulo, detalle: TEXTOS[id].ref.split(',')[0], nuevo: Estado.esNuevo(this.registry, 'textos', id),
+      accion: () => { this.visto('textos', id); this.abrir({ tipo: 'texto', id, pag: 0 }); } })), { arriba: TEL.cy + 36, visibles: 7 });
   }
 
   // Divide un texto en páginas que caben en la pantalla; la última, las claves
@@ -443,7 +460,8 @@ class MovilScene extends Phaser.Scene {
       const y = arriba + pos * alto;
       const fondo = this.graf();
       if (estilo === 'grupo' && pos < nVis - 1) this.graf().fillStyle(0xd9dde3).fillRect(x + 10, y + alto - 1, w - 10, 1);
-      const titulo = this.txt(x + 12, estilo === 'papel' ? y + 10 : y + alto / 2, f.titulo, {
+      if (f.nuevo) this.graf().fillStyle(0xd93a3a).fillCircle(x + 9, estilo === 'papel' ? y + 21 : y + alto / 2, 4.5);
+      const titulo = this.txt(x + (f.nuevo ? 20 : 12), estilo === 'papel' ? y + 10 : y + alto / 2, f.titulo, {
         fontSize: estilo === 'papel' ? '18px' : '16px', fontStyle: 'bold', color: estilo === 'papel' ? '#2b2416' : '#1c1c1e'
       }).setOrigin(0, estilo === 'papel' ? 0 : 0.5);
       let detalle;
@@ -524,8 +542,8 @@ class MovilScene extends Phaser.Scene {
       return;
     }
     this.lista(ids.map(id => ({
-      titulo: OBJETOS[id].nombre, detalle: '',
-      accion: () => this.abrir({ tipo: 'tarjeta', titulo: OBJETOS[id].nombre, etiqueta: 'OBJETO', texto: OBJETOS[id].texto, volver: 'Mochila' })
+      titulo: OBJETOS[id].nombre, detalle: '', nuevo: Estado.esNuevo(this.registry, 'mochila', id),
+      accion: () => this.visto('mochila', id) || this.abrir({ tipo: 'tarjeta', titulo: OBJETOS[id].nombre, etiqueta: 'OBJETO', texto: OBJETOS[id].texto, volver: 'Mochila' })
     })).concat(guardados.map(id => ({
       titulo: OBJETOS[id].nombre, detalle: 'Taquilla', colorDetalle: '#7a8496',
       accion: () => this.abrir({ tipo: 'tarjeta', titulo: OBJETOS[id].nombre, etiqueta: 'EN LA TAQUILLA 214', texto: OBJETOS[id].texto, volver: 'Mochila' })
@@ -549,8 +567,8 @@ class MovilScene extends Phaser.Scene {
       if (id === 'tomas' && this.registry.get('favorTomas')) extra = 'Le debes un favor.';
       if (id === 'irene' && this.registry.get('pactoSilencio')) extra = 'Pacto de silencio: no puedes contar nada a nadie.';
       return {
-        titulo: c.nombre, detalle: rel, colorDetalle: colores[rel],
-        accion: () => this.abrir({ tipo: 'tarjeta', titulo: c.nombre, etiqueta: 'CONTACTO', texto: c.texto, rel, colorRel: colores[rel], extra, volver: 'Contactos' })
+        titulo: c.nombre, detalle: rel, colorDetalle: colores[rel], nuevo: Estado.esNuevo(this.registry, 'contactos', id),
+        accion: () => this.visto('contactos', id) || this.abrir({ tipo: 'tarjeta', titulo: c.nombre, etiqueta: 'CONTACTO', texto: c.texto, rel, colorRel: colores[rel], extra, volver: 'Contactos' })
       };
     }));
   }
@@ -634,6 +652,7 @@ class MovilScene extends Phaser.Scene {
           accion: () => this.mensaje('Se abre más adelante') };
       }
       return { titulo: b.titulo, detalle: Estudio.hechas(r, b) + '/' + b.lecciones.length,
+        nuevo: b.lecciones.some(l => Estado.esNuevo(r, 'apuntes', l.id)),
         accion: () => this.abrir({ tipo: 'bloque', id: b.id }) };
     }), { arriba: TEL.cy + 36 });
     this.txt(TEL.sx + 20, TEL.cy + 36 + APUNTES.length * 46 + 14,
@@ -665,8 +684,8 @@ class MovilScene extends Phaser.Scene {
       if (!Estudio.disponible(r, b, i)) return { titulo: n, detalle: l.cuando || 'Bloqueada', colorDetalle: '#8b93a3', accion: () => this.mensaje(l.cuando ? 'Se abre en la historia' : 'Supera la anterior') };
       const m = Estudio.mejor(r, l.id);
       return { titulo: n, detalle: Estudio.superada(r, l.id) ? '✓ ' + m + '/3' : (m ? m + '/3' : 'Nueva'),
-        colorDetalle: Estudio.superada(r, l.id) ? '#3f6212' : '#b9566f',
-        accion: () => this.abrir({ tipo: 'leccion', bloque: b.id, i, pag: 0 }) };
+        colorDetalle: Estudio.superada(r, l.id) ? '#3f6212' : '#b9566f', nuevo: Estado.esNuevo(r, 'apuntes', l.id),
+        accion: () => this.visto('apuntes', l.id) || this.abrir({ tipo: 'leccion', bloque: b.id, i, pag: 0 }) };
     });
     const libre = Estudio.modeloDisponible(r, b);
     filas.push({ titulo: 'Modelo resuelto', detalle: libre ? '' : 'Bloqueado', colorDetalle: libre ? '#385487' : '#8b93a3',

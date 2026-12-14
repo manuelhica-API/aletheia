@@ -112,7 +112,7 @@ class EscenaJugable extends Phaser.Scene {
     this.teclaEsc = this.input.keyboard.addKey('ESC');
     this.teclaM = this.input.keyboard.addKey('M');
     this.events.off('resume');
-    this.events.on('resume', () => this.input.keyboard.resetKeys());
+    this.events.on('resume', () => { this.input.keyboard.resetKeys(); this.actualizarGloboMovil(false); });
 
     // Guardado automático al entrar en la escena
     Estado.guardar(this.registry, this.scene.key);
@@ -141,6 +141,31 @@ class EscenaJugable extends Phaser.Scene {
       .setOrigin(0.5).setScrollFactor(0).setDepth(3000);
     this.add.zone(x - 6, y - 4, 54, 100).setOrigin(0).setScrollFactor(0).setDepth(3000)
       .setInteractive({ useHandCursor: true }).on('pointerdown', () => this.abrirMovil());
+    this.botonMovil = g;
+
+    // Globo rojo con las cosas sin mirar
+    this.globoMovil = this.add.container(x + 40, y + 2).setScrollFactor(0).setDepth(3001);
+    this.globoMovilFondo = this.add.circle(0, 0, 13, 0xd93a3a).setStrokeStyle(2, 0x111827);
+    this.globoMovilTexto = this.add.text(0, 0, '', { fontFamily: FUENTE, fontSize: '15px', fontStyle: 'bold', color: '#ffffff' }).setOrigin(0.5);
+    this.globoMovil.add([this.globoMovilFondo, this.globoMovilTexto]);
+    this.sinLeerMostrados = Estado.totalSinLeer(this.registry);
+    this.actualizarGloboMovil(false);
+  }
+
+  // Actualiza el globo del móvil; si hay algo nuevo, el móvil vibra
+  actualizarGloboMovil(avisarCambio = true) {
+    if (!this.globoMovil) return;
+    const n = Estado.totalSinLeer(this.registry);
+    this.globoMovil.setVisible(n > 0);
+    this.globoMovilTexto.setText(n > 9 ? '9+' : String(n));
+    if (avisarCambio && n > this.sinLeerMostrados) {
+      this.tweens.killTweensOf(this.globoMovil);
+      this.globoMovil.setScale(0.4);
+      this.tweens.add({ targets: this.globoMovil, scale: 1, duration: 320, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: this.botonMovil, x: { from: -3, to: 3 }, duration: 45, yoyo: true, repeat: 5,
+        onComplete: () => this.botonMovil.setX(0) });
+    }
+    this.sinLeerMostrados = n;
   }
 
   abrirMovil() {
@@ -163,6 +188,7 @@ class EscenaJugable extends Phaser.Scene {
 
   mostrarAvisos() {
     const pendientes = Estado.lista(this.registry, 'avisos');
+    if (this.sys.isActive()) this.actualizarGloboMovil();
     if (!pendientes.length || !this.sys.isActive()) return;
     this.registry.set('avisos', []);
     const primero = pendientes.find(t => !/^Pulsa/.test(t)) || pendientes[0];
@@ -190,6 +216,7 @@ class EscenaJugable extends Phaser.Scene {
   desbloquearNotas(ids) {
     const nuevas = ids.filter(id => CONCEPTOS[id] && Estado.anadirALista(this.registry, 'notas', id));
     if (!nuevas.length) return;
+    nuevas.forEach(id => Estado.marcarNuevo(this.registry, 'notas', id));
     if (nuevas.length === 1) Estado.avisar(this.registry, 'Nueva nota: ' + CONCEPTOS[nuevas[0]].titulo);
     else Estado.avisar(this.registry, nuevas.length + ' notas nuevas en el móvil');
     if (!this.registry.get('pistaMovil')) {
@@ -202,12 +229,14 @@ class EscenaJugable extends Phaser.Scene {
   // Fragmento de un texto de la PAU para la app Textos
   darTexto(id) {
     if (TEXTOS[id] && Estado.anadirALista(this.registry, 'textos', id)) {
+      Estado.marcarNuevo(this.registry, 'textos', id);
       this.avisar('Texto nuevo: ' + TEXTOS[id].ref);
     }
   }
 
   darObjeto(id) {
     if (OBJETOS[id] && Estado.anadirALista(this.registry, 'objetos', id)) {
+      Estado.marcarNuevo(this.registry, 'mochila', id);
       this.avisar('Mochila: ' + OBJETOS[id].nombre);
     }
   }
@@ -320,6 +349,7 @@ class EscenaJugable extends Phaser.Scene {
 
   hablarCon(npc, lineas, alFinal = null) {
     if (CONTACTOS[npc.clave] && Estado.anadirALista(this.registry, 'contactos', npc.clave)) {
+      Estado.marcarNuevo(this.registry, 'contactos', npc.clave);
       Estado.avisar(this.registry, 'Contacto nuevo: ' + CONTACTOS[npc.clave].nombre);
       this.mostrarAvisos();
     }

@@ -17,7 +17,10 @@ class VestibuloScene extends EscenaJugable {
 
     // Muebles que no se pueden atravesar
     [
-      [625, 585, 335, 435],   // mostrador de recepción
+      // mostrador de recepción, en forma de U: por la izquierda se llega a la silla
+      [625, 585, 215, 120],   // brazo de arriba (cajonera)
+      [835, 585, 125, 275],   // curva del fondo (monitores)
+      [625, 858, 335, 162],   // brazo de abajo (teléfono)
       [1035, 895, 170, 150],  // torno izquierdo
       [1370, 895, 175, 150],  // torno derecho
       [1505, 470, 105, 95],   // planta junto al ascensor
@@ -28,12 +31,13 @@ class VestibuloScene extends EscenaJugable {
     ].forEach(([x, y, w, h]) => this.bloqueos.push(new Phaser.Geom.Rectangle(x, y, w, h)));
 
     // Lucas Ferrer, delante del mostrador
-    this.lucas = this.anadirNPC('lucas', 1050, 760, 'abajo');
+    this.lucas = this.anadirNPC('lucas', 1050, 760, this.registry.get('lucasHablado') ? 'derecha' : 'abajo');
     this.anadirPunto(1050, 760, 120, 'hablar con Lucas', () => this.hablarConLucas());
 
     // Cosas con las que interactuar
     this.anadirPunto(1290, 600, 110, 'llamar al ascensor', () => this.usarAscensor());
     this.anadirPunto(820, 560, 110, 'mirar la pantalla', () => this.mirarPantalla());
+    this.anadirPunto(745, 785, 100, 'mirar el ordenador', () => this.mirarOrdenador());
     this.crearPantalla();
     this.anadirPunto(1810, 1060, 110, 'mirar el sofá', () =>
       this.decir(['Alex: Un sofá para las visitas. Apuesto a que nadie se sienta nunca.']));
@@ -43,9 +47,12 @@ class VestibuloScene extends EscenaJugable {
     });
 
     const vuelveDelAscensor = datos && datos.tras === 'ascensor';
+    const vuelveDelOrdenador = datos && datos.tras === 'ordenador';
 
     if (vuelveDelAscensor) {
       this.crearAlex(1290, 620, 'arriba');
+    } else if (vuelveDelOrdenador) {
+      this.crearAlex(690, 800, 'derecha');
     } else {
       this.crearAlex(1290, 1060, 'arriba');
     }
@@ -61,6 +68,8 @@ class VestibuloScene extends EscenaJugable {
         this.decir(['Alex: Genial. Ni el ascensor se fía de mí.'], () =>
           this.ponerObjetivo('Vuelve a intentarlo en el ascensor.'));
       }
+    } else if (vuelveDelOrdenador) {
+      this.trasElOrdenador();
     } else if (this.registry.get('lucasHablado')) {
       this.ponerObjetivo('Sube a la planta 4 en el ascensor.');
     } else {
@@ -150,7 +159,8 @@ class VestibuloScene extends EscenaJugable {
 
   hablarConLucas() {
     if (this.registry.get('lucasHablado')) {
-      this.hablarCon(this.lucas, ['Lucas: El ascensor está ahí delante. Planta 4. No la hagas esperar.']);
+      this.hablarCon(this.lucas, ['Lucas tapa el teléfono con la mano: «El ascensor. Planta 4. No la hagas esperar».'],
+        () => this.lucas.setFrame(fotogramaQuieto('derecha')));
       return;
     }
 
@@ -193,8 +203,75 @@ class VestibuloScene extends EscenaJugable {
          'Lucas: Si quieres subir a su planta, tendrás que demostrarle lo contrario. Te espera en el ascensor.'];
     lineas.push('Lucas: Planta 4. Y no la hagas esperar.');
 
+    lineas.push('A Lucas le suena el teléfono. Se da la vuelta para contestar.');
     this.decir(lineas, () => {
       this.registry.set('lucasHablado', true);
+      this.lucas.setFrame(fotogramaQuieto('derecha'));
+      this.ponerObjetivo('Sube a la planta 4 en el ascensor.');
+    });
+  }
+
+  // ---------- El ordenador de recepción (opcional) ----------
+  mirarOrdenador() {
+    const r = this.registry;
+    if (!r.get('lucasHablado')) {
+      this.decir(['Lucas: Eh, eh. Ese es mi puesto. Primero, habla conmigo.']);
+      return;
+    }
+    if (r.get('vioOrdenadorLucas')) {
+      this.decir(['Alex: Ya tengo la foto. Mejor no tentar a la suerte.']);
+      return;
+    }
+    this.decir([
+      'Lucas sigue al teléfono, de espaldas. La sesión de su ordenador está abierta.',
+      'Alex: Solo un vistazo.'
+    ], () => this.irA('visor', {
+      titulo: 'NEXUS · RR. HH. · becarios_atlas.xls',
+      hora: '9:27',
+      volverA: 'vestibulo',
+      tras: 'ordenador',
+      paginas: [{
+        tipo: 'documento',
+        titulo: 'Becarios · Proyecto ATLAS',
+        tabla: {
+          columnas: ['Nombre', 'Destino', 'Estado', 'Observaciones'],
+          anchos: [0.17, 0.25, 0.2, 0.38],
+          filas: [
+            ['Tomás R.', 'ATLAS · Fase 1', 'Reasignado', 'Se implicó con el grupo'],
+            ['M. Castillo', 'Logística', 'En curso', '—'],
+            ['Alex', 'ATLAS · Fase 2', this.g('Seleccionado', 'Seleccionada'), 'Ver comentario'],
+            ['E. Prieto', 'Atención al cliente', 'En curso', '—']
+          ],
+          marcada: 2
+        },
+        texto: 'Comentario de L. Ferrer en la fila de Alex:\n«Perfil manejable. Sin vínculos con el centro. Ideal para 2.º B».'
+      }, {
+        tipo: 'documento',
+        titulo: 'Piloto 2.º B',
+        cabecera: [['Centro', 'IES Fuente de la Peña'], ['Grupo', '2.º B · 27 alumnos'], ['Inicio', 'Septiembre']],
+        tabla: {
+          columnas: ['Requisito', 'Estado'],
+          anchos: [0.6, 0.4],
+          filas: [
+            ['Acuerdo con la dirección del centro', 'Firmado'],
+            ['Profesor de referencia (J. Marín)', 'No colabora'],
+            ['Consentimiento de las familias', 'Pendiente']
+          ],
+          rojo: ['No colabora', 'Pendiente']
+        }
+      }]
+    }));
+  }
+
+  trasElOrdenador() {
+    this.registry.set('vioOrdenadorLucas', true);
+    this.decir([
+      'Alex hace una foto a la pantalla con el móvil y se aparta del mostrador.',
+      'Alex: «Perfil manejable». Qué detalle.',
+      'Alex: ¿Y por qué 2.º B? ¿Quién es ese J. Marín que no colabora?',
+      'Lucas, de espaldas, sigue al teléfono: «Sí, ' + this.g('el nuevo', 'la nueva') + ' ya está aquí. No, no sospecha nada».'
+    ], () => {
+      this.darObjeto('foto_recepcion');
       this.ponerObjetivo('Sube a la planta 4 en el ascensor.');
     });
   }

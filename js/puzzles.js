@@ -762,10 +762,14 @@ class VisorScene extends Phaser.Scene {
       g.fillStyle(0xd4d4d4).fillRect(x + 24, yy, ancho, 34);
       p.tabla.columnas.forEach((c, i) => this.t(xs[i] + 10, yy + 17, c, { fontSize: '18px', fontStyle: 'bold' }).setOrigin(0, 0.5));
       yy += 34;
-      p.tabla.filas.forEach(f => {
-        g.lineStyle(1, R95.grisOscuro).strokeRect(x + 24, yy, ancho, 36);
+      const rojos = ['Descubierto'].concat(p.tabla.rojo || []);
+      p.tabla.filas.forEach((f, n) => {
+        if (p.tabla.marcada === n) g.fillStyle(0xfff3a8).fillRect(x + 24, yy, ancho, 36);
+        // Bordes de la fila con rectángulos de 1 px (más fiables que strokeRect)
+        g.fillStyle(R95.grisOscuro).fillRect(x + 24, yy, ancho, 1).fillRect(x + 24, yy + 36, ancho, 1)
+          .fillRect(x + 24, yy, 1, 37).fillRect(x + 24 + ancho - 1, yy, 1, 37);
         f.forEach((c, i) => this.t(xs[i] + 10, yy + 18, c, {
-          fontSize: '18px', color: c === 'Descubierto' ? '#9a1b1b' : '#000000', fontStyle: c === 'Descubierto' ? 'bold' : 'normal'
+          fontSize: '18px', color: rojos.includes(c) ? '#9a1b1b' : '#000000', fontStyle: rojos.includes(c) ? 'bold' : 'normal'
         }).setOrigin(0, 0.5));
         yy += 36;
       });

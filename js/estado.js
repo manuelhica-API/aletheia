@@ -135,6 +135,7 @@ const OBJETOS = {
   carpeta_b03: { nombre: 'Carpeta B-03', texto: 'La ficha de Tomás como alumno de 2.º B. Una nota de Marín a lápiz: «Vino a espiar y se quedó a aprender. Lástima que se lo llevaran».' },
   nota_taquilla2: { nombre: 'Segunda nota de la taquilla', texto: '«El que ha visto el sol ya no mira igual las sombras. Cuidado con lo que cuentas.» Misma letra, a lápiz.' },
   nota_taquilla: { nombre: 'Nota de la taquilla', texto: 'Estaba dentro de tu taquilla. A lápiz, con la misma letra que la nota del USB.' },
+  foto_recepcion: { nombre: 'Foto de la pantalla de Lucas', texto: 'La hoja de becarios de ATLAS. Junto a tu nombre: «Perfil manejable. Sin vínculos con el centro». En otra pestaña, el piloto de 2.º B: el profesor J. Marín «no colabora» y el consentimiento de las familias está pendiente.' },
   libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
 };
 
@@ -190,6 +191,17 @@ const Estado = {
   },
 
   // Avisos pendientes (se muestran al volver a una escena)
+  // Cosas nuevas sin mirar en el móvil, por app (notas, textos, mochila, contactos, apuntes)
+  marcarNuevo(registro, app, id) { Estado.anadirALista(registro, 'nuevo_' + app, id); },
+  quitarNuevo(registro, app, id) {
+    if (Estado.lista(registro, 'nuevo_' + app).includes(id)) Estado.quitarDeLista(registro, 'nuevo_' + app, id);
+  },
+  esNuevo(registro, app, id) { return Estado.lista(registro, 'nuevo_' + app).includes(id); },
+  sinLeer(registro, app) { return Estado.lista(registro, 'nuevo_' + app).length; },
+  totalSinLeer(registro) {
+    return ['notas', 'textos', 'mochila', 'contactos', 'apuntes'].reduce((n, app) => n + Estado.sinLeer(registro, app), 0);
+  },
+
   avisar(registro, texto) { const l = Estado.lista(registro, 'avisos'); l.push(texto); registro.set('avisos', l); },
 
   // Atributos: nota de 0 a 10

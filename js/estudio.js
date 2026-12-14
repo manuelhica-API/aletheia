@@ -328,6 +328,9 @@ const Estudio = {
       const antes = r.get('lecVistas_' + b.id) || 0;
       if (n > antes) {
         r.set('lecVistas_' + b.id, n);
+        b.lecciones.forEach((l, i) => {
+          if (l.requisito && Estudio.disponible(r, b, i) && !Estudio.mejor(r, l.id)) Estado.marcarNuevo(r, 'apuntes', l.id);
+        });
         Estado.avisar(r, n - antes > 1 || antes === 0 ? 'Apuntes: se abre «' + b.titulo + '»' : 'Apuntes: nueva lección de ' + b.titulo);
       }
     });
