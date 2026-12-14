@@ -154,7 +154,8 @@ const ATRIBUTOS = [
   { id: 'teoria', nombre: 'Teoría', texto: 'Saber qué dice cada autor.' },
   { id: 'comentario', nombre: 'Comentario', texto: 'Leer e interpretar un texto filosófico.' },
   { id: 'disertacion', nombre: 'Disertación', texto: 'Construir un argumento propio.' },
-  { id: 'ingenio', nombre: 'Ingenio', texto: 'Resolver los enigmas de la historia.' }
+  { id: 'ingenio', nombre: 'Ingenio', texto: 'Resolver los enigmas de la historia.' },
+  { id: 'memoria', nombre: 'Memoria', texto: 'Recordar lo que lees en tus notas.' }
 ];
 
 // ---------- Funciones de estado (reciben el registro del juego) ----------
@@ -197,7 +198,10 @@ const Estado = {
     if (Estado.lista(registro, 'nuevo_' + app).includes(id)) Estado.quitarDeLista(registro, 'nuevo_' + app, id);
   },
   esNuevo(registro, app, id) { return Estado.lista(registro, 'nuevo_' + app).includes(id); },
-  sinLeer(registro, app) { return Estado.lista(registro, 'nuevo_' + app).length; },
+  sinLeer(registro, app) {
+    if (app === 'notas') return Notas.nuevas(registro).length;   // hasta que se archivan y se responde la pregunta
+    return Estado.lista(registro, 'nuevo_' + app).length;
+  },
   totalSinLeer(registro) {
     return ['notas', 'textos', 'mochila', 'contactos', 'apuntes'].reduce((n, app) => n + Estado.sinLeer(registro, app), 0);
   },

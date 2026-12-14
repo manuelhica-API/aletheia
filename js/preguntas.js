@@ -1,0 +1,159 @@
+// Preguntas de las notas del móvil: al archivar una nota sale una de estas preguntas.
+// Cada nota tiene dos versiones: la primera vez sale la 0; en el repaso, la 1.
+// En cada versión la respuesta correcta es la PRIMERA opción (el orden se baraja al mostrarlas).
+// Las notas de «Recuerdos» no llevan pregunta: se archivan sin más.
+
+const PREGUNTAS_NOTAS = {
+  ontologia: [
+    { p: '¿Qué estudia la ontología?', ops: ['El ser: qué es lo que existe', 'Cómo debemos actuar y qué es el bien', 'Cómo organizar el poder en la ciudad'] },
+    { p: '¿Qué pregunta de fondo se hace la ontología?', ops: ['¿Qué es lo real?', '¿Qué podemos llegar a conocer?', '¿Qué gobierno es legítimo?'] }
+  ],
+  epistemologia: [
+    { p: '¿Qué otro nombre recibe la epistemología?', ops: ['Teoría del conocimiento', 'Filosofía de la naturaleza', 'Teoría de los valores morales'] },
+    { p: '¿Qué estudia la epistemología?', ops: ['Qué podemos conocer y cómo', 'Qué es lo real y cuáles son sus rasgos', 'Qué normas morales están justificadas'] }
+  ],
+  etica: [
+    { p: '¿Sobre qué reflexiona la ética?', ops: ['Sobre el bien y cómo actuar', 'Sobre qué es lo real y qué existe', 'Sobre los límites del conocimiento humano'] },
+    { p: '¿Qué busca la ética en los valores y las normas morales?', ops: ['Razones que los justifiquen', 'Una lista cerrada de leyes del Estado', 'Pruebas hechas en un laboratorio'] }
+  ],
+  politica: [
+    { p: '¿Sobre qué reflexiona la filosofía política?', ops: ['Cómo organizar la vida en común', 'Cómo distinguir lo verdadero de lo falso', 'Qué rasgos fundamentales tiene el ser'] },
+    { p: '¿Cuál de estas preguntas es propia de la política?', ops: ['¿Qué hace legítimo un gobierno?', '¿Podemos fiarnos de los sentidos?', '¿Qué es lo que existe realmente?'] }
+  ],
+  autor_platon: [
+    { p: '¿De quién fue discípulo Platón?', ops: ['De Sócrates', 'De Aristóteles', 'De Descartes'] },
+    { p: 'Según Platón, ¿cómo es el mundo de las Ideas?', ops: ['Eterno y verdadero', 'Cambiante y engañoso', 'Material y visible a los ojos'] }
+  ],
+  autor_descartes: [
+    { p: '¿De qué corriente se considera padre a Descartes?', ops: ['Del racionalismo', 'Del empirismo inglés', 'Del idealismo alemán'] },
+    { p: '¿Qué busca Descartes con su método?', ops: ['La certeza de las matemáticas', 'Una vida feliz y sin preocupaciones', 'Defender la fe frente a la ciencia'] }
+  ],
+  autor_nietzsche: [
+    { p: '¿Qué critica Nietzsche?', ops: ['La moral y la metafísica', 'El arte y la música de su tiempo', 'Solo la ciencia experimental'] },
+    { p: '¿Qué idea rechaza Nietzsche?', ops: ['La de una verdad absoluta', 'La de que la vida tiene valor', 'La de que el arte importa'] }
+  ],
+  autor_ortega: [
+    { p: '¿Cómo se llama la filosofía de Ortega y Gasset?', ops: ['Raciovitalismo', 'Existencialismo', 'Perspectivismo'] },
+    { p: 'Para Ortega, ¿cuál es la realidad radical?', ops: ['La vida de cada persona', 'Las Ideas eternas e inmutables', 'El pensamiento sin cuerpo'] }
+  ],
+  duda_metodica: [
+    { p: '¿Para qué duda Descartes de todo?', ops: ['Para encontrar una verdad indudable', 'Para demostrar que nada se puede saber', 'Para no tener que dar explicaciones'] },
+    { p: '¿Hasta dónde llega la duda de Descartes?', ops: ['Hasta dudar de estar despierto', 'Solo duda de lo que dicen otros', 'Solo duda de los libros antiguos'] }
+  ],
+  cogito: [
+    { p: '¿Por qué el «cogito» es indudable?', ops: ['Dudar ya es pensar, y pensar es existir', 'Porque lo confirman a la vez todos los sentidos', 'Porque así lo enseña la tradición filosófica'] },
+    { p: '¿Qué lugar ocupa el «cogito» en Descartes?', ops: ['La primera verdad indudable', 'La última conclusión de su moral', 'Una duda que nunca llega a resolver'] }
+  ],
+  caverna: [
+    { p: 'En la alegoría de la caverna, ¿qué ven los prisioneros?', ops: ['Sombras que creen reales', 'Las Ideas, pero no las entienden', 'El sol reflejado en el agua'] },
+    { p: '¿Qué representa salir de la caverna?', ops: ['La educación como liberación', 'Un castigo por desobedecer', 'Un viaje de la razón a los sentidos'] }
+  ],
+  dos_mundos: [
+    { p: '¿Con qué se capta el mundo inteligible?', ops: ['Con la razón', 'Con los sentidos', 'Con la imaginación'] },
+    { p: '¿Qué tipo de saber da el mundo sensible?', ops: ['Solo opinión (doxa)', 'Ciencia (episteme)', 'Un saber eterno e inmutable'] }
+  ],
+  teoria_ideas: [
+    { p: '¿Qué son las Ideas para Platón?', ops: ['Realidades eternas e inmutables', 'Pensamientos que cada uno tiene en su cabeza', 'Copias imperfectas de las cosas sensibles'] },
+    { p: '¿Qué Idea está en la cúspide del mundo inteligible?', ops: ['La Idea de Bien', 'La Idea de Belleza', 'La Idea de Justicia'] }
+  ],
+  participacion: [
+    { p: '¿Por qué una cosa sensible es bella?', ops: ['Participa de la Idea de Belleza', 'Porque así lo decide quien la mira', 'Porque está hecha de una materia perfecta'] },
+    { p: '¿Qué son las cosas sensibles respecto a las Ideas?', ops: ['Copias que las imitan', 'Su origen y su causa', 'Realidades más perfectas que ellas'] }
+  ],
+  linea: [
+    { p: '¿Qué grado de conocimiento capta las Ideas mismas por la dialéctica?', ops: ['La inteligencia (noesis)', 'El pensamiento discursivo (dianoia)', 'La creencia (pistis)'] },
+    { p: '¿Qué grado de conocimiento capta sombras y reflejos?', ops: ['La imaginación (eikasia)', 'La inteligencia (noesis)', 'El pensamiento discursivo (dianoia)'] }
+  ],
+  doxa_episteme: [
+    { p: '¿Cómo es la ciencia (episteme)?', ops: ['Universal, necesaria e inmutable', 'Cambiante: puede ser verdadera o falsa', 'Personal: cada uno tiene la suya'] },
+    { p: '¿A qué mundo se refiere la opinión (doxa)?', ops: ['Al sensible', 'Al inteligible', 'A los dos por igual'] }
+  ],
+  reminiscencia: [
+    { p: 'Según la teoría de la reminiscencia, conocer es…', ops: ['Recordar', 'Inventar', 'Copiar a otros'] },
+    { p: 'En el Menón, ¿cómo ayuda Sócrates al esclavo?', ops: ['Solo haciéndole preguntas', 'Explicándole la geometría', 'Dándole un libro de matemáticas'] }
+  ],
+  idea_bien: [
+    { p: '¿Con qué compara Platón la Idea de Bien?', ops: ['Con el sol', 'Con una cueva', 'Con el fuego de la caverna'] },
+    { p: '¿Qué debe hacer quien conoce la Idea de Bien?', ops: ['Volver a liberar a los demás', 'Quedarse fuera, lejos de los prisioneros', 'Olvidar lo que ha visto para ser feliz'] }
+  ],
+  alma_tripartita: [
+    { p: 'En el mito del carro alado, ¿qué representa el auriga?', ops: ['El alma racional', 'El alma irascible', 'El alma concupiscible'] },
+    { p: '¿Qué virtud corresponde al alma irascible?', ops: ['La fortaleza', 'La templanza', 'La prudencia'] }
+  ],
+  justicia_platon: [
+    { p: '¿Qué es la justicia para Platón?', ops: ['Armonía: cada parte hace lo suyo', 'Que todos hagan lo mismo por igual', 'Que mande el más fuerte del grupo'] },
+    { p: '¿Quién gobierna en el Estado ideal de Platón?', ops: ['Los filósofos', 'Los guardianes', 'Los productores'] }
+  ],
+  giges: [
+    { p: '¿Qué pregunta plantea el anillo de Giges?', ops: ['¿Serías justo si nadie te viera?', '¿Se puede ser invisible de verdad?', '¿Quién debe gobernar la ciudad?'] },
+    { p: 'Para Platón, ¿por qué es buena la justicia?', ops: ['Porque es la salud del alma', 'Solo por la buena fama que da', 'Porque evita los castigos de la ley'] }
+  ],
+  comentario_pau: [
+    { p: 'En el comentario de la PAU, ¿qué pide la cuestión 1?', ops: ['Las ideas y el problema del texto', 'Comparar con otra época', 'Tu opinión personal sobre el tema'] },
+    { p: 'En el comentario de la PAU, ¿qué pide la cuestión 3?', ops: ['Comparar con un autor de otra época', 'Resumir el texto entero con tus palabras', 'Explicar la vida y la obra del autor'] }
+  ],
+  perspectivismo: [
+    { p: 'Según Nietzsche, ¿qué es todo conocimiento?', ops: ['Una interpretación', 'Una copia exacta del mundo', 'Un recuerdo de las Ideas'] },
+    { p: '¿Qué idea resume el perspectivismo?', ops: ['No hay hechos, solo interpretaciones', 'Todo lo que existe es materia en movimiento', 'La verdad es la misma para cualquiera'] }
+  ],
+  circunstancia: [
+    { p: '¿Cómo sigue «Yo soy yo y mi circunstancia»?', ops: ['«y si no la salvo a ella no me salvo yo»', '«y la razón pura debe estar por encima de ella»', '«y ninguna de las dos depende de la otra»'] },
+    { p: 'Para Ortega, ¿cómo es la relación entre la persona y su entorno?', ops: ['Son inseparables', 'Son independientes', 'El entorno no importa'] }
+  ],
+  comentario: [
+    { p: '¿Qué identifica primero un buen comentario de texto?', ops: ['El tema y la tesis del autor', 'La biografía completa del autor', 'Los errores del texto'] },
+    { p: '¿Con qué relaciona el comentario el texto?', ops: ['Con el resto de su filosofía', 'Con las noticias de actualidad que conozcas', 'Con la opinión del profesor'] }
+  ],
+  disertacion: [
+    { p: 'En una disertación, ¿qué se hace con la objeción?', ops: ['Recogerla y responderla', 'Evitarla para no liarse', 'Ponerla al final, sin más'] },
+    { p: '¿Cómo termina una buena disertación?', ops: ['Retomando la tesis', 'Con una pregunta que quede sin responder', 'Con una cita famosa y nada más'] }
+  ]
+};
+
+// Puntos de Memoria: primera vez y repaso
+const MEMORIA_PRIMERA = 0.3, MEMORIA_REPASO = 0.1;
+// Escenas que pasan hasta que una nota fallada vuelve para repasarla
+const ESCENAS_HASTA_REPASO = 4;
+
+// Estado de cada nota: undefined (nueva), 'ok', 'ok2' (acertada en repaso), 'fallo' (espera repaso), 'repaso' (toca repasar)
+const Notas = {
+  estado(r, id) { return r.get('notaEstado_' + id); },
+  porArchivar(r, id) { const e = Notas.estado(r, id); return !e || e === 'repaso'; },
+  nuevas(r) { return Estado.lista(r, 'notas').filter(id => CONCEPTOS[id] && Notas.porArchivar(r, id)); },
+  archivadas(r) { return Estado.lista(r, 'notas').filter(id => CONCEPTOS[id] && !Notas.porArchivar(r, id)); },
+  tienePregunta(id) { return !!PREGUNTAS_NOTAS[id]; },
+
+  pregunta(r, id) {
+    const versiones = PREGUNTAS_NOTAS[id];
+    return versiones[Notas.estado(r, id) === 'repaso' ? 1 % versiones.length : 0];
+  },
+
+  // Archiva sin pregunta (Recuerdos)
+  archivarSinPregunta(r, id) { r.set('notaEstado_' + id, 'ok'); },
+
+  // Registra la respuesta; devuelve los puntos ganados
+  responder(r, id, acierto) {
+    const repaso = Notas.estado(r, id) === 'repaso';
+    if (acierto) {
+      r.set('notaEstado_' + id, repaso ? 'ok2' : 'ok');
+      const puntos = repaso ? MEMORIA_REPASO : MEMORIA_PRIMERA;
+      Estado.sumarNota(r, 'memoria', puntos);
+      return puntos;
+    }
+    r.set('notaEstado_' + id, 'fallo');
+    r.set('notaRepaso_' + id, (r.get('escenasVistas') || 0) + ESCENAS_HASTA_REPASO);
+    return 0;
+  },
+
+  // Al entrar en una escena: las notas falladas vuelven cuando toca repasarlas
+  alEntrarEnEscena(r) {
+    const n = (r.get('escenasVistas') || 0) + 1;
+    r.set('escenasVistas', n);
+    Estado.lista(r, 'notas').forEach(id => {
+      if (Notas.estado(r, id) === 'fallo' && n >= (r.get('notaRepaso_' + id) || 0)) {
+        r.set('notaEstado_' + id, 'repaso');
+        Estado.avisar(r, 'Nota para repasar: ' + CONCEPTOS[id].titulo);
+      }
+    });
+  }
+};

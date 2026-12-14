@@ -124,6 +124,9 @@ class EscenaJugable extends Phaser.Scene {
     // Lecciones de Apuntes que la historia acaba de abrir
     Estudio.avisarNuevas(this.registry);
 
+    // Notas falladas que ya toca repasar
+    Notas.alEntrarEnEscena(this.registry);
+
     // Avisos pendientes (notas nuevas, objetos, atributos...)
     this.avisosEnPantalla = 0;
     this.time.delayedCall(600, () => this.mostrarAvisos());
@@ -216,7 +219,6 @@ class EscenaJugable extends Phaser.Scene {
   desbloquearNotas(ids) {
     const nuevas = ids.filter(id => CONCEPTOS[id] && Estado.anadirALista(this.registry, 'notas', id));
     if (!nuevas.length) return;
-    nuevas.forEach(id => Estado.marcarNuevo(this.registry, 'notas', id));
     if (nuevas.length === 1) Estado.avisar(this.registry, 'Nueva nota: ' + CONCEPTOS[nuevas[0]].titulo);
     else Estado.avisar(this.registry, nuevas.length + ' notas nuevas en el móvil');
     if (!this.registry.get('pistaMovil')) {

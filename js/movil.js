@@ -208,6 +208,8 @@ class MovilScene extends Phaser.Scene {
   }
 
   atras() {
+    if (this.preguntaPendiente()) return;
+    if (this.vistaActual().tipo === 'preguntaNota') { this.volverANotas(); return; }
     if (this.pila.length <= 1) { this.cerrar(); return; }
     Sonido.play('toque');
     this.pila.pop();
@@ -217,6 +219,7 @@ class MovilScene extends Phaser.Scene {
   }
 
   botonInicio() {
+    if (this.preguntaPendiente()) return;
     if (this.pila.length <= 1) { this.cerrar(); return; }
     this.pila = [this.pila[0]];
     this.seleccion = this.pila[0].seleccion || 0;
@@ -285,7 +288,8 @@ class MovilScene extends Phaser.Scene {
     const v = this.vistaActual();
     ({
       inicio: () => this.pantallaInicio(),
-      notas: () => this.pantallaNotas(),
+      notas: () => this.pantallaNotas(v),
+      preguntaNota: () => this.pantallaPreguntaNota(v),
       nota: () => this.pantallaNota(v),
       objetivos: () => this.pantallaObjetivos(),
       mochila: () => this.pantallaMochila(),
@@ -349,21 +353,45 @@ class MovilScene extends Phaser.Scene {
   }
 
   // ---------- Lista sobre la libreta (Notas) ----------
-  pantallaNotas() {
+  // Bandeja de notas: «Nuevas» (por archivar) y «Archivadas» (✓ acertada, ↻ para repasar)
+  pantallaNotas(v) {
+    const r = this.registry;
+    v.pestana = v.pestana || (Notas.nuevas(r).length || !Notas.archivadas(r).length ? 'nuevas' : 'archivadas');
     this.img(TEL.sx, TEL.cy, 'tel_papel');
     this.barraNav('Notas', 'Inicio');
-    const ids = Estado.lista(this.registry, 'notas');
     const orden = Object.keys(CONCEPTOS);
-    ids.sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
+    const ordenar = l => l.sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
+    const nuevas = ordenar(Notas.nuevas(r)), archivadas = ordenar(Notas.archivadas(r));
+
+    // Pestañas
+    const y = TEL.cy + 8, w = (TEL.sw - 40) / 2;
+    [['nuevas', 'Nuevas' + (nuevas.length ? ' (' + nuevas.length + ')' : '')], ['archivadas', 'Archivadas']].forEach(([id, texto], i) => {
+      const x = TEL.sx + 28 + i * (w + 4), activa = v.pestana === id;
+      const g = this.graf();
+      g.fillStyle(activa ? 0x8a7533 : 0xf6e7b0).fillRoundedRect(x, y, w, 30, 8);
+      g.lineStyle(1, 0xb79c4a).strokeRoundedRect(x, y, w, 30, 8);
+      this.txt(x + w / 2, y + 15, texto, { fontSize: '14px', fontStyle: 'bold', color: activa ? '#ffffff' : '#6b5a24' }).setOrigin(0.5);
+      const z = this.add.zone(x, y, w, 30).setOrigin(0).setInteractive({ useHandCursor: true });
+      this.capa.add(z);
+      z.on('pointerdown', () => { if (!activa) { Sonido.play('toque'); v.pestana = id; v.seleccion = 0; this.seleccion = 0; this.pintar(); } });
+    });
+
+    const ids = v.pestana === 'nuevas' ? nuevas : archivadas;
     if (!ids.length) {
-      this.txt(TEL.sx + 36, TEL.cy + 14, 'Aún no has apuntado nada. Cada idea filosófica que descubras quedará aquí.', {
-        fontSize: '16px', color: '#5b4a1f', wordWrap: { width: TEL.sw - 54 }, lineSpacing: 9
-      });
+      const vacio = v.pestana === 'nuevas'
+        ? (archivadas.length ? 'No tienes notas nuevas. Las que archives quedan en «Archivadas».' : 'Aún no has apuntado nada. Cada idea filosófica que descubras quedará aquí.')
+        : 'Todavía no has archivado ninguna nota. Léela y pulsa «Archivar».';
+      this.txt(TEL.sx + 36, TEL.cy + 56, vacio, { fontSize: '16px', color: '#5b4a1f', wordWrap: { width: TEL.sw - 54 }, lineSpacing: 9 });
       return;
     }
-    this.lista(ids.map(id => ({ titulo: CONCEPTOS[id].titulo, detalle: CONCEPTOS[id].grupo, nuevo: Estado.esNuevo(this.registry, 'notas', id),
-      accion: () => { this.visto('notas', id); this.abrir({ tipo: 'nota', id }); } })),
-      { estilo: 'papel' });
+    this.lista(ids.map(id => {
+      const e = Notas.estado(r, id), c = CONCEPTOS[id];
+      let detalle = c.grupo;
+      if (e === 'repaso') detalle = 'Repaso · ' + c.grupo;
+      else if (e === 'ok' || e === 'ok2') detalle = '✓ ' + c.grupo;
+      else if (e === 'fallo') detalle = '↻ Para repasar · ' + c.grupo;
+      return { titulo: c.titulo, detalle, nuevo: v.pestana === 'nuevas', accion: () => this.abrir({ tipo: 'nota', id }) };
+    }), { estilo: 'papel', arriba: TEL.cy + 46, visibles: 6 });
   }
 
   pantallaNota(v) {
@@ -372,9 +400,93 @@ class MovilScene extends Phaser.Scene {
     this.barraNav(c.titulo, 'Notas');
     this.txt(TEL.sx + 36, TEL.cy + 8, c.grupo.toUpperCase(), { fontSize: '11px', fontStyle: 'bold', color: '#8a7533' });
     const t = this.txt(TEL.sx + 36, TEL.cy + 21, c.titulo, { fontSize: '20px', fontStyle: 'bold', color: '#2b2416', wordWrap: { width: TEL.sw - 54 } });
-    this.txt(TEL.sx + 36, TEL.cy + 21 + Math.ceil(t.height / 28) * 28 + 6, c.texto, {
+    const cuerpo = this.txt(TEL.sx + 36, TEL.cy + 21 + Math.ceil(t.height / 28) * 28 + 6, c.texto, {
       fontSize: '16px', color: '#2b2416', wordWrap: { width: TEL.sw - 54 }, lineSpacing: 9
     });
+    if (!Notas.porArchivar(this.registry, v.id)) return;
+
+    // Botón «Archivar»: al pulsarlo sale la pregunta
+    const by = TEL.sy + TEL.sh - 54;
+    if (cuerpo.y + cuerpo.height > by - 8) cuerpo.setFontSize(14).setLineSpacing(5);
+    const repaso = Notas.estado(this.registry, v.id) === 'repaso';
+    this.botonPie(TEL.sx + 40, by, TEL.sw - 80, repaso ? 'Repasar ›' : 'Archivar ›', () => {
+      if (Notas.tienePregunta(v.id)) {
+        const p = Notas.pregunta(this.registry, v.id);
+        this.abrir({ tipo: 'preguntaNota', id: v.id, orden: Phaser.Utils.Array.Shuffle([0, 1, 2].slice(0, p.ops.length)) });
+      } else {
+        Notas.archivarSinPregunta(this.registry, v.id);
+        this.pila.pop();
+        this.mensaje('Nota archivada');
+      }
+    }, 0, true);
+  }
+
+  // Pregunta al archivar una nota: no se puede salir sin responder
+  pantallaPreguntaNota(v) {
+    const r = this.registry, c = CONCEPTOS[v.id];
+    const p = v.p || (v.p = Notas.pregunta(r, v.id));
+    this.img(TEL.sx, TEL.cy, 'tel_papel');
+    this.barraNav(c.titulo, 'Notas');
+    const x = TEL.sx + 36, w = TEL.sw - 54;
+    this.txt(x, TEL.cy + 10, (Notas.estado(r, v.id) === 'repaso' && v.resultado === undefined ? 'REPASO' : 'PREGUNTA').toUpperCase(),
+      { fontSize: '11px', fontStyle: 'bold', color: '#8a7533' });
+    const q = this.txt(x, TEL.cy + 26, p.p, { fontSize: '17px', fontStyle: 'bold', color: '#2b2416', wordWrap: { width: w }, lineSpacing: 4 });
+    let y = q.y + q.height + 16;
+
+    v.orden.forEach((k, i) => {
+      const g = this.graf();   // antes que el texto, para quedar debajo
+      const t = this.txt(x + 14, y + 12, p.ops[k], { fontSize: '15px', color: '#2b2416', wordWrap: { width: w - 28 }, lineSpacing: 3 });
+      const alto = t.height + 24, yy = y;
+      const respondida = v.resultado !== undefined;
+      const dibujar = sel => {
+        g.clear();
+        let fondo = 0xfffaf0, borde = sel ? 0x2f6fd6 : 0xc9b673, grosor = sel ? 3 : 1;
+        if (respondida && k === 0) { fondo = 0xdcefd2; borde = 0x3f6212; grosor = 2; }
+        else if (respondida && k === v.elegida) { fondo = 0xf6d5d0; borde = 0x9a3412; grosor = 2; }
+        g.fillStyle(fondo).fillRoundedRect(x, yy, w, alto, 8);
+        g.lineStyle(grosor, borde).strokeRoundedRect(x, yy, w, alto, 8);
+      };
+      if (respondida) { dibujar(false); }
+      else {
+        const z = this.add.zone(x, yy, w, alto).setOrigin(0).setInteractive({ useHandCursor: true });
+        this.capa.add(z);
+        this.registrarElemento(z, dibujar, () => this.responderNota(v, k), i);
+      }
+      y += alto + 10;
+    });
+
+    if (v.resultado !== undefined) {
+      const bien = v.resultado;
+      const texto = bien
+        ? '¡Bien! Nota archivada.' + (v.puntos ? ' +' + v.puntos.toFixed(2).replace(/0$/, '').replace('.', ',') + ' Memoria.' : '')
+        : 'No era esa. La correcta está en verde. La nota se archiva y volverá más adelante para repasarla.';
+      this.txt(x, y + 2, texto, { fontSize: '14px', fontStyle: 'bold', color: bien ? '#3f6212' : '#9a3412', wordWrap: { width: w }, lineSpacing: 3 });
+      this.botonPie(TEL.sx + 40, TEL.sy + TEL.sh - 54, TEL.sw - 80, 'Volver a Notas', () => this.volverANotas(), 0, true);
+    }
+  }
+
+  responderNota(v, k) {
+    if (v.resultado !== undefined) return;
+    v.elegida = k;
+    v.resultado = k === 0;
+    v.puntos = Notas.responder(this.registry, v.id, v.resultado);
+    Sonido.play(v.resultado ? 'nota' : 'aviso');
+    this.seleccion = 0;
+    this.pintar();
+  }
+
+  // Vuelve a la lista de notas (quitando la nota y la pregunta de la pila)
+  volverANotas() {
+    while (this.pila.length > 1 && this.vistaActual().tipo !== 'notas') this.pila.pop();
+    this.seleccion = this.vistaActual().seleccion || 0;
+    this.pintar();
+  }
+
+  // Mientras hay una pregunta sin responder no se puede salir de ella
+  preguntaPendiente() {
+    const v = this.vistaActual();
+    if (v.tipo === 'preguntaNota' && v.resultado === undefined) { this.mensaje('Responde primero'); return true; }
+    return false;
   }
 
   // ---------- Textos de la PAU ----------
@@ -436,7 +548,7 @@ class MovilScene extends Phaser.Scene {
   // filas: [{ titulo, detalle, colorDetalle, accion }]; estilo: 'papel' | 'grupo'
   lista(filas, { estilo = 'grupo', arriba = TEL.cy + 14, visibles = 8 } = {}) {
     const alto = estilo === 'papel' ? 56 : 46;
-    if (estilo === 'papel') { arriba = TEL.cy + 6; visibles = 7; }
+    if (estilo === 'papel' && arriba === TEL.cy + 14) { arriba = TEL.cy + 6; visibles = 7; }
     if (this.seleccion >= this.desplazamiento + visibles) this.desplazamiento = this.seleccion - visibles + 1;
     if (this.seleccion < this.desplazamiento) this.desplazamiento = this.seleccion;
 
@@ -606,9 +718,9 @@ class MovilScene extends Phaser.Scene {
     this.barraNav('Expediente', 'Inicio');
     const x = TEL.sx + 12, w = TEL.sw - 24, y = TEL.cy + 12;
     const g = this.graf();
-    g.fillStyle(0x000000, 0.12).fillRoundedRect(x + 2, y + 3, w, 300, 8);
-    g.fillStyle(0xfffdf6).fillRoundedRect(x, y, w, 300, 8);
-    g.lineStyle(1, 0xa8b0bc).strokeRoundedRect(x, y, w, 300, 8);
+    g.fillStyle(0x000000, 0.12).fillRoundedRect(x + 2, y + 3, w, 330, 8);
+    g.fillStyle(0xfffdf6).fillRoundedRect(x, y, w, 330, 8);
+    g.lineStyle(1, 0xa8b0bc).strokeRoundedRect(x, y, w, 330, 8);
 
     this.txt(x + 16, y + 14, 'BOLETÍN DE CALIFICACIONES', { fontSize: '12px', fontStyle: 'bold', color: '#7a8496' });
     const nombre = this.registry.get('nombreFalso');
@@ -616,19 +728,19 @@ class MovilScene extends Phaser.Scene {
     g.fillStyle(0x1f3f8f).fillRect(x + 16, y + 60, w - 32, 2);
 
     ATRIBUTOS.forEach((a, i) => {
-      const fy = y + 74 + i * 56;
+      const fy = y + 72 + i * 51;
       const nota = Estado.nota(this.registry, a.id);
       this.txt(x + 16, fy, a.nombre, { fontSize: '16px', fontStyle: 'bold' });
       this.txt(x + 16, fy + 20, a.texto, { fontSize: '12px', color: '#6b7280' });
       this.txt(x + w - 16, fy + 4, nota.toFixed(1).replace('.', ','), {
         fontSize: '24px', fontStyle: 'bold', color: '#1f3f8f'
       }).setOrigin(1, 0);
-      if (i < 3) g.fillStyle(0xe5e1d6).fillRect(x + 16, fy + 44, w - 32, 1);
+      if (i < ATRIBUTOS.length - 1) g.fillStyle(0xe5e1d6).fillRect(x + 16, fy + 43, w - 32, 1);
     });
 
     // Tapadera
     const t = Estado.tapadera(this.registry);
-    const ty = y + 316;
+    const ty = y + 344;
     const color = t >= 70 ? 0x3f6212 : t >= 40 ? 0xb45309 : 0x9a3412;
     g.fillStyle(0x000000, 0.12).fillRoundedRect(x + 2, ty + 3, w, 86, 8);
     g.fillStyle(0xffffff).fillRoundedRect(x, ty, w, 86, 8);
