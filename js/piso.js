@@ -22,7 +22,8 @@ class PisoScene extends EscenaJugable {
       [1090, 735, 140, 210],  // mesita
       [1520, 300, 215, 335],  // estantería
       [1805, 440, 290, 465],  // cama
-      [580, 1060, 415, 230]   // cajas de la mudanza
+      // cajas de la mudanza (una por una, para poder acercarse a cada caja)
+      [585, 1130, 80, 160], [665, 1075, 145, 215], [810, 1135, 55, 155], [865, 1170, 130, 120]
     ].forEach(([x, y, w, h]) => this.bloqueos.push(new Phaser.Geom.Rectangle(x, y, w, h)));
   }
 
@@ -36,7 +37,7 @@ class PisoScene extends EscenaJugable {
     const mirarCama = () => this.decir(['Alex: Cinco minutos más... No. Hoy no.']);
     this.anadirPunto(1950, 960, 120, 'mirar la cama', mirarCama);   // a los pies de la cama
     this.anadirPunto(1765, 680, 110, 'mirar la cama', mirarCama);   // lateral de la cama
-    this.anadirPunto(800, 1020, 120, 'mirar las cajas', () => this.mirarCajas());
+    this.anadirPunto(790, 1100, 190, 'mirar las cajas', () => this.mirarCajas());
     this.anadirPunto(545, 1000, 110, 'salir', () => this.salir());
 
     const vuelveDeLaPrueba = datos && datos.tras === 'nexus';

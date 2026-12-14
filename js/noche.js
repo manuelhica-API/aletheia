@@ -33,7 +33,7 @@ class NocheScene extends PisoScene {
     // Cosas con las que interactuar
     this.anadirPunto(670, 820, 120, 'usar el portátil', () => this.usarPortatil());
     this.anadirPunto(1630, 690, 110, 'mirar la estantería', () => this.mirarEstanteria());
-    this.anadirPunto(800, 1020, 120, 'mirar las cajas', () =>
+    this.anadirPunto(790, 1100, 190, 'mirar las cajas', () =>
       this.decir(['Alex: Tecnología, Historia, Lengua, las fotos de Roma... De todo menos Filosofía.']));
     this.anadirPunto(1950, 960, 120, 'acostarse', () => this.acostarse());   // a los pies de la cama
     this.anadirPunto(1765, 680, 110, 'acostarse', () => this.acostarse());   // lateral de la cama

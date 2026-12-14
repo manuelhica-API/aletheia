@@ -102,7 +102,7 @@ class InformeScene extends PisoScene {
     this.anadirPunto(670, 820, 120, 'escribir el informe', () => this.usarPortatil());
     this.anadirPunto(1630, 690, 110, 'mirar la estantería', () =>
       this.decir(['Los apuntes de Platón. Esta mañana eran un idioma raro. Ahora casi se entienden.']));
-    this.anadirPunto(800, 1020, 120, 'mirar las cajas', () =>
+    this.anadirPunto(790, 1100, 190, 'mirar las cajas', () =>
       this.decir(['Alex: Las fotos de Roma. Me pregunto si en alguna sale Marín.']));
     this.anadirPunto(1950, 960, 120, 'acostarse', () => this.acostarse());
     this.anadirPunto(1765, 680, 110, 'acostarse', () => this.acostarse());
