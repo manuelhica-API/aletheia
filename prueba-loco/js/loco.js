@@ -13,6 +13,8 @@ const HOJAS = {
   tendero: [179, 262], vecina: [142, 259], caballero: [115, 254]
 };
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
+const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
+const PULSA = TACTIL ? 'Toca' : 'E';
 // Retrato de cada nombre en los diálogos («Nombre!:» en el guion = gritando)
 const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero' };
 
@@ -68,7 +70,7 @@ class PortadaScene extends Phaser.Scene {
       s.on('pointerdown', () => this.empezar(n));
       e.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.empezar(n));
     });
-    this.add.text(640, 680, 'Flechas o WASD para andar · E para hablar · también se juega tocando la pantalla', { fontFamily: FUENTE, fontSize: '16px', color: '#a8977a' }).setOrigin(0.5);
+    this.add.text(640, 680, TACTIL ? 'Arrastra el dedo para andar · toca para hablar y pasar los diálogos' : 'Flechas o WASD para andar · E para hablar y pasar los diálogos', { fontFamily: FUENTE, fontSize: '16px', color: '#a8977a' }).setOrigin(0.5);
     this.input.keyboard.on('keydown-LEFT', () => this.empezar('chico'));
     this.input.keyboard.on('keydown-RIGHT', () => this.empezar('chica'));
   }
@@ -125,7 +127,7 @@ class PlazaScene extends Phaser.Scene {
       { quien: this.vecina, texto: 'hablar con la vecina', accion: () => this.hablarVecina(), activo: () => this.fase !== 'loco' && this.fase !== 'perdido' },
       { quien: this.caballero, texto: 'hablar con el caballero', accion: () => this.hablarCaballero(), activo: () => this.fase !== 'loco' && this.fase !== 'perdido' },
       { x: 1280, y: 760, r: 120, texto: 'mirar la iglesia', accion: () => this.mirarIglesia(), activo: () => this.fase === 'paseo' },
-      { x: 1275, y: 920, r: 280, texto: 'mirar la fuente', accion: () => this.decir(['La fuente de la plaza. El agua cae igual que todos los días. Las palomas se pelean por las migas del pan.']), activo: () => this.fase === 'paseo' }
+      { x: 1275, y: 1050, r: 130, texto: 'mirar la fuente', accion: () => this.decir(['La fuente de la plaza. El agua cae igual que todos los días. Las palomas se pelean por las migas del pan.']), activo: () => this.fase === 'paseo' }
     ];
 
     this.cameras.main.fadeIn(800, 20, 17, 15);
@@ -195,7 +197,7 @@ class PlazaScene extends Phaser.Scene {
     this.txtNombre = sf(this.add.text(70, 542, '', { fontFamily: FUENTE, fontSize: '20px', fontStyle: 'bold', color: '#e8b04a' })).setDepth(D + 1).setVisible(false);
     this.txtDialogo = sf(this.add.text(70, 572, '', { fontFamily: FUENTE, fontSize: '26px', color: '#f3e6c8', wordWrap: { width: 1140 }, lineSpacing: 6 })).setDepth(D + 1).setVisible(false);
     this.retrato = sf(this.add.image(190, 704, 'retrato_loco').setOrigin(0.5, 1).setScale(0.78)).setDepth(D + 2).setVisible(false);
-    this.txtSigue = sf(this.add.text(1214, 686, 'E ▸', { fontFamily: FUENTE, fontSize: '18px', color: '#a8977a' }).setOrigin(1, 0.5)).setDepth(D + 1).setVisible(false);
+    this.txtSigue = sf(this.add.text(1214, 686, TACTIL ? '▸' : 'E ▸', { fontFamily: FUENTE, fontSize: '18px', color: '#a8977a' }).setOrigin(1, 0.5)).setDepth(D + 1).setVisible(false);
     this.aviso = this.add.text(0, 0, '', { fontFamily: FUENTE, fontSize: '20px', color: '#e8b04a', backgroundColor: '#14110fcc', padding: { x: 10, y: 4 } })
       .setOrigin(0.5, 1).setDepth(8000).setVisible(false).setInteractive({ useHandCursor: true });
     this.aviso.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); if (this.puntoActivo) this.usarPunto(this.puntoActivo); });
@@ -218,13 +220,50 @@ class PlazaScene extends Phaser.Scene {
     this.teclaEsp = this.input.keyboard.addKey('SPACE');
     this.teclaIntro = this.input.keyboard.addKey('ENTER');
     this.destino = null;
+    this.toque = null;
+    this.joy = null;
+    // Joystick tenue: solo se ve mientras se arrastra
+    this.joyBase = this.add.circle(0, 0, 62, 0x14110f, 0.22).setStrokeStyle(3, 0xf3e6c8, 0.6).setScrollFactor(0).setDepth(8500).setVisible(false);
+    this.joyMando = this.add.circle(0, 0, 26, 0xf3e6c8, 0.6).setScrollFactor(0).setDepth(8501).setVisible(false);
+
     this.input.on('pointerdown', p => {
       if (this.hablando) { this.siguienteLinea(); return; }
       if (this.eligiendo || this.bloqueado) return;
-      // Tocar para andar (las coordenadas del mundo ya tienen en cuenta la cámara)
-      const w = this.cameras.main.getWorldPoint(p.x, p.y);
-      this.destino = this.desorientado ? [2 * this.yo.x - w.x, 2 * this.yo.y - w.y] : [w.x, w.y];
+      this.toque = { x0: p.x, y0: p.y, arrastre: false };
     });
+    this.input.on('pointermove', p => {
+      const t = this.toque;
+      if (!t || !p.isDown) return;
+      const dx = p.x - t.x0, dy = p.y - t.y0, d = Math.hypot(dx, dy);
+      if (!t.arrastre && d > 14) {
+        t.arrastre = true;
+        this.destino = null;
+        this.joyBase.setPosition(t.x0, t.y0).setVisible(true);
+        this.joyMando.setVisible(true);
+      }
+      if (t.arrastre) {
+        const r = Math.min(d, 62);
+        this.joyMando.setPosition(t.x0 + dx / d * r, t.y0 + dy / d * r);
+        this.joy = d > 8 ? [dx / d, dy / d, Math.min(1, Math.max(0.35, d / 62))] : null;
+      }
+    });
+    const soltar = p => {
+      const t = this.toque;
+      this.toque = null;
+      this.joy = null;
+      this.joyBase.setVisible(false); this.joyMando.setVisible(false);
+      if (!t || t.arrastre || this.hablando || this.eligiendo || this.bloqueado) return;
+      // Toque corto: si hay algo con lo que interactuar, se usa; si no, se anda hasta allí
+      const w = this.cameras.main.getWorldPoint(p.x, p.y);
+      const pa = this.puntoActivo;
+      if (pa) {
+        const px = pa.quien ? pa.quien.x : pa.x, py = pa.quien ? pa.quien.y - 50 : pa.y;
+        if (Phaser.Math.Distance.Between(w.x, w.y, px, py) < 170 || Phaser.Math.Distance.Between(w.x, w.y, this.yo.x, this.yo.y - 50) < 120) { this.usarPunto(pa); return; }
+      }
+      this.destino = this.desorientado ? [2 * this.yo.x - w.x, 2 * this.yo.y - w.y] : [w.x, w.y];
+    };
+    this.input.on('pointerup', soltar);
+    this.input.on('pointerupoutside', soltar);
   }
 
   objetivo(t) { this.txtObjetivo.setText(t).setVisible(!!t); }
@@ -236,6 +275,8 @@ class PlazaScene extends Phaser.Scene {
     this.alFinal = alFinal || null;
     this.hablando = true;
     this.destino = null;
+    this.toque = null; this.joy = null;
+    if (this.joyBase) { this.joyBase.setVisible(false); this.joyMando.setVisible(false); }
     this.pararYo();
     this.aviso.setVisible(false);
     this.siguienteLinea();
@@ -329,13 +370,15 @@ class PlazaScene extends Phaser.Scene {
     if (this.cursores.right.isDown || this.wasd.D.isDown) vx += 1;
     if (this.cursores.up.isDown || this.wasd.W.isDown) vy -= 1;
     if (this.cursores.down.isDown || this.wasd.S.isDown) vy += 1;
+    let fuerza = 1;
+    if (!vx && !vy && this.joy) { vx = this.joy[0]; vy = this.joy[1]; fuerza = this.joy[2]; }
     if (vx || vy) { this.destino = null; if (this.desorientado) { vx = -vx; vy = -vy; } }
     else if (this.destino) {
       const dx = this.destino[0] - this.yo.x, dy = this.destino[1] - this.yo.y;
       if (Math.hypot(dx, dy) < 8) this.destino = null; else { vx = dx; vy = dy; }
     }
     if (vx || vy) {
-      const n = Math.hypot(vx, vy), v = 230 * delta / 1000;
+      const n = Math.hypot(vx, vy), v = 230 * fuerza * delta / 1000;
       const nx = this.yo.x + vx / n * v, ny = this.yo.y + vy / n * v;
       let movio = false;
       if (this.puedePisar(nx, ny)) { this.yo.setPosition(nx, ny); movio = true; }
@@ -357,7 +400,7 @@ class PlazaScene extends Phaser.Scene {
       if (d < r && d < dm) { dm = d; mejor = p; }
     });
     this.puntoActivo = mejor;
-    if (mejor) this.aviso.setText('E · ' + mejor.texto).setPosition(this.yo.x, this.yo.y - this.yo.displayHeight - 8).setVisible(true);
+    if (mejor) this.aviso.setText(PULSA + ' · ' + mejor.texto).setPosition(this.yo.x, this.yo.y - this.yo.displayHeight - 8).setVisible(true);
     else this.aviso.setVisible(false);
     if (mejor && pulsaE) this.usarPunto(mejor);
 

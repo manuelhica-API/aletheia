@@ -8,11 +8,20 @@
     html, body { margin: 0; height: 100%; background: #14110f; overflow: hidden; }
     #juego { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
     canvas { touch-action: none; }
+    #girar { display: none; position: fixed; inset: 0; background: #14110f; color: #f3e6c8; z-index: 10;
+      font: 20px "Helvetica Neue", Helvetica, Arial, sans-serif; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+    @media (orientation: portrait) and (pointer: coarse) { #girar { display: flex; } }
   </style>
 </head>
 <body>
   <div id="juego"></div>
+  <div id="girar">Gira el móvil para jugar ↻</div>
   <script src="lib/phaser.min.js"></script>
   <script src="js/loco.js"></script>
+  <script>
+    // Al girar el móvil, se recoloca el juego
+    const ajustar = () => [60, 300, 800].forEach(ms => setTimeout(() => window.game && game.scale.refresh(), ms));
+    addEventListener('resize', ajustar); addEventListener('orientationchange', ajustar);
+  </script>
 </body>
 </html>
