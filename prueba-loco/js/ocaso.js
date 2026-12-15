@@ -212,8 +212,44 @@ class OcasoScene extends EscenaBase {
       'Se hace de noche. Una noche larga.'
     ], () => {
       Sonido.callar(2.5);
-      this.irA('mar');
+      this.irA('puerto');
     });
+  }
+}
+
+// =====================================================================
+// EL PUERTO AL AMANECER: bajar al embarcadero y soltar la amarra
+// =====================================================================
+const SUELO_PUERTO = [[0, 520], [150, 560], [400, 650], [580, 745], [700, 790], [1000, 795], [1300, 785], [1600, 765], [1600, 900], [0, 900]];
+const BLOQUES_PUERTO = [[0, 690, 140, 150], [60, 660, 160, 120], [290, 800, 450, 100], [1390, 780, 210, 70], [1360, 790, 120, 60], [600, 830, 260, 70]];
+
+class PuertoScene extends EscenaBase {
+  constructor() { super('puerto'); }
+  init() { this.yendo = false; this.bloqueado = false; }
+
+  create() {
+    this.montar({ fondo: 'puerto', suelo: SUELO_PUERTO, bloques: BLOQUES_PUERTO, yo: [160, 640, 'derecha'], noche: 0.45 });
+    this.add.rectangle(-100, -100, 1480, 920, 0xffc89a, 0.3).setOrigin(0).setScrollFactor(0).setDepth(6001).setBlendMode(Phaser.BlendModes.MULTIPLY);
+    this.tweens.add({ targets: this.oscuridad, fillAlpha: 0.05, duration: 20000 });
+    this.faro = this.luz(1316, 108, 0.6, 0.8);
+    this.tweens.add({ targets: this.faro, alpha: 0.3, duration: 1200, yoyo: true, repeat: -1 });
+    this.puntos = [
+      { x: 1120, y: 790, r: 130, texto: 'subir a la barca', accion: () => this.zarpar() },
+      { x: 500, y: 720, r: 120, texto: 'mirar el mar', accion: () => this.decir(['Al fondo, el horizonte empieza a clarear. No está despejado del todo. Pero se ve lejos.']) }
+    ];
+    Sonido.iniciar();
+    Sonido.callar(0.3);
+    Sonido.ambiente('mar', 0.35, 4);
+    Sonido.ambiente('viento', 0.1, 4);
+    this.time.delayedCall(900, () => this.decir([
+      'Después de la noche más larga, amanece.',
+      'El puerto está en silencio. Las barcas siguen amarradas, esperando.'
+    ], () => this.objetivo('Baja al embarcadero de la derecha y sube a una barca.')));
+  }
+
+  zarpar() {
+    this.objetivo('');
+    this.decir(['Sueltas la amarra. La barca se separa del muelle.'], () => { Sonido.callar(2); this.irA('mar'); });
   }
 }
 

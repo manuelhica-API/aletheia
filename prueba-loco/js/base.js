@@ -10,13 +10,16 @@ const ESCALA = 0.47;                    // tamaño de los personajes sobre el fo
 // Tamaño de fotograma de cada hoja (3 columnas × 4 filas: abajo, izquierda, derecha, arriba)
 const HOJAS = {
   loco: [134, 250], loco_apagado: [134, 250], chico: [115, 252], chica: [109, 244],
-  tendero: [179, 262], vecina: [142, 259], caballero: [115, 254]
+  tendero: [179, 262], vecina: [142, 259], caballero: [115, 254],
+  tribu_hombre: [155, 247], tribu_mujer: [149, 248], pensador: [173, 244],
+  embalsamador: [122, 259], heraclito: [154, 252], platon: [143, 248]
 };
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
 const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
 const PULSA = TACTIL ? 'Toca' : 'E';
 // Retrato de cada nombre en los diálogos («Nombre!:» en el guion = gritando)
-const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe' };
+const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe',
+  Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon' };
 const NOMBRE_PROFE = 'Manuel, el profe';
 // Capas recortadas con su silueta (farolas, árboles...) para pasar por detrás: { escena: [{ n, x, y, base }] } en píxeles del fondo
 const CAPAS = {};
@@ -25,13 +28,14 @@ const CAPAS = {};
 class PortadaScene extends Phaser.Scene {
   constructor() { super('portada'); }
   preload() {
-    ['plaza', 'calle', 'plazuela', 'iglesia'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
+    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
       this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png');
       this.load.image('retrato_' + n + '_grito', 'assets/retrato_' + n + '_grito.png');
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png');
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png');
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png');
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
@@ -39,9 +43,9 @@ class PortadaScene extends Phaser.Scene {
   create() {
     this.add.image(0, 0, 'plaza').setOrigin(0).setScale(0.5).setAlpha(0.35);
     this.add.rectangle(0, 0, 1280, 720, 0x14110f, 0.55).setOrigin(0);
-    this.add.text(640, 150, 'EL LOCO', { fontFamily: FUENTE, fontSize: '64px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(8);
-    this.add.text(640, 215, 'Friedrich Nietzsche · La gaya ciencia, § 125', { fontFamily: FUENTE, fontSize: '22px', color: '#d6c3a0' }).setOrigin(0.5);
-    this.add.text(640, 330, 'Una mañana de mercado. ¿Quién vas a ser?', { fontFamily: FUENTE, fontSize: '22px', color: '#f3e6c8' }).setOrigin(0.5);
+    this.add.text(640, 150, 'LOS JUEGOS DEL PROFE', { fontFamily: FUENTE, fontSize: '56px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(8);
+    this.add.text(640, 215, 'Friedrich Nietzsche · los textos de la PAU', { fontFamily: FUENTE, fontSize: '22px', color: '#d6c3a0' }).setOrigin(0.5);
+    this.add.text(640, 330, '¿Quién vas a ser?', { fontFamily: FUENTE, fontSize: '22px', color: '#f3e6c8' }).setOrigin(0.5);
     [['chico', 470, 'Él'], ['chica', 810, 'Ella']].forEach(([n, x, t]) => {
       const s = this.add.sprite(x, 520, n, 1).setScale(0.8).setInteractive({ useHandCursor: true });
       const e = this.add.text(x, 600, t, { fontFamily: FUENTE, fontSize: '24px', color: '#f3e6c8' }).setOrigin(0.5);
@@ -93,9 +97,9 @@ class PortadaScene extends Phaser.Scene {
 const JUEGOS = [
   { titulo: '§125 · El loco', sub: 'La gaya ciencia · «Dios ha muerto»', escena: 'plaza' },
   { titulo: '§343 · Lo que significa nuestra alegría', sub: 'La gaya ciencia · el ocaso y la aurora', escena: 'ocaso' },
-  { titulo: '§110 · Origen del conocimiento', sub: 'La gaya ciencia · los errores que conservan la vida', escena: null },
-  { titulo: '§355 · Nuestro concepto de «conocimiento»', sub: 'La gaya ciencia · lo familiar y lo extraño', escena: null },
-  { titulo: 'Crepúsculo de los ídolos', sub: 'La «razón» en la filosofía · la fábula del mundo verdadero', escena: null }
+  { titulo: '§110 · Origen del conocimiento', sub: 'La gaya ciencia · los errores que conservan la vida', escena: 'tribu' },
+  { titulo: '§355 · Nuestro concepto de «conocimiento»', sub: 'La gaya ciencia · lo familiar y lo extraño', escena: 'conocido' },
+  { titulo: 'Crepúsculo de los ídolos', sub: 'La «razón» en la filosofía · la fábula del mundo verdadero', escena: 'taller' }
 ];
 
 // =====================================================================
@@ -306,7 +310,7 @@ class EscenaBase extends Phaser.Scene {
   //   · un objeto { t: texto, nota: explicación del profe }
   //   · una función, que se ejecuta al llegar a ella
   decir(lineas, alFinal) {
-    this.cola = lineas.slice();
+    this.cola = [].concat(...lineas.map(l => this.trocear(l)));
     this.alFinal = alFinal || null;
     this.hablando = true;
     this.toque = null; this.joy = null;
@@ -314,6 +318,28 @@ class EscenaBase extends Phaser.Scene {
     this.pararYo();
     this.aviso.setVisible(false);
     this.siguienteLinea();
+  }
+
+  // Una frase demasiado larga para la caja se parte en trozos por las frases (la nota va con el primero)
+  trocear(l) {
+    if (typeof l === 'function') return [l];
+    const texto = typeof l === 'object' ? l.t : l;
+    const m = texto.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
+    const habla = m && (m[1] in RETRATOS);
+    const prefijo = habla ? m[1] + m[2] + ': ' : '', cuerpo = habla ? m[3] : texto;
+    const limite = habla ? 185 : 245;
+    if (cuerpo.length <= limite) return [l];
+    const frases = cuerpo.split(/(?<=[.!?…»)]) (?=[«¿¡(A-ZÁÉÍÓÚÑ0-9])|(?<=[;:]) /);
+    const trozos = [];
+    frases.forEach(f => {
+      const ult = trozos.length - 1;
+      if (ult >= 0 && (trozos[ult] + ' ' + f).length <= limite) trozos[ult] += ' ' + f;
+      else trozos.push(f);
+    });
+    return trozos.map((t, i) => {
+      const s = prefijo + (i > 0 ? '… ' : '') + t;
+      return typeof l === 'object' && i === 0 ? { t: s, nota: l.nota } : s;
+    });
   }
 
   siguienteLinea() {
@@ -330,10 +356,13 @@ class EscenaBase extends Phaser.Scene {
     }
     let l = this.cola.shift();
     if (typeof l === 'object') { this.notaActual = l.nota; l = l.t; }
-    const m = l.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
+    let m = l.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
+    // Solo es un personaje si el nombre es de alguien (si no, es narración con dos puntos: «Así pues: ...»)
+    if (m && !(m[1] in RETRATOS) && m[1] !== 'Cartel') m = null;
     // Después de romper la linterna, el retrato del loco la lleva apagada
     const quien = m && m[1] === 'Loco' && this.loco && this.loco.clave === 'loco_apagado' ? 'loco_apagado' : m && RETRATOS[m[1]];
-    const clave = quien ? 'retrato_' + quien + (m[2] ? '_grito' : '') : null;
+    let clave = quien ? 'retrato_' + quien + (m[2] ? '_grito' : '') : null;
+    if (clave && !this.textures.exists(clave)) clave = 'retrato_' + quien;
     if (this.saltarVoz) this.saltarVoz = false;
     else if (m) {
       if (m[2] && m[1] === 'Loco') Sonido.grito();
@@ -473,7 +502,9 @@ class EscenaBase extends Phaser.Scene {
       const n = Math.hypot(vx, vy), v = 230 * fuerza * delta / 1000;
       const nx = this.yo.x + vx / n * v, ny = this.yo.y + vy / n * v;
       let movio = false;
-      if (this.puedePisar(nx, ny)) { this.yo.setPosition(nx, ny); movio = true; }
+      // Si por lo que sea estás en un sitio no pisable, puedes salir andando en cualquier dirección
+      const atascado = !this.puedePisar(this.yo.x, this.yo.y);
+      if (this.puedePisar(nx, ny) || (atascado && this.suelo.contains(nx, ny))) { this.yo.setPosition(nx, ny); movio = true; }
       else if (vx && this.puedePisar(nx, this.yo.y)) { this.yo.x = nx; movio = true; }
       else if (vy && this.puedePisar(this.yo.x, ny)) { this.yo.y = ny; movio = true; }
       const dir = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'derecha' : 'izquierda') : (vy > 0 ? 'abajo' : 'arriba');
@@ -513,5 +544,44 @@ class EscenaBase extends Phaser.Scene {
   usarPunto(p) {
     if (p.quien) { this.mirarA(this.yo, p.quien); this.mirarA(p.quien, this.yo); }
     p.accion();
+  }
+
+  // ---------- Piezas comunes de los juegos ----------
+  // Barra con etiqueta en la interfaz: devuelve { poner(v 0-1) }
+  barra(x, y, etiqueta, color, v = 0) {
+    const D = 8900, ancho = 260;
+    const t = this.add.text(x, y, etiqueta, { fontFamily: FUENTE, fontSize: '16px', fontStyle: 'bold', color: '#f3e6c8' }).setScrollFactor(0).setDepth(D);
+    const fondo = this.add.rectangle(x, y + 24, ancho, 14, 0x14110f, 0.85).setOrigin(0).setStrokeStyle(2, 0xa8977a).setScrollFactor(0).setDepth(D);
+    const lleno = this.add.rectangle(x + 2, y + 26, (ancho - 4) * v, 10, color).setOrigin(0).setScrollFactor(0).setDepth(D);
+    const b = { v, objetos: [t, fondo, lleno] };
+    b.poner = nv => { b.v = Phaser.Math.Clamp(nv, 0, 1); this.tweens.add({ targets: lleno, width: (ancho - 4) * b.v, duration: 600, ease: 'Quad.easeOut' }); };
+    b.ver = si => b.objetos.forEach(o => o.setVisible(si));
+    return b;
+  }
+
+  // Palabra grande que aparece y se va en el centro de la pantalla
+  rotulo(texto, tam = 46, color = '#f3e6c8', ms = 1800) {
+    const t = this.add.text(640, 300, texto, { fontFamily: FUENTE, fontSize: tam + 'px', fontStyle: 'bold', color, align: 'center', wordWrap: { width: 1100 } })
+      .setOrigin(0.5).setScrollFactor(0).setDepth(9400).setAlpha(0).setScale(1.15);
+    this.tweens.add({ targets: t, alpha: 1, scale: 1, duration: 400, yoyo: true, hold: ms, onComplete: () => t.destroy() });
+  }
+
+  // Cartel final común a todos los juegos
+  cartelFin(titulo, sub, totalNotas) {
+    this.bloqueado = true;
+    this.objetivo('');
+    Sonido.callar(3);
+    this.tweens.add({ targets: this.velo, fillAlpha: 1, duration: 1500, onComplete: () => {
+      const t = (y, s, tam, c) => this.add.text(640, y, s, { fontFamily: FUENTE, fontSize: tam, color: c, align: 'center', wordWrap: { width: 1000 } }).setOrigin(0.5).setScrollFactor(0).setDepth(9600);
+      t(280, titulo, '44px', '#f3e6c8');
+      t(345, sub, '24px', '#d6c3a0');
+      t(430, 'Notas del profe que has abierto: ' + (this.registry.get('notas') || 0) + ' de ' + totalNotas, '20px', '#a8977a');
+      t(650, TACTIL ? 'Fin · toca para volver al menú' : 'Fin · pulsa E para volver al menú', '16px', '#6f6250');
+      this.time.delayedCall(800, () => {
+        const volver = () => this.scene.start('portada');
+        this.alTocar = volver;
+        this.alPulsar = volver;
+      });
+    } });
   }
 }

@@ -239,7 +239,8 @@ const Sonido = {
 
   // Una voz: sílabas cortas con la «altura» del personaje
   voz(quien) {
-    const alturas = { loco: [130, 0.15], vecina: [260, 0.1], tendero: [115, 0.12], caballero: [175, 0.1], profe: [150, 0.11], narrador: [0, 0] };
+    const alturas = { loco: [130, 0.15], vecina: [260, 0.1], tendero: [115, 0.12], caballero: [175, 0.1], profe: [150, 0.11], narrador: [0, 0],
+      tribu_hombre: [105, 0.12], tribu_mujer: [230, 0.1], pensador: [95, 0.12], embalsamador: [140, 0.1], heraclito: [110, 0.12], platon: [125, 0.11] };
     const [f0, v] = alturas[quien] || [180, 0.09];
     if (!f0) return;
     const n = 3 + Math.floor(Math.random() * 3);
@@ -340,6 +341,40 @@ const Sonido = {
     this.ruido(0.5, { frec: 400, hasta: 2600, q: 2, vol: 0.3, ataque: 0.2 });
     this.tono(180, 0.5, { hasta: 360, tipo: 'triangle', vol: 0.12, ataque: 0.15 });
   },
+
+  // Fuego de campamento: chasquidos sueltos sobre un rumor grave
+  crear_fuego() {
+    const a = this.nuevoAmbiente(), c = this.ctx;
+    const s = c.createBufferSource(); s.buffer = this.ruidoBuf; s.loop = true;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
+    const g = c.createGain(); g.gain.value = 0.35;
+    s.connect(f); f.connect(g); g.connect(a.gain); s.start();
+    const chasquido = () => {
+      if (!this.ambientes.fuego || this.ambientes.fuego.nivel <= 0) { setTimeout(chasquido, 400); return; }
+      const t = this.t, b = c.createBufferSource(); b.buffer = this.ruidoBuf;
+      const bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = 1800 + Math.random() * 2500; bf.Q.value = 2;
+      const bg = c.createGain(); bg.gain.setValueAtTime(0.5 + Math.random() * 0.5, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      b.connect(bf); bf.connect(bg); bg.connect(a.gain); b.start(t, Math.random()); b.stop(t + 0.05);
+      setTimeout(chasquido, 80 + Math.random() * 500);
+    };
+    chasquido();
+    return a;
+  },
+
+  // Canto del gallo («del positivismo»)
+  gallo() {
+    [[620, 0, 0.12], [880, 0.14, 0.12], [990, 0.3, 0.45], [700, 0.78, 0.25]].forEach(([f, c, d]) =>
+      this.tono(f, d, { tipo: 'sawtooth', vol: 0.08, cuando: c, hasta: f * 0.92, filtro: 2200, reverb: 0.3 }));
+  },
+
+  // Vendas que se enrollan
+  venda() { this.ruido(0.18, { frec: 2400, hasta: 900, q: 1.2, vol: 0.25 }); },
+
+  // Algo que se reconoce: un acorde que se resuelve
+  alivio() { [392, 494, 587].forEach((f, i) => this.tono(f, 0.6, { tipo: 'triangle', vol: 0.05, cuando: i * 0.06, reverb: 0.3 })); },
+
+  // Algo que se vuelve extraño: dos notas que no se resuelven
+  extranar() { [415, 440].forEach((f, i) => this.tono(f, 0.9, { tipo: 'sine', vol: 0.06, cuando: i * 0.05, reverb: 0.5 })); },
 
   // Apagar todos los ambientes poco a poco
   callar(segundos = 2) { Object.keys(this.ambientes).forEach(k => this.ambiente(k, 0, segundos)); }
