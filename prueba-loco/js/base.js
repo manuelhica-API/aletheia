@@ -12,14 +12,16 @@ const HOJAS = {
   loco: [134, 250], loco_apagado: [134, 250], chico: [115, 252], chica: [109, 244],
   tendero: [179, 262], vecina: [142, 259], caballero: [115, 254],
   tribu_hombre: [155, 247], tribu_mujer: [149, 248], pensador: [173, 244],
-  embalsamador: [122, 259], heraclito: [154, 252], platon: [143, 248]
+  embalsamador: [122, 259], heraclito: [154, 252], platon: [143, 248],
+  socrates: [172, 252], simmias: [143, 243], cebes: [135, 249], glaucon: [130, 248], carcelero: [162, 256], geometra: [149, 246]
 };
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
 const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
 const PULSA = TACTIL ? 'Toca' : 'E';
 // Retrato de cada nombre en los diálogos («Nombre!:» en el guion = gritando)
 const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe',
-  Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon' };
+  Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon',
+  'Sócrates': 'socrates', Simmias: 'simmias', Cebes: 'cebes', 'Glaucón': 'glaucon', Carcelero: 'carcelero', 'Geómetra': 'geometra' };
 const NOMBRE_PROFE = 'Manuel, el profe';
 // Capas recortadas con su silueta (farolas, árboles...) para pasar por detrás: { escena: [{ n, x, y, base }] } en píxeles del fondo
 const CAPAS = {};
@@ -28,7 +30,7 @@ const CAPAS = {};
 class PortadaScene extends Phaser.Scene {
   constructor() { super('portada'); }
   preload() {
-    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
+    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
       this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png');
@@ -36,7 +38,7 @@ class PortadaScene extends Phaser.Scene {
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png');
     ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
-    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png');
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png');
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
@@ -45,7 +47,7 @@ class PortadaScene extends Phaser.Scene {
     this.add.image(0, 0, 'plaza').setOrigin(0).setScale(0.5).setAlpha(0.35);
     this.add.rectangle(0, 0, 1280, 720, 0x14110f, 0.55).setOrigin(0);
     this.add.text(640, 150, 'LOS JUEGOS DEL PROFE', { fontFamily: FUENTE, fontSize: '56px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(8);
-    this.add.text(640, 215, 'Friedrich Nietzsche · los textos de la PAU', { fontFamily: FUENTE, fontSize: '22px', color: '#d6c3a0' }).setOrigin(0.5);
+    this.add.text(640, 215, 'Platón · Descartes · Nietzsche · Ortega', { fontFamily: FUENTE, fontSize: '22px', color: '#d6c3a0' }).setOrigin(0.5);
     this.add.text(640, 330, '¿Quién vas a ser?', { fontFamily: FUENTE, fontSize: '22px', color: '#f3e6c8' }).setOrigin(0.5);
     [['chico', 470, 'Él'], ['chica', 810, 'Ella']].forEach(([n, x, t]) => {
       const s = this.add.sprite(x, 520, n, 1).setScale(0.8).setInteractive({ useHandCursor: true });
@@ -64,23 +66,41 @@ class PortadaScene extends Phaser.Scene {
     Sonido.iniciar();
     Sonido.elegir();
     this.registry.set('quien', quien);
+    this.menuAutores();
+  }
+
+  fondoMenu(titulo, sub) {
     this.children.removeAll(true);
     this.add.image(0, 0, 'plaza').setOrigin(0).setScale(0.5).setAlpha(0.3);
     this.add.rectangle(0, 0, 1280, 720, 0x14110f, 0.65).setOrigin(0);
-    this.add.text(640, 110, 'LOS JUEGOS DEL PROFE · NIETZSCHE', { fontFamily: FUENTE, fontSize: '30px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(4);
-    this.add.text(640, 156, 'Elige un texto', { fontFamily: FUENTE, fontSize: '20px', color: '#a8977a' }).setOrigin(0.5);
-    JUEGOS.forEach((j, i) => {
-      const y = 236 + i * 92;
-      const listo = !!j.escena;
-      const caja = this.add.rectangle(640, y, 760, 82, 0x1a1512, 0.92).setStrokeStyle(2, listo ? 0xa8977a : 0x4a4036);
-      this.add.text(300, y - 22, j.titulo, { fontFamily: FUENTE, fontSize: '24px', fontStyle: 'bold', color: listo ? '#f3e6c8' : '#6f6250' });
-      this.add.text(300, y + 10, listo ? j.sub : j.sub + ' · próximamente', { fontFamily: FUENTE, fontSize: '16px', color: listo ? '#d6c3a0' : '#6f6250' });
-      if (!listo) return;
-      caja.setInteractive({ useHandCursor: true });
-      caja.on('pointerover', () => caja.setStrokeStyle(2, 0xe8b04a));
-      caja.on('pointerout', () => caja.setStrokeStyle(2, 0xa8977a));
-      caja.on('pointerdown', () => this.jugar(j));
+    this.add.text(640, 100, titulo, { fontFamily: FUENTE, fontSize: '30px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(4);
+    this.add.text(640, 146, sub, { fontFamily: FUENTE, fontSize: '20px', color: '#a8977a' }).setOrigin(0.5);
+  }
+
+  caja(y, titulo, sub, listo, accion) {
+    const caja = this.add.rectangle(640, y, 760, 82, 0x1a1512, 0.92).setStrokeStyle(2, listo ? 0xa8977a : 0x4a4036);
+    this.add.text(300, y - 22, titulo, { fontFamily: FUENTE, fontSize: '24px', fontStyle: 'bold', color: listo ? '#f3e6c8' : '#6f6250' });
+    this.add.text(300, y + 10, listo ? sub : sub + ' · próximamente', { fontFamily: FUENTE, fontSize: '16px', color: listo ? '#d6c3a0' : '#6f6250' });
+    if (!listo) return;
+    caja.setInteractive({ useHandCursor: true });
+    caja.on('pointerover', () => caja.setStrokeStyle(2, 0xe8b04a));
+    caja.on('pointerout', () => caja.setStrokeStyle(2, 0xa8977a));
+    caja.on('pointerdown', accion);
+  }
+
+  menuAutores() {
+    this.fondoMenu('LOS JUEGOS DEL PROFE', 'Elige un autor');
+    AUTORES.forEach((a, i) => {
+      const listos = a.juegos.filter(j => j.escena).length;
+      this.caja(236 + i * 92, a.nombre, a.sub + (listos ? ' · ' + listos + (listos === 1 ? ' juego' : ' juegos') : ''), listos > 0, () => { Sonido.elegir(); this.menuJuegos(a); });
     });
+  }
+
+  menuJuegos(a) {
+    this.fondoMenu('LOS JUEGOS DEL PROFE · ' + a.nombre.toUpperCase(), 'Elige un texto');
+    a.juegos.forEach((j, i) => this.caja(236 + i * 92, j.titulo, j.sub, !!j.escena, () => this.jugar(j)));
+    const volver = this.add.text(70, 40, '← Autores', { fontFamily: FUENTE, fontSize: '18px', color: '#d6c3a0', backgroundColor: '#1a1512', padding: { x: 12, y: 6 } }).setInteractive({ useHandCursor: true });
+    volver.on('pointerdown', () => { Sonido.tic(); this.menuAutores(); });
   }
 
   jugar(j) {
@@ -94,13 +114,22 @@ class PortadaScene extends Phaser.Scene {
   }
 }
 
-// Juegos disponibles (los que no tienen escena aún salen como «próximamente»)
+// Juegos disponibles por autor (los que no tienen escena aún salen como «próximamente»)
 const JUEGOS = [
   { titulo: '§125 · El loco', sub: 'La gaya ciencia · «Dios ha muerto»', escena: 'plaza' },
   { titulo: '§343 · Lo que significa nuestra alegría', sub: 'La gaya ciencia · el ocaso y la aurora', escena: 'ocaso' },
   { titulo: '§110 · Origen del conocimiento', sub: 'La gaya ciencia · los errores que conservan la vida', escena: 'tribu' },
   { titulo: '§355 · Nuestro concepto de «conocimiento»', sub: 'La gaya ciencia · lo familiar y lo extraño', escena: 'conocido' },
   { titulo: 'Crepúsculo de los ídolos', sub: 'La «razón» en la filosofía · la fábula del mundo verdadero', escena: 'taller' }
+];
+const AUTORES = [
+  { nombre: 'Platón', sub: 'Fedón · República VI', juegos: [
+    { titulo: 'Fedón · Lo igual en sí', sub: 'La cárcel de Sócrates · conocer es recordar', escena: 'celda' },
+    { titulo: 'República VI · El sol y la línea', sub: 'La Idea de Bien y los grados del conocimiento', escena: 'jardin' }
+  ] },
+  { nombre: 'Descartes', sub: 'Discurso del método · Meditaciones', juegos: [] },
+  { nombre: 'Nietzsche', sub: 'La gaya ciencia · Crepúsculo de los ídolos', juegos: JUEGOS },
+  { nombre: 'Ortega', sub: 'El tema de nuestro tiempo', juegos: [] }
 ];
 
 // =====================================================================
