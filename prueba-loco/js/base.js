@@ -66,7 +66,10 @@ class PortadaScene extends Phaser.Scene {
     Sonido.iniciar();
     Sonido.elegir();
     this.registry.set('quien', quien);
-    this.menuAutores();
+    // Enlace directo a un autor: ?autor=platon
+    const pedido = (new URLSearchParams(location.search).get('autor') || '').toLowerCase();
+    const autor = AUTORES.find(a => a.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === pedido);
+    if (autor) this.menuJuegos(autor); else this.menuAutores();
   }
 
   fondoMenu(titulo, sub) {
