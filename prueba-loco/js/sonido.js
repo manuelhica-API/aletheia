@@ -217,7 +217,7 @@ const Sonido = {
 
   // Una voz: sílabas cortas con la «altura» del personaje
   voz(quien) {
-    const alturas = { loco: [130, 0.15], vecina: [260, 0.1], tendero: [115, 0.12], caballero: [175, 0.1], narrador: [0, 0] };
+    const alturas = { loco: [130, 0.15], vecina: [260, 0.1], tendero: [115, 0.12], caballero: [175, 0.1], profe: [150, 0.11], narrador: [0, 0] };
     const [f0, v] = alturas[quien] || [180, 0.09];
     if (!f0) return;
     const n = 3 + Math.floor(Math.random() * 3);
@@ -297,6 +297,26 @@ const Sonido = {
     this.ruido(0.6, { tipo: 'lowpass', frec: 500, hasta: 120, vol: 0.25, reverb: 0.6 });
     this.tono(65, 0.8, { hasta: 40, vol: 0.4, reverb: 0.6 });
     this.ruido(0.3, { frec: 350, q: 1, vol: 0.3, reverb: 0.5 });
+  },
+
+  // Trueno lejano: chasquido y retumbo largo
+  trueno() {
+    this.ruido(0.35, { tipo: 'lowpass', frec: 1800, hasta: 400, vol: 0.5, reverb: 0.6 });
+    this.ruido(3.8, { tipo: 'lowpass', frec: 420, hasta: 70, vol: 0.55, ataque: 0.25, reverb: 0.9 });
+    this.ruido(2.6, { frec: 220, hasta: 90, q: 0.7, vol: 0.4, ataque: 0.4, cuando: 0.3, reverb: 0.8 });
+    this.tono(48, 3.2, { hasta: 30, vol: 0.4, ataque: 0.3 });
+  },
+
+  // Una vela que se apaga: soplo corto
+  vela() {
+    this.ruido(0.35, { tipo: 'bandpass', frec: 900, hasta: 300, q: 0.8, vol: 0.22, ataque: 0.04 });
+    this.tono(700, 0.25, { hasta: 420, vol: 0.03, reverb: 0.5 });
+  },
+
+  // La brújula cambia de dirección
+  giro() {
+    this.ruido(0.5, { frec: 400, hasta: 2600, q: 2, vol: 0.3, ataque: 0.2 });
+    this.tono(180, 0.5, { hasta: 360, tipo: 'triangle', vol: 0.12, ataque: 0.15 });
   },
 
   // Apagar todos los ambientes poco a poco
