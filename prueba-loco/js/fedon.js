@@ -286,7 +286,8 @@ class CeldaScene extends EscenaBase {
 // =====================================================================
 // ANTES DE NACER: el alma entre las Ideas
 // =====================================================================
-const SUELO_IDEAS = [[130, 300], [330, 185], [560, 190], [610, 240], [565, 330], [650, 370], [800, 330], [950, 370], [1030, 330], [1040, 250], [1190, 180], [1420, 250], [1440, 300], [1220, 370], [1200, 420], [1220, 520], [1090, 560], [1210, 630], [1500, 640], [1600, 700], [1600, 900], [1000, 900], [1010, 800], [1120, 690], [950, 610], [800, 660], [650, 610], [560, 640], [540, 800], [520, 900], [0, 900], [0, 700], [300, 650], [560, 590], [560, 520], [390, 480], [380, 420], [550, 360], [420, 330]];
+// Incluye las dos escaleras de arriba y las terrazas a las que llevan
+const SUELO_IDEAS = [[130, 300], [215, 255], [215, 210], [225, 95], [130, 92], [0, 92], [0, 0], [210, 0], [300, 80], [325, 95], [318, 195], [330, 185], [560, 190], [610, 240], [565, 330], [650, 370], [800, 330], [950, 370], [1030, 330], [1040, 250], [1190, 180], [1290, 165], [1375, 92], [1395, 40], [1420, 0], [1600, 0], [1600, 60], [1475, 95], [1460, 130], [1385, 210], [1420, 250], [1440, 300], [1220, 370], [1200, 420], [1220, 520], [1090, 560], [1210, 630], [1500, 640], [1600, 700], [1600, 900], [1000, 900], [1010, 800], [1120, 690], [950, 610], [800, 660], [650, 610], [560, 640], [540, 800], [520, 900], [0, 900], [0, 700], [300, 650], [560, 590], [560, 520], [390, 480], [380, 420], [550, 360], [420, 330]];
 const BLOQUES_IDEAS = [[320, 190, 130, 90], [1160, 180, 140, 90], [110, 560, 110, 150], [1360, 560, 110, 150], [1130, 690, 110, 140], [170, 150, 40, 160], [775, 150, 40, 160]];
 const PEDESTALES = [
   { idea: 'Lo Igual en sí', x: 1060, y: 780, ve: 'Dos varas de oro, perfectamente iguales. Ni un pelo de diferencia. No «casi»: iguales.' },
@@ -309,7 +310,7 @@ class IdeasScene extends EscenaBase {
     this.aura = this.add.image(0, 0, 'halo').setBlendMode(Phaser.BlendModes.ADD).setScale(0.6).setAlpha(0.5);
     this.porFotograma = (t) => { this.aura.setPosition(this.yo.x, this.yo.y - 60).setDepth(this.yo.depth - 1); this.yo.y += Math.sin(t / 400) * 0.15; };
     PEDESTALES.forEach(p => { const l = this.luz(p.x, p.y - 70, 0.6, 0.5); this.tweens.add({ targets: l, alpha: 0.25, duration: 1400, yoyo: true, repeat: -1 }); });
-    this.puntos = PEDESTALES.map(p => ({ x: p.x, y: p.y, r: 150, texto: 'contemplar', activo: () => !this.vistos.has(p.idea) && !this.naciendo, accion: () => this.contemplar(p) }));
+    this.puntos = PEDESTALES.map(p => ({ x: p.x, y: p.y, r: 260, texto: 'contemplar', activo: () => !this.vistos.has(p.idea) && !this.naciendo, accion: () => this.contemplar(p) }));
 
     Sonido.iniciar();
     Sonido.callar(0.5);
