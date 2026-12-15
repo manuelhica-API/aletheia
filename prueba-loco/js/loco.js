@@ -38,11 +38,8 @@ const BLOQUES = [
 const FUENTE_AGUA = { x: 797, y: 575, rx: 155, ry: 70 };
 // Capas que tapan a quien pasa por detrás: [x, y, ancho, alto, y de la base]
 const DELANTE = [
-  [300, 588, 312, 214, 800],   // puestos de abajo a la izquierda
-  [990, 584, 306, 206, 790],   // puestos de abajo a la derecha
-  [936, 632, 36, 170, 798],    // farola de abajo
-  [205, 486, 150, 140, 628],   // árbol izquierdo
-  [1250, 486, 145, 136, 622]   // árbol derecho
+  [205, 486, 150, 84, 628],    // copa del árbol izquierdo
+  [1250, 486, 145, 82, 622]    // copa del árbol derecho
 ];
 const FAROLAS = [[360, 352], [1241, 352], [953, 658]];
 
