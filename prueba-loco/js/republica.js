@@ -176,8 +176,9 @@ class JardinScene extends EscenaBase {
 // =====================================================================
 // LA COLINA DE LAS CUATRO TERRAZAS: el símil de la línea
 // =====================================================================
-const SUELO_TERRAZAS = [[0, 0], [1600, 0], [1600, 900], [0, 900]];
-const BLOQUES_TERRAZAS = [[330, 600, 600, 90], [1165, 655, 435, 80], [0, 350, 605, 172], [805, 330, 795, 105], [470, 100, 580, 160], [1270, 120, 330, 160], [480, 20, 210, 70], [890, 80, 280, 60], [1270, 100, 330, 60], [930, 430, 420, 132], [1400, 480, 170, 110], [1400, 350, 150, 120], [310, 245, 385, 105], [830, 160, 200, 140], [280, 345, 190, 40], [0, 0, 470, 200], [0, 590, 330, 110]];
+// El suelo sigue un poco por encima del dibujo: la explanada blanca se alarga hacia arriba
+const SUELO_TERRAZAS = [[0, -260], [1600, -260], [1600, 900], [0, 900]];
+const BLOQUES_TERRAZAS = [[330, 600, 600, 90], [1165, 655, 435, 80], [0, 350, 605, 172], [805, 330, 795, 105], [470, 100, 580, 160], [1270, 120, 330, 160], [480, 20, 210, 70], [890, 80, 280, 60], [1270, 100, 330, 60], [930, 430, 420, 132], [1400, 480, 170, 110], [1400, 350, 150, 120], [310, 245, 385, 105], [830, 160, 200, 140], [280, 345, 190, 40], [0, 0, 470, 200], [0, -260, 480, 260], [0, 590, 330, 110]];
 const TRAMOS = [
   { id: 'eikasia', nombre: 'Imágenes · conjetura', corto: 'Conjetura', peso: 1, color: 0x6f7f8f },
   { id: 'pistis', nombre: 'Cosas · creencia', corto: 'Creencia', peso: 2, color: 0x8f9f6f },
@@ -191,15 +192,27 @@ class TerrazasScene extends EscenaBase {
 
   create() {
     this.montar({ fondo: 'terrazas', suelo: SUELO_TERRAZAS, bloques: BLOQUES_TERRAZAS, elipses: [[380, 770, 300, 75]], yo: [1050, 860, 'arriba'], noche: 0, escala: 0.55 });
+    // Encima del dibujo, la explanada continúa: mármol y luz, para que nadie quede cortado
+    if (!this.textures.exists('luz_cima')) {
+      const c = this.textures.createCanvas('luz_cima', 18, 250), x = c.getContext();
+      const gr = x.createLinearGradient(0, 0, 0, 250);
+      gr.addColorStop(0, '#fffdf6'); gr.addColorStop(1, '#e0e0d5');
+      x.fillStyle = gr; x.fillRect(0, 0, 18, 250); c.refresh();
+    }
+    this.add.image(480 * K, -260 * K, 'luz_cima').setOrigin(0).setDisplaySize(2560 - 480 * K, 260 * K + 2).setDepth(-1);
+    this.add.rectangle(0, -260 * K, 480 * K, 260 * K, 0x6f8f4f).setOrigin(0).setDepth(-1);
+    this.cameras.main.setBounds(0, -260 * K, 2560, 1440 + 260 * K);
     this.socrates = this.npc('socrates', ...P(900, 860), 'derecha');
     this.glaucon = this.npc('glaucon', ...P(1180, 860), 'izquierda');
+    // Al llegar arriba, empieza solo
+    this.alMoverse = () => { if (this.fase === 'cima' && this.yo.y < 60 * K) this.tramo4(); };
     this.geometra = this.npc('geometra', ...P(560, 385), 'izquierda');
-    this.cima = this.luz(1000, 40, 2.2, 0);
+    this.cima = this.luz(1000, -120, 2.6, 0);
     this.puntos = [
       { x: 440, y: 860, r: 170, texto: 'mirar el estanque', activo: () => this.fase === 'estanque', accion: () => this.tramo1() },
       { x: 1010, y: 620, r: 150, texto: 'mirar el caballo', activo: () => this.fase === 'caballo', accion: () => this.tramo2() },
       { quien: this.geometra, r: 150, texto: 'hablar con el geómetra', activo: () => this.fase === 'geometra', accion: () => this.tramo3() },
-      { x: 1000, y: 50, r: 200, texto: 'mirar hacia arriba', activo: () => this.fase === 'cima', accion: () => this.tramo4() }
+      { x: 1000, y: -60, r: 260, texto: 'mirar hacia arriba', activo: () => this.fase === 'cima', accion: () => this.tramo4() }
     ];
     this.barraLinea();
     Sonido.iniciar();
@@ -340,9 +353,9 @@ class TerrazasScene extends EscenaBase {
       () => this.llenar(2),
       'Sócrates: Ahí está su límite: parte de supuestos y no sube más allá. Ven arriba, al último tramo.'
     ], () => {
-      this.mover(this.socrates, 790, 40); this.mirar(this.socrates, 'abajo');
+      this.mover(this.socrates, 820, -110); this.mirar(this.socrates, 'abajo');
       this.fase = 'cima';
-      this.objetivo('Sube a la explanada blanca.');
+      this.objetivo('Sube a la explanada blanca, arriba del todo.');
     });
   }
 
