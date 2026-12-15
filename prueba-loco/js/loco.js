@@ -597,7 +597,9 @@ class PlazaScene extends Phaser.Scene {
       () => { Sonido.golpe(); this.saltarVoz = true; this.cameras.main.shake(400, 0.006); },
       'Loco!: ¡Dios ha muerto! ¡Dios sigue muerto! ¡Y nosotros lo hemos matado!',
       'Loco: ¿Cómo nos consolaremos, los asesinos de todos los asesinos? Lo más sagrado y poderoso que tenía el mundo se ha desangrado bajo nuestros cuchillos.',
-      'Loco: ¿No es la grandeza de este acto demasiado grande para nosotros? ¿No tendremos que convertirnos nosotros mismos en dioses, solo para parecer dignos de él?'
+      'Loco: ¿Quién nos limpiará esta sangre? ¿Con qué agua podríamos purificarnos? ¿Qué ritos de expiación, qué juegos sagrados tendremos que inventar?',
+      'Loco: ¿No es la grandeza de este acto demasiado grande para nosotros? ¿No tendremos que convertirnos nosotros mismos en dioses, solo para parecer dignos de él?',
+      'Loco!: ¡Nunca hubo un acto más grande! Y todo el que nazca después de nosotros pertenecerá, por este acto, a una historia más alta que toda la historia habida hasta ahora.'
     ], () => this.silencio());
   }
 
