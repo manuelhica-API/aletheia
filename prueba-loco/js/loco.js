@@ -70,7 +70,7 @@ class PortadaScene extends Phaser.Scene {
       s.on('pointerdown', () => this.empezar(n));
       e.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.empezar(n));
     });
-    this.add.text(640, 680, TACTIL ? 'Arrastra el dedo para andar · toca para hablar y pasar los diálogos' : 'Flechas o WASD para andar · E para hablar y pasar los diálogos', { fontFamily: FUENTE, fontSize: '16px', color: '#a8977a' }).setOrigin(0.5);
+    this.add.text(640, 680, TACTIL ? 'Arrastra el dedo para andar · toca la pantalla para hablar y pasar los diálogos' : 'Flechas o WASD para andar · E para hablar y pasar los diálogos', { fontFamily: FUENTE, fontSize: '16px', color: '#a8977a' }).setOrigin(0.5);
     this.input.keyboard.on('keydown-LEFT', () => this.empezar('chico'));
     this.input.keyboard.on('keydown-RIGHT', () => this.empezar('chica'));
   }
@@ -253,14 +253,8 @@ class PlazaScene extends Phaser.Scene {
       this.joy = null;
       this.joyBase.setVisible(false); this.joyMando.setVisible(false);
       if (!t || t.arrastre || this.hablando || this.eligiendo || this.bloqueado) return;
-      // Toque corto: si hay algo con lo que interactuar, se usa; si no, se anda hasta allí
-      const w = this.cameras.main.getWorldPoint(p.x, p.y);
-      const pa = this.puntoActivo;
-      if (pa) {
-        const px = pa.quien ? pa.quien.x : pa.x, py = pa.quien ? pa.quien.y - 50 : pa.y;
-        if (Phaser.Math.Distance.Between(w.x, w.y, px, py) < 170 || Phaser.Math.Distance.Between(w.x, w.y, this.yo.x, this.yo.y - 50) < 120) { this.usarPunto(pa); return; }
-      }
-      this.destino = this.desorientado ? [2 * this.yo.x - w.x, 2 * this.yo.y - w.y] : [w.x, w.y];
+      // Toque corto en cualquier sitio = tecla E: habla o mira lo que haya al lado
+      if (this.puntoActivo) this.usarPunto(this.puntoActivo);
     };
     this.input.on('pointerup', soltar);
     this.input.on('pointerupoutside', soltar);
@@ -400,7 +394,13 @@ class PlazaScene extends Phaser.Scene {
       if (d < r && d < dm) { dm = d; mejor = p; }
     });
     this.puntoActivo = mejor;
-    if (mejor) this.aviso.setText(PULSA + ' · ' + mejor.texto).setPosition(this.yo.x, this.yo.y - this.yo.displayHeight - 8).setVisible(true);
+    if (mejor) {
+      if (this.aviso.text !== PULSA + ' · ' + mejor.texto) {
+        this.aviso.setText(PULSA + ' · ' + mejor.texto);
+        this.aviso.input.hitArea.setTo(0, 0, this.aviso.width, this.aviso.height);
+      }
+      this.aviso.setPosition(this.yo.x, this.yo.y - this.yo.displayHeight - 8).setVisible(true);
+    }
     else this.aviso.setVisible(false);
     if (mejor && pulsaE) this.usarPunto(mejor);
 
