@@ -69,6 +69,8 @@ class PortadaScene extends Phaser.Scene {
   empezar(quien) {
     if (this.yendo) return;
     this.yendo = true;
+    Sonido.iniciar();
+    Sonido.elegir();
     this.cameras.main.fadeOut(500, 20, 17, 15);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('plaza', { quien }));
   }
@@ -122,6 +124,11 @@ class PlazaScene extends Phaser.Scene {
     ];
 
     this.cameras.main.fadeIn(800, 20, 17, 15);
+    Sonido.iniciar();
+    Sonido.callar(0.3);
+    Sonido.ambiente('mercado', 0.8, 2.5);
+    Sonido.ambiente('fuente', 0.6, 2.5);
+    this.distPasos = 0;
     this.time.delayedCall(700, () => this.decir([
       'Mediodía. Día de mercado. La plaza huele a pan, a fruta madura y a piedra caliente.',
       'Hace sol. Hace tanto sol que nadie ha encendido las farolas desde el invierno.'
@@ -158,7 +165,14 @@ class PlazaScene extends Phaser.Scene {
     const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'derecha' : 'izquierda') : (dy > 0 ? 'abajo' : 'arriba');
     s.dir = dir;
     s.anims.play(s.clave + '-' + dir, true);
-    this.tweens.add({ targets: s, x, y, duration: d / vel * 1000, onUpdate: () => s.setDepth(s.y), onComplete: () => {
+    let px = s.x, py = s.y;
+    this.tweens.add({ targets: s, x, y, duration: d / vel * 1000, onUpdate: () => {
+      s.setDepth(s.y);
+      if (s === this.loco) {
+        s.dpasos = (s.dpasos || 0) + Math.hypot(s.x - px, s.y - py); px = s.x; py = s.y;
+        if (s.dpasos > 60) { s.dpasos = 0; Sonido.pasoLoco(); }
+      }
+    }, onComplete: () => {
       if (ruta.length > 1) this.caminar(s, ruta.slice(1), vel, alAcabar);
       else { s.anims.stop(); s.setFrame(FILA[dir] * 3 + 1); if (alAcabar) alAcabar(); }
     } });
@@ -201,6 +215,9 @@ class PlazaScene extends Phaser.Scene {
       t.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); if (this.eligiendo) { this.sel = i; this.confirmarEleccion(); } });
       return t;
     });
+    this.btnSonido = sf(this.add.text(1256, 22, Sonido.silenciado ? 'Sonido: no' : 'Sonido: sí', { fontFamily: FUENTE, fontSize: '16px', color: '#f3e6c8', backgroundColor: '#14110fcc', padding: { x: 10, y: 6 } }).setOrigin(1, 0))
+      .setDepth(D + 3).setInteractive({ useHandCursor: true });
+    this.btnSonido.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); Sonido.iniciar(); this.btnSonido.setText(Sonido.alternar() ? 'Sonido: sí' : 'Sonido: no'); });
     this.velo = this.add.rectangle(0, 0, 1280, 720, 0x0d0b0a, 0).setOrigin(0).setScrollFactor(0).setDepth(9500);
   }
 
@@ -280,6 +297,12 @@ class PlazaScene extends Phaser.Scene {
     const l = this.cola.shift();
     const m = l.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
     const clave = m && RETRATOS[m[1]] ? 'retrato_' + RETRATOS[m[1]] + (m[2] ? '_grito' : '') : null;
+    if (this.saltarVoz) this.saltarVoz = false;
+    else if (m) {
+      if (m[2] && m[1] === 'Loco') Sonido.grito();
+      else if (m[2]) Sonido.risas();
+      else Sonido.voz(RETRATOS[m[1]] || 'otro');
+    }
     const x0 = clave ? 360 : 70;
     if (clave) {
       const nuevo = this.retrato.texture.key !== clave || !this.retrato.visible;
@@ -319,6 +342,7 @@ class PlazaScene extends Phaser.Scene {
 
   confirmarEleccion() {
     this.eligiendo = false;
+    Sonido.elegir();
     [this.cajaElegir, this.txtPregunta, ...this.botones].forEach(o => o.setVisible(false));
     this.opciones[this.sel].accion();
   }
@@ -342,7 +366,7 @@ class PlazaScene extends Phaser.Scene {
     const pulsaE = J(this.teclaE) || J(this.teclaEsp) || J(this.teclaIntro);
     if (this.hablando) { if (pulsaE) this.siguienteLinea(); return; }
     if (this.eligiendo) {
-      if (J(this.cursores.down) || J(this.wasd.S)) { this.sel = (this.sel + 1) % this.opciones.length; this.pintarEleccion(); }
+      if (J(this.cursores.down) || J(this.wasd.S)) { this.sel = (this.sel + 1) % this.opciones.length; this.pintarEleccion(); Sonido.tic(); }
       if (J(this.cursores.up) || J(this.wasd.W)) { this.sel = (this.sel + this.opciones.length - 1) % this.opciones.length; this.pintarEleccion(); }
       if (pulsaE) this.confirmarEleccion();
       return;
@@ -372,7 +396,11 @@ class PlazaScene extends Phaser.Scene {
       else this.destino = null;
       const dir = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'derecha' : 'izquierda') : (vy > 0 ? 'abajo' : 'arriba');
       this.yo.dir = dir;
-      if (movio) this.yo.anims.play(this.yo.clave + '-' + dir, true); else this.pararYo();
+      if (movio) {
+        this.yo.anims.play(this.yo.clave + '-' + dir, true);
+        this.distPasos += v;
+        if (this.distPasos > 62) { this.distPasos = 0; Sonido.paso(); }
+      } else this.pararYo();
       this.yo.setDepth(this.yo.y);
     } else this.pararYo();
 
@@ -455,6 +483,7 @@ class PlazaScene extends Phaser.Scene {
     this.pararYo();
     this.objetivo('');
     this.loco = this.personaje('loco', ...P(30, 560), 'derecha');
+    Sonido.ambiente('mercado', 0.45, 2);
     this.luzLinterna.setAlpha(0.55);
     this.cameras.main.stopFollow();
     this.cameras.main.pan(P(500, 520)[0], P(500, 520)[1], 1400, 'Sine.easeInOut');
@@ -476,6 +505,7 @@ class PlazaScene extends Phaser.Scene {
       'Caballero: ¿Se le ha perdido? ¿Como a un niño pequeño?',
       'Vecina: ¿O es que se ha escondido? ¿Nos tiene miedo?',
       'Tendero!: ¡Se habrá embarcado! ¡Habrá emigrado!',
+      () => Sonido.risas(),
       'Así gritaban y se reían, todos a la vez.'
     ], () => {
       this.cameras.main.startFollow(this.yo, true, 0.08, 0.08);
@@ -493,6 +523,7 @@ class PlazaScene extends Phaser.Scene {
     this.objetivo('');
     this.mirarA(this.loco, this.yo);
     this.decir([
+      () => Sonido.ambiente('mercado', 0.15, 2),
       'El loco salta en medio de ellos y los atraviesa con la mirada.',
       'Loco!: ¿Adónde se ha ido Dios? ¡Yo os lo voy a decir!',
       'Loco!: ¡Lo hemos matado! Vosotros y yo. Todos nosotros somos sus asesinos.',
@@ -508,15 +539,24 @@ class PlazaScene extends Phaser.Scene {
   }
 
   borrarHorizonte() {
+    Sonido.barrido();
+    Sonido.ambiente('mercado', 0.05, 3);
     this.tweens.add({ targets: this.horizonte, alpha: 0.9, duration: 2500 });
   }
 
   soltarSol() {
+    Sonido.caidaSol();
+    Sonido.ambiente('mercado', 0, 4);
+    Sonido.ambiente('fuente', 0.25, 4);
+    Sonido.ambiente('dron', 0.7, 4);
+    Sonido.ambiente('viento', 0.4, 4);
     this.tweens.add({ targets: this.oscuridad, fillAlpha: 0.32, duration: 3000 });
     this.tweens.add({ targets: this.frio, fillAlpha: 0.25, duration: 3000 });
   }
 
   caer() {
+    Sonido.ambiente('viento', 0.8, 3);
+    Sonido.torcer(true);
     const cam = this.cameras.main;
     this.balanceo = this.tweens.add({ targets: cam, rotation: { from: -0.035, to: 0.035 }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
@@ -525,6 +565,8 @@ class PlazaScene extends Phaser.Scene {
   perdido() {
     this.fase = 'perdido';
     this.desorientado = true;
+    Sonido.vertigo();
+    this.time.delayedCall(2000, () => Sonido.ambiente('latido', 1, 1));
     // El loco se aleja un poco, para que haya que volver a él
     // El loco se va al otro lado de la fuente: hay que volver a él con el mundo del revés
     this.locoListo = false;
@@ -534,6 +576,7 @@ class PlazaScene extends Phaser.Scene {
       if (this.locoListo && Phaser.Math.Distance.Between(this.yo.x, this.yo.y, this.loco.x, this.loco.y) < 120 && !this.hablando) {
         this.alMoverse = null;
         this.desorientado = false;
+        Sonido.ambiente('latido', 0, 1.5);
         this.discurso2();
       }
     };
@@ -544,12 +587,14 @@ class PlazaScene extends Phaser.Scene {
     this.objetivo('');
     this.mirarA(this.loco, this.yo); this.mirarA(this.yo, this.loco);
     this.decir([
-      () => { this.tweens.add({ targets: this.oscuridad, fillAlpha: 0.62, duration: 4000 }); this.tweens.add({ targets: this.luzLinterna, alpha: 0.95, scale: 2, duration: 4000 }); },
+      () => { Sonido.ambiente('dron', 1, 4); Sonido.ambiente('viento', 0.9, 4); Sonido.ambiente('fuente', 0, 4);
+        this.tweens.add({ targets: this.oscuridad, fillAlpha: 0.62, duration: 4000 }); this.tweens.add({ targets: this.luzLinterna, alpha: 0.95, scale: 2, duration: 4000 }); },
       'Loco: ¿No vamos errando como a través de una nada infinita? ¿No sentimos el aliento del espacio vacío?',
       'Loco: ¿No hace más frío? ¿No viene continuamente la noche, y más noche?',
-      () => this.farolas.forEach((f, i) => this.tweens.add({ targets: f, alpha: 0.75, duration: 900, delay: i * 400 })),
+      () => this.farolas.forEach((f, i) => { this.tweens.add({ targets: f, alpha: 0.75, duration: 900, delay: i * 400 }); this.time.delayedCall(i * 400, () => Sonido.farola()); }),
       'Loco: ¿No hay que encender linternas a mediodía?',
       'Loco: ¿No oímos todavía el ruido de los sepultureros que entierran a Dios? ¿No olemos todavía la putrefacción divina? También los dioses se pudren.',
+      () => { Sonido.golpe(); this.saltarVoz = true; this.cameras.main.shake(400, 0.006); },
       'Loco!: ¡Dios ha muerto! ¡Dios sigue muerto! ¡Y nosotros lo hemos matado!',
       'Loco: ¿Cómo nos consolaremos, los asesinos de todos los asesinos? Lo más sagrado y poderoso que tenía el mundo se ha desangrado bajo nuestros cuchillos.',
       'Loco: ¿No es la grandeza de este acto demasiado grande para nosotros? ¿No tendremos que convertirnos nosotros mismos en dioses, solo para parecer dignos de él?'
@@ -561,6 +606,8 @@ class PlazaScene extends Phaser.Scene {
   // =====================================================================
   silencio() {
     this.fase = 'final';
+    Sonido.torcer(false);
+    Sonido.callar(2.5);
     this.bloqueado = true;
     if (this.balanceo) { this.balanceo.stop(); this.tweens.add({ targets: this.cameras.main, rotation: 0, duration: 1200 }); }
     this.decir([
@@ -579,6 +626,7 @@ class PlazaScene extends Phaser.Scene {
     const x = this.loco.x + (this.loco.dir === 'izquierda' ? -30 : 30), y = this.loco.y;
     this.loco.setTexture('loco_apagado', this.loco.frame.name);
     this.loco.clave = 'loco_apagado';
+    Sonido.cristal();
     this.tweens.killTweensOf(this.luzLinterna);
     this.tweens.add({ targets: this.luzLinterna, alpha: 0, duration: 250 });
     for (let i = 0; i < 16; i++) {
@@ -591,6 +639,9 @@ class PlazaScene extends Phaser.Scene {
 
   haciaLaIglesia() {
     this.bloqueado = false;
+    Sonido.ambiente('viento', 0.3, 3);
+    Sonido.campana(196, 0.1);
+    this.tanido = this.time.addEvent({ delay: 5200, loop: true, callback: () => Sonido.campana(196, 0.1) });
     this.objetivo('Sigue al loco.');
     this.caminar(this.loco, [P(700, 430), P(805, 405), P(805, 330)], 110, () => {
       this.mirar(this.loco, 'arriba');
@@ -600,6 +651,8 @@ class PlazaScene extends Phaser.Scene {
 
   enLaIglesia() {
     this.fase = 'iglesia';
+    if (this.tanido) this.tanido.remove();
+    Sonido.ambiente('coro', 0.9, 3);
     this.objetivo('');
     this.mirar(this.loco, 'abajo');
     this.decir([
@@ -607,6 +660,7 @@ class PlazaScene extends Phaser.Scene {
       'Cuando lo echaban fuera y le pedían explicaciones, contestaba siempre lo mismo:',
       'Loco: ¿Qué son ahora estas iglesias, sino las tumbas y los sepulcros de Dios?',
       () => this.mirar(this.loco, 'arriba'),
+      () => this.time.delayedCall(1400, () => { Sonido.puerta(); Sonido.ambiente('coro', 0.25, 1.5); }),
       'Entra en la iglesia. La puerta se cierra detrás de él.'
     ], () => {
       this.tweens.add({ targets: this.loco, alpha: 0, duration: 900, onComplete: () => { this.loco.setVisible(false); this.preguntas(); } });
@@ -644,6 +698,8 @@ class PlazaScene extends Phaser.Scene {
       'Esa es la pregunta que Nietzsche nos deja: si ya no hay un sentido dado desde fuera, ¿quién tiene que crearlo?'
     ], () => {
       this.bloqueado = true;
+      Sonido.callar(3);
+      Sonido.campana(131, 0.12);
       this.tweens.add({ targets: this.velo, fillAlpha: 1, duration: 1500, onComplete: () => {
         const t = (y, s, tam, c) => this.add.text(640, y, s, { fontFamily: FUENTE, fontSize: tam, color: c, align: 'center', wordWrap: { width: 1000 } }).setOrigin(0.5).setScrollFactor(0).setDepth(9600);
         t(290, 'Dios ha muerto.', '44px', '#f3e6c8');
