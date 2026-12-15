@@ -15,9 +15,14 @@ class CafeteriaScene extends EscenaJugable {
   create() {
     this.prepararEscena('cafeteria', 2560, 1440);
     const r = this.registry;
-    this.zonas.push(new Phaser.Geom.Rectangle(440, 640, 1680, 570), new Phaser.Geom.Rectangle(280, 760, 160, 450), new Phaser.Geom.Rectangle(2120, 760, 170, 450));
+    // El suelo es un trapecio (las paredes laterales van en diagonal): se aproxima por franjas
+    for (let y = 640; y < 1190; y += 30) {
+      const izq = 430 - 0.248 * (y - 450) + 45, der = 2124 + 0.248 * (y - 450) - 45;
+      this.zonas.push(new Phaser.Geom.Rectangle(izq, y, der - izq, 31));
+    }
     [[710, 390, 1140, 250], [280, 796, 130, 334], [260, 1040, 90, 150]]
-      .concat(MESAS_CAFETERIA.map(([x, y]) => [x - 95, y - 55, 190, 110]))
+      // Mesa con sus sillas laterales y la del fondo, y aparte la silla de delante
+      .concat(...MESAS_CAFETERIA.map(([x, y]) => [[x - 150, y - 110, 300, 175], [x - 50, y + 50, 100, 115]]))
       .forEach(([x, y, w, h]) => this.bloqueos.push(new Phaser.Geom.Rectangle(x, y, w, h)));
 
     this.carla = this.anadirNPC('carla', 1160, 800, 'derecha');
@@ -25,11 +30,12 @@ class CafeteriaScene extends EscenaJugable {
     this.anadirNPC('alumno', 810, 1030, 'derecha');
     this.anadirNPC('alumna', 1050, 1030, 'izquierda');
     this.anadirNPC('alumna', 1890, 1030, 'derecha');
+    this.nico = this.anadirNPC('alumno', 2130, 1030, 'izquierda');
     this.anadirNPC('alumno', 1860, 690, 'abajo');
 
     this.anadirPunto(1160, 800, 110, 'hablar con Carla', () => this.hablarCarla());
     this.anadirPunto(1400, 800, 110, 'hablar con Dani', () => this.hablarDani());
-    this.anadirPunto(930, 1018, 150, 'mirar los móviles de esa mesa', () => this.mirarMoviles());
+    this.anadirPunto(930, 1018, 200, 'mirar los móviles de esa mesa', () => this.mirarMoviles());
     this.anadirPunto(1860, 700, 130, 'mirar al chico del fondo', () => this.decir([
       'Un chico de 1.º le pregunta en voz alta a su móvil: «ATLAS, ¿me gusta Lucía?».',
       'El móvil contesta: «Sí. Desde octubre». El chico se pone rojo y asiente.',
@@ -39,6 +45,7 @@ class CafeteriaScene extends EscenaJugable {
       'En la barra, un cartel nuevo: «Pide con ATLAS y no hagas cola». Debajo, una cola enorme de gente mirando el móvil.',
       'Alex pide un bocadillo a la antigua: hablando.'
     ]));
+    this.anadirPunto(2010, 1018, 200, 'jugar a las cartas con Nico', () => this.cartasNico());
     this.anadirPunto(1280, 1160, 110, 'salir de la cafetería', () => this.salir());
 
     this.crearAlex(1280, 1130, 'arriba');
@@ -86,6 +93,61 @@ class CafeteriaScene extends EscenaJugable {
       this.registry.set('c2_cafeteria', true);
       this.carla.setFrame(fotogramaQuieto('derecha'));
       this.ponerObjetivo('Ve a la biblioteca: Marín está allí en el recreo.');
+    });
+  }
+
+  // Minijuego opcional: «Tumba la carta»
+  cartasNico() {
+    const r = this.registry;
+    const jugar = () => Cartas.abrir(this, (puntos, total) => this.trasCartas(puntos, total));
+    if (r.get('c2_cartas')) {
+      this.hablarCon(this.nico, ['Nico: ¿Otra? Siempre acaba igual: la última carta no la tumba nadie.'], () => this.elegir('¿Otra partida?', [
+        { texto: 'Venga, otra.', accion: jugar },
+        { texto: 'Ahora no.', accion: () => {} }
+      ]));
+      return;
+    }
+    if (r.get('c2_cartasVisto')) {
+      this.hablarCon(this.nico, ['Nico: ¿La revancha?'], () => this.elegir('¿Jugar a «Tumba la carta»?', [
+        { texto: 'Juego.', accion: jugar },
+        { texto: 'Luego.', accion: () => {} }
+      ]));
+      return;
+    }
+    r.set('c2_cartasVisto', true);
+    this.hablarCon(this.nico, [
+      'Un chico de 2.º A baraja unas cartas caseras, escritas a mano. Se llama Nico.',
+      'Nico: ¿Juegas? Es un juego que nos enseñó Marín el año pasado. «Tumba la carta».',
+      'Nico: Cada carta dice algo que das por seguro. Tú tienes tres dudas para tumbarla: los sentidos, el sueño y el genio maligno. De menos a más fuerte.',
+      'Nico: La gracia es tumbarla con la duda más pequeña que baste. Con un cañón cae cualquier cosa; eso no tiene mérito.',
+      'Nico: Y hay una carta trampa. Esa no la ha tumbado nadie. Ni Marín.'
+    ], () => this.elegir('¿Juegas con Nico?', [
+      { texto: 'Reparte.', accion: jugar },
+      { texto: 'Ahora no.', accion: () => this.decir(['Nico: Aquí estaré. El recreo es largo.']) }
+    ]));
+  }
+
+  trasCartas(puntos, total) {
+    const r = this.registry;
+    this.nico.setFrame(fotogramaQuieto('izquierda'));
+    if (puntos === null) { this.decir(['Nico: ¿Te rajas? La carta trampa te espera.']); return; }
+    if (puntos < 7) {
+      this.decir(['Nico: ' + String(puntos).replace('.', ',') + ' de ' + total + '. No está mal, pero se puede afinar. ¿La revancha cuando quieras?']);
+      return;
+    }
+    if (r.get('c2_cartas')) {
+      this.decir(['Nico: ' + String(puntos).replace('.', ',') + ' de ' + total + '. Tú ya juegas mejor que yo.']);
+      return;
+    }
+    r.set('c2_cartas', true);
+    this.decir([
+      'Nico: ' + String(puntos).replace('.', ',') + ' de ' + total + '. Vaya. Ni yo afino tanto.',
+      'Nico: Toma, quédate la carta trampa. Marín dice que el que la entiende ya no la necesita.',
+      'Alex: «Ahora mismo estoy dudando». ¿Y por qué no cae?',
+      'Nico: Eso pregúntaselo a él. A mí me lo explicó en la azotea y no me enteré.'
+    ], () => {
+      this.darObjeto('carta_trampa');
+      Estado.sumarNota(r, 'teoria', 0.3);
     });
   }
 

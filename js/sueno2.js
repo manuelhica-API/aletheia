@@ -56,10 +56,19 @@ const PUERTAS_BIBLIOTECA = [
   { x: 1565, regla: 2, texto: 'Dividir cada dificultad en tantas partes como se pueda.' }
 ];
 
+// Halo suave (degradado radial) para luces de sueño
+function texturaLuzSuave(escena) {
+  if (escena.textures.exists('luz_suave')) return;
+  const c = escena.textures.createCanvas('luz_suave', 256, 256), ctx = c.getContext();
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255,200,120,1)'); g.addColorStop(0.35, 'rgba(255,170,80,0.45)'); g.addColorStop(1, 'rgba(255,150,60,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); c.refresh();
+}
+
 const SUENO_A = [
   { id: 'viento', clave: 'sueno_viento', archivo: 'viento.jpg', tramos: [[0, 2180], [370, 2180], [370, 2180], [370, 2576]], suelo: 594, escala: 0.45 },
   { id: 'chispas', clave: 'sueno_chispas', archivo: 'chispas.jpg', tramos: [[0, 2576]], suelo: 652, escala: 0.75 },
-  { id: 'biblioteca', clave: 'sueno_biblioteca', archivo: 'biblioteca_sueno.jpg', tramos: [[0, 2576]], suelo: 615, escala: 0.68 }
+  { id: 'biblioteca', clave: 'sueno_biblioteca', archivo: 'biblioteca_sueno.jpg', tramos: [[0, 2576]], suelo: 615, escala: 0.92, lado: 200 }
 ];
 
 class SuenoPantallasScene extends SuenoScene {
@@ -157,7 +166,7 @@ class SuenoPantallasScene extends SuenoScene {
 
   // Sitio al lado de x para otro personaje, separado según el tamaño de esta pantalla
   alLado(x) {
-    const d = 170 * (this.p.escala || 0.45) / 0.45;
+    const d = this.p.lado || 170 * (this.p.escala || 0.45) / 0.45;
     return x + d < this.ancho - 100 ? x + d : x - d;
   }
 
@@ -343,12 +352,53 @@ class SuenoPantallasScene extends SuenoScene {
   entrar_biblioteca() {
     this.abiertas = 0;
     this.leyoLibro = false;
-    this.luces = PUERTAS_BIBLIOTECA.map(pu => this.add.rectangle(pu.x, 383, 140, 415, 0xffe2a0, 0).setDepth(2).setBlendMode(Phaser.BlendModes.ADD));
+    this.crearPuertas();
     this.ponerDescartes(980, DESCARTES_LADO.quieto, true);
     this.time.delayedCall(900, () => this.hablaDescartes([
       'Una biblioteca imposible. Estanterías que suben hasta perderse, libros que flotan, una escalera que no lleva a ninguna parte.',
       'Descartes: La tercera noche soñé con un libro. Ábrelo.'
     ], () => { this.bloqueado = false; this.ponerObjetivo('Lee el libro del atril.'); }));
+  }
+
+  // Cada hoja de puerta se recorta del fondo para poder abrirla; detrás, un hueco de luz
+  crearPuertas() {
+    texturaLuzSuave(this);
+    const fondo = this.textures.get(this.p.clave).getSourceImage();
+    this.luces = PUERTAS_BIBLIOTECA.map((pu, i) => {
+      const x = pu.x - 51, y = 192, w = 112, h = 398;
+      const clave = 'hoja_puerta_' + i;
+      if (!this.textures.exists(clave)) {
+        const c = this.textures.createCanvas(clave, w, h);
+        c.getContext().drawImage(fondo, x, y, w, h, 0, 0, w, h);
+        c.refresh();
+      }
+      const hueco = this.add.rectangle(x, y, w, h, 0xfff1cf, 0).setOrigin(0).setDepth(1);
+      const halo = this.add.image(x + w / 2, y + h / 2, 'luz_suave').setDepth(2).setBlendMode(Phaser.BlendModes.ADD).setScale(1.3, 2.2).setAlpha(0);
+      const charco = this.add.graphics().setDepth(2).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+      charco.fillStyle(0xffe2a0, 0.5);
+      charco.fillPoints([{ x, y: y + h }, { x: x + w, y: y + h }, { x: x + w + 70, y: y + h + 70 }, { x: x - 70, y: y + h + 70 }], true);
+      const hoja = this.add.image(x + w, y, clave).setOrigin(1, 0).setDepth(3);
+      return { hueco, halo, charco, hoja, x, y, w, h, abierta: false };
+    });
+  }
+
+  animarPuerta(i, alAcabar) {
+    const pu = this.luces[i];
+    pu.abierta = true;
+    Sonido.play('puerta_abrir');
+    // La hoja gira sobre las bisagras (a la derecha): se estrecha y se oscurece
+    this.tweens.add({ targets: pu.hoja, scaleX: 0.14, duration: 1100, ease: 'Sine.easeInOut',
+      onUpdate: () => { const v = Math.round(255 * (0.55 + 0.45 * pu.hoja.scaleX)); pu.hoja.setTint(Phaser.Display.Color.GetColor(v, v, v)); } });
+    this.tweens.add({ targets: pu.hueco, fillAlpha: 1, duration: 900, delay: 150 });
+    this.tweens.add({ targets: [pu.halo, pu.charco], alpha: 0.85, duration: 1200, delay: 250 });
+    this.tweens.add({ targets: pu.halo, scaleX: 1.5, scaleY: 2.4, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 1450 });
+    // Motas de luz que salen de la puerta
+    for (let k = 0; k < 14; k++) {
+      const m = this.add.rectangle(pu.x + Math.random() * pu.w, pu.y + 80 + Math.random() * (pu.h - 120), 3, 3, 0xfff6dc, 0).setDepth(4).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: m, alpha: { from: 0.9, to: 0 }, x: m.x + Phaser.Math.Between(-90, 90), y: m.y - Phaser.Math.Between(40, 160),
+        duration: Phaser.Math.Between(1400, 2400), delay: 500 + k * 90, onComplete: () => m.destroy() });
+    }
+    this.time.delayedCall(1300, () => { if (alAcabar) alAcabar(); });
   }
 
   leerLibro() {
@@ -363,7 +413,7 @@ class SuenoPantallasScene extends SuenoScene {
 
   leerPuerta(i) {
     const pu = PUERTAS_BIBLIOTECA[i];
-    if (this.luces[i].fillAlpha > 0) { this.decir(['La puerta ya está abierta. Dentro, solo luz.']); return; }
+    if (this.luces[i].abierta) { this.decir(['La puerta ya está abierta. Dentro, solo luz.']); return; }
     this.decir(['En la puerta, tallado en la madera: «' + pu.texto + '»'], () => this.elegir('«' + pu.texto + '»', [
       { texto: 'Abrir esta puerta', accion: () => this.abrirPuerta(i) },
       { texto: 'Todavía no', accion: () => {} }
@@ -384,15 +434,22 @@ class SuenoPantallasScene extends SuenoScene {
       return;
     }
     this.abiertas++;
-    Sonido.play('acierto');
-    this.tweens.add({ targets: this.luces[i], fillAlpha: 0.35, duration: 700 });
+    this.bloqueado = true;
+    this.pararAlex();
     const nombres = ['La evidencia.', 'El análisis.', 'La síntesis.', 'La enumeración.'];
-    if (this.abiertas < 4) {
-      this.hablaDescartes(['La puerta se abre. Dentro, solo luz.', 'Descartes: ' + nombres[this.abiertas - 1]],
-        () => this.ponerObjetivo('Abre las cuatro puertas en orden. (' + this.abiertas + '/4)'));
-      return;
-    }
-    this.finSuenoA();
+    this.animarPuerta(i, () => {
+      Sonido.play('acierto');
+      this.bloqueado = false;
+      if (this.abiertas < 4) {
+        this.hablaDescartes(['La puerta se abre. Dentro, solo luz.', 'Descartes: ' + nombres[this.abiertas - 1]],
+          () => this.ponerObjetivo('Abre las cuatro puertas en orden. (' + this.abiertas + '/4)'));
+        return;
+      }
+      // La cuarta: la luz llena la biblioteca
+      const fogonazo = this.add.rectangle(0, 0, this.ancho, 720, 0xfff1cf, 0).setOrigin(0).setDepth(8).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: fogonazo, fillAlpha: 0.35, duration: 1500 });
+      this.finSuenoA();
+    });
   }
 
   finSuenoA() {
@@ -649,12 +706,7 @@ class SuenoBScene extends SuenoPantallasScene {
   // ---------- Pantalla 3: la nada y la primera luz ----------
   entrar_nada() {
     // Halo suave (degradado radial) que crecerá con el cogito
-    if (!this.textures.exists('luz_suave')) {
-      const c = this.textures.createCanvas('luz_suave', 256, 256), ctx = c.getContext();
-      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-      g.addColorStop(0, 'rgba(255,200,120,1)'); g.addColorStop(0.35, 'rgba(255,170,80,0.45)'); g.addColorStop(1, 'rgba(255,150,60,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); c.refresh();
-    }
+    texturaLuzSuave(this);
     this.luz = this.add.image(840, 365, 'luz_suave').setDepth(2).setBlendMode(Phaser.BlendModes.ADD).setScale(0.6).setAlpha(0);
     this.time.delayedCall(900, () => this.decir([
       'Oscuridad. No hay pasillo, ni cuerpo, ni suelo de verdad. Solo una lucecita al fondo.',

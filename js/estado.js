@@ -162,6 +162,7 @@ const OBJETOS = {
   foto_recepcion: { nombre: 'Foto de la pantalla de Lucas', texto: 'La hoja de becarios de ATLAS. Junto a tu nombre: «Perfil manejable. Sin vínculos con el centro». En otra pestaña, el piloto de 2.º B: el profesor J. Marín «no colabora» y el consentimiento de las familias está pendiente.' },
   libro_meditaciones: { nombre: 'Meditaciones metafísicas', texto: 'Ejemplar de la biblioteca. En el margen de la Meditación primera, a lápiz, alguien ha escrito una palabra: «Eco».' },
   tarjeta_tomas: { nombre: 'Tarjeta de Tomás', texto: 'Abre la planta -1 de NEXUS. Tomás te la dio sin decir nada más.' },
+  carta_trampa: { nombre: 'La carta trampa', texto: 'Una carta escrita a mano: «Ahora mismo estoy dudando». Ninguna duda la tumba. Nico dice que Marín la explica en la azotea.' },
   vidrio_cobalto: { nombre: 'Vidrio de cobalto', texto: 'Un cristal azul del laboratorio. Absorbe el amarillo del sodio y deja ver lo que había detrás.' },
   libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
 };
