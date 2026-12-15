@@ -24,8 +24,9 @@ const NOTAS_355 = {
   ciencias: 'Las ciencias naturales van bien porque miran lo extraño, lo de fuera. Estudiar la propia conciencia es casi imposible: es demasiado nuestra, demasiado habitual.'
 };
 
-const SUELO_HABITACION = [[400, 565], [700, 565], [715, 405], [1140, 405], [1160, 600], [1250, 750], [210, 762], [210, 712], [400, 712]];
-const BLOQUES_HABITACION = [[860, 310, 280, 150], [960, 420, 100, 90], [770, 370, 90, 80], [450, 650, 170, 110], [620, 690, 110, 70], [910, 575, 190, 290], [1220, 540, 180, 200]];
+const SUELO_HABITACION = [[380, 768], [380, 560], [705, 560], [712, 400], [1155, 400], [1165, 648], [1222, 652], [1222, 768]];
+// Muebles: escritorio, silla, caja de leña, libros del suelo, butaca, libros de delante y la puerta abierta
+const BLOQUES_HABITACION = [[855, 300, 290, 165], [955, 360, 110, 160], [770, 370, 95, 85], [815, 450, 70, 45], [450, 650, 165, 110], [620, 690, 115, 75], [905, 570, 200, 200]];
 
 // Lo extraño de la noche y su explicación conocida
 const RAREZAS = [
@@ -60,7 +61,7 @@ class ConocidoScene extends EscenaBase {
   init() { this.yendo = false; this.bloqueado = false; this.fase = 'miedo'; this.resueltas = new Set(); this.extranadas = new Set(); }
 
   create() {
-    this.montar({ fondo: 'habitacion', suelo: SUELO_HABITACION, bloques: BLOQUES_HABITACION, yo: [800, 660, 'arriba'], noche: 0.62, escala: 0.85 });
+    this.montar({ fondo: 'habitacion', suelo: SUELO_HABITACION, bloques: BLOQUES_HABITACION, yo: [800, 660, 'arriba'], noche: 0.62, escala: 1.25 });
     this.quinque = this.luz(1080, 290, 0.9, 0.75);
     this.tweens.add({ targets: this.quinque, alpha: 0.5, duration: 140, yoyo: true, repeat: -1, repeatDelay: 300 });
     this.vela = this.luz(490, 318, 0.4, 0.7);
@@ -79,13 +80,13 @@ class ConocidoScene extends EscenaBase {
     };
     RAREZAS.forEach(r => { this.marcas[r.id] = marca(r.id, ...r.marca, '#e8b04a'); });
 
-    this.platon = this.personaje('platon', ...P(1060, 540), 'abajo').setVisible(false);
+    this.platon = this.personaje('platon', ...P(1100, 545), 'abajo').setVisible(false);
 
     this.puntos = [
-      ...RAREZAS.map(r => ({ x: r.x, y: r.y, r: 120, texto: r.texto, activo: () => this.fase === 'miedo' && !this.resueltas.has(r.id), accion: () => this.rareza(r) })),
-      { x: 1180, y: 640, r: 120, texto: 'mirarte en el espejo', activo: () => this.fase === 'espejo', accion: () => this.espejo() },
-      ...EXTRANAR.map(e => ({ x: e.x, y: e.y, r: 120, texto: e.texto, activo: () => this.fase === 'extranar' && !this.extranadas.has(e.id), accion: () => this.extranar(e) })),
-      { quien: this.platon, texto: 'hablar con Platón', activo: () => this.fase === 'platon', accion: () => this.hablarPlaton() }
+      ...RAREZAS.map(r => ({ x: r.x, y: r.y, r: 210, texto: r.texto, activo: () => this.fase === 'miedo' && !this.resueltas.has(r.id), accion: () => this.rareza(r) })),
+      { x: 1180, y: 640, r: 210, texto: 'mirarte en el espejo', activo: () => this.fase === 'espejo', accion: () => this.espejo() },
+      ...EXTRANAR.map(e => ({ x: e.x, y: e.y, r: 210, texto: e.texto, activo: () => this.fase === 'extranar' && !this.extranadas.has(e.id), accion: () => this.extranar(e) })),
+      { quien: this.platon, r: 220, texto: 'hablar con Platón', activo: () => this.fase === 'platon', accion: () => this.hablarPlaton() }
     ];
 
     Sonido.iniciar();
@@ -149,7 +150,7 @@ class ConocidoScene extends EscenaBase {
     Sonido.puerta();
     this.platon.setVisible(true).setAlpha(0);
     this.tweens.add({ targets: this.platon, alpha: 1, duration: 600 });
-    this.caminar(this.platon, [P(1060, 500), P(980, 500)], 80, () => {
+    this.caminar(this.platon, [P(1000, 545), P(900, 540)], 80, () => {
       this.mirarA(this.platon, this.yo);
       this.fase = 'platon';
       this.objetivo('Habla con el visitante.');

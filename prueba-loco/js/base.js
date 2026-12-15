@@ -498,7 +498,7 @@ class EscenaBase extends Phaser.Scene {
 
   // ---------- Movimiento ----------
   puedePisar(x, y) {
-    const m = 16 * (this.escala || ESCALA) / ESCALA;
+    const m = 16 * Math.min(1.6, (this.escala || ESCALA) / ESCALA);
     return [x - m, x, x + m].every(px => this.suelo.contains(px, y)
       && !this.bloques.some(b => b.contains(px, y)) && !this.elipses.some(e => e.contains(px, y)))
       && !this.personajesCerca(x, y);
