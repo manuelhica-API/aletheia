@@ -57,9 +57,9 @@ const PUERTAS_BIBLIOTECA = [
 ];
 
 const SUENO_A = [
-  { id: 'viento', clave: 'sueno_viento', archivo: 'viento.jpg', tramos: [[0, 2180], [370, 2180], [370, 2180], [370, 2576]], suelo: 594 },
-  { id: 'chispas', clave: 'sueno_chispas', archivo: 'chispas.jpg', tramos: [[0, 2576]], suelo: 640 },
-  { id: 'biblioteca', clave: 'sueno_biblioteca', archivo: 'biblioteca_sueno.jpg', tramos: [[0, 2576]], suelo: 612 }
+  { id: 'viento', clave: 'sueno_viento', archivo: 'viento.jpg', tramos: [[0, 2180], [370, 2180], [370, 2180], [370, 2576]], suelo: 594, escala: 0.45 },
+  { id: 'chispas', clave: 'sueno_chispas', archivo: 'chispas.jpg', tramos: [[0, 2576]], suelo: 652, escala: 0.75 },
+  { id: 'biblioteca', clave: 'sueno_biblioteca', archivo: 'biblioteca_sueno.jpg', tramos: [[0, 2576]], suelo: 615, escala: 0.68 }
 ];
 
 class SuenoPantallasScene extends SuenoScene {
@@ -131,7 +131,7 @@ class SuenoPantallasScene extends SuenoScene {
     this.distanciaPasos = 0;
     this.puntos = [];
     this.salidaB = false;
-    this.alex = this.add.sprite(170, p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(0.45).setDepth(10);
+    this.alex = this.add.sprite(170, p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(p.escala || 0.45).setDepth(10);
     this.descartes = null;
     this.crearInterfaz();
     this.crearEleccion();
@@ -140,7 +140,7 @@ class SuenoPantallasScene extends SuenoScene {
   }
 
   ponerDescartes(x, frame = DESCARTES_LADO.quieto, mirarIzquierda = true) {
-    this.descartes = this.add.sprite(x, this.p.suelo, 'descartes_lado', frame).setOrigin(0.5, 0.97).setScale(0.45).setDepth(9).setFlipX(mirarIzquierda);
+    this.descartes = this.add.sprite(x, this.p.suelo, 'descartes_lado', frame).setOrigin(0.5, 0.97).setScale(this.p.escala || 0.45).setDepth(9).setFlipX(mirarIzquierda);
     return this.descartes;
   }
 
@@ -153,6 +153,12 @@ class SuenoPantallasScene extends SuenoScene {
       d.anims.stop(); d.setFrame(DESCARTES_LADO.quieto); d.setFlipX(this.alex.x < d.x);
       if (alAcabar) alAcabar();
     } });
+  }
+
+  // Sitio al lado de x para otro personaje, separado según el tamaño de esta pantalla
+  alLado(x) {
+    const d = 170 * (this.p.escala || 0.45) / 0.45;
+    return x + d < this.ancho - 100 ? x + d : x - d;
   }
 
   hablaDescartes(lineas, alFinal) {
@@ -239,7 +245,7 @@ class SuenoPantallasScene extends SuenoScene {
     this.pararAlex(ALEX_LADO.deslumbrado);
     Sonido.play('papel');
     // Un papel se le pega a Alex con la opinión escrita
-    const papel = this.add.rectangle(this.alex.x + 30, this.alex.y - 120, 60, 44, 0xf0ebdd).setDepth(13).setAngle(-8);
+    const papel = this.add.rectangle(this.alex.x + 30, this.alex.y - this.alex.displayHeight * 0.65, 60, 44, 0xf0ebdd).setDepth(13).setAngle(-8);
     this.papelActual = papel;
     this.descartes.setPosition(this.alex.x + 190, this.p.suelo);
     this.decir(['Una ráfaga. Alex no puede dar un paso más. Lleva encima una idea, pegada como un papel mojado:', p.texto], () => this.elegir(p.texto, [
@@ -293,7 +299,7 @@ class SuenoPantallasScene extends SuenoScene {
 
   mirarObjeto(o) {
     this.vistos.add(o.id);
-    if (this.descartes) this.descartes.setX(Phaser.Math.Clamp(o.x + 170, 200, this.ancho - 120));
+    if (this.descartes) this.descartes.setX(this.alLado(o.x));
     this.hablaDescartes(o.lineas, () => {
       if (o.id === 'vela') this.desbloquear(['cera']);
       if (this.vistos.size < 4) { this.ponerObjetivo('Examina las cosas de la habitación. (' + this.vistos.size + '/4)'); return; }
@@ -393,7 +399,7 @@ class SuenoPantallasScene extends SuenoScene {
     this.bloqueado = true;
     this.objetivo.setVisible(false);
     if (!this.registry.get('suenoAPuntos')) { this.registry.set('suenoAPuntos', true); Estado.sumarNota(this.registry, 'teoria', 0.4); }
-    this.llevarDescartes(this.alex.x + 160, () => this.hablaDescartes([
+    this.llevarDescartes(this.alLado(this.alex.x), () => this.hablaDescartes([
       'La cuarta puerta se abre y la biblioteca entera se llena de luz.',
       'Descartes: Evidencia, análisis, síntesis, enumeración. Con eso me basta.',
       'Descartes: Ya sé qué camino seguiré: dudar de todo lo que pueda ponerse en duda, hasta encontrar algo que no.',
@@ -472,8 +478,9 @@ class SuenoPantallasScene extends SuenoScene {
     this.alex.x = nx;
     if (dx) {
       this.alex.setFlipX(dx < 0);
-      if (enViento && this.cargados > 0 && dx > 0) { this.alex.anims.stop(); this.alex.setFrame(ALEX_LADO.deslumbrado); }
-      else this.alex.anims.play(this.animAndar, true);
+      this.alex.anims.play(this.animAndar, true);
+      // Contra el viento, pasos más lentos y cortos
+      this.alex.anims.timeScale = enViento ? Phaser.Math.Clamp(Math.abs(v) / 220, 0.35, 1) : 1;
       this.distanciaPasos += Math.abs(v * delta / 1000);
       if (this.distanciaPasos > 90) { this.distanciaPasos = 0; Sonido.play('paso', { vol: 0.5 }); }
     } else {
@@ -482,8 +489,16 @@ class SuenoPantallasScene extends SuenoScene {
     // Descartes acompaña a Alex en el viento
     if (enViento && this.descartes) {
       const objetivo = Math.min(this.alex.x + 190, this.ancho - 160);
-      this.descartes.x += (objetivo - this.descartes.x) * Math.min(1, delta / 400);
-      this.descartes.setFlipX(false).setFrame(this.cargados > 0 ? DESCARTES_LADO.viento : DESCARTES_LADO.quieto);
+      const paso = (objetivo - this.descartes.x) * Math.min(1, delta / 400);
+      this.descartes.x += paso;
+      this.descartes.setFlipX(paso < -0.2);
+      if (Math.abs(paso) > 0.15) {
+        this.descartes.anims.play('descartes-andar', true);
+        this.descartes.anims.timeScale = this.cargados > 0 ? 0.45 : 1;
+      } else {
+        this.descartes.anims.stop();
+        this.descartes.setFlipX(false).setFrame(this.cargados > 0 ? DESCARTES_LADO.viento : DESCARTES_LADO.quieto);
+      }
     }
     this.cameras.main.scrollX = Phaser.Math.Clamp(this.alex.x - 560, 0, Math.max(0, this.ancho - 1280));
 
@@ -504,9 +519,9 @@ class SuenoPantallasScene extends SuenoScene {
 
 // ---------- Sueño B, «El genio maligno» (final del capítulo 2): el alter ego Alex-ATLAS ----------
 const SUENO_B = [
-  { id: 'copiado', clave: 'sueno_copiado', archivo: 'copiado.jpg', tramos: [[0, 2576], [0, 2576]], suelo: 606 },
-  { id: 'borrado', clave: 'sueno_borrado', archivo: 'borrado.jpg', tramos: [[0, 2576]], suelo: 606 },
-  { id: 'nada', clave: 'sueno_nada', archivo: 'nada.jpg', tramos: [[0, 2576]], suelo: 596 }
+  { id: 'copiado', clave: 'sueno_copiado', archivo: 'copiado.jpg', tramos: [[0, 2576], [0, 2576]], suelo: 608, escala: 0.6 },
+  { id: 'borrado', clave: 'sueno_borrado', archivo: 'borrado.jpg', tramos: [[0, 2576]], suelo: 608, escala: 0.6 },
+  { id: 'nada', clave: 'sueno_nada', archivo: 'nada.jpg', tramos: [[0, 2576]], suelo: 598, escala: 0.55 }
 ];
 
 // En el instituto copiado, el alter ego responde antes que Alex
@@ -554,7 +569,7 @@ class SuenoBScene extends SuenoPantallasScene {
 
   // El alter ego: el mismo Alex, en azul frío, que parpadea como una pantalla
   ponerCopia(x) {
-    this.copia = this.add.sprite(x, this.p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(0.45).setDepth(9)
+    this.copia = this.add.sprite(x, this.p.suelo, this.claveAlex, ALEX_LADO.quieto).setOrigin(0.5, 0.97).setScale(this.p.escala || 0.45).setDepth(9)
       .setTint(0x5fc8ff).setAlpha(0.85).setFlipX(true);
     if (this.copia.preFX) this.copia.preFX.addGlow(0x6ad0ff, 3, 0, false, 0.1, 10);
     this.tweens.add({ targets: this.copia, alpha: 0.6, duration: 120, yoyo: true, repeat: -1, repeatDelay: 1800 });
@@ -573,7 +588,7 @@ class SuenoBScene extends SuenoPantallasScene {
   }
 
   preguntaCopia(q) {
-    this.copia.setX(Phaser.Math.Clamp(q.x + 170, 200, this.ancho - 100));
+    this.copia.setX(this.alLado(q.x));
     this.alex.setFlipX(false);
     this.decir([q.copia], () => this.elegir(q.pregunta, q.ops.map(([texto, bien]) => ({ texto, accion: () => {
       if (!bien) {
