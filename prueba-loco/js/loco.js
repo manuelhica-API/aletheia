@@ -36,11 +36,6 @@ const BLOQUES = [
   [1308, 606, 26, 20]      // árbol derecho
 ];
 const FUENTE_AGUA = { x: 797, y: 575, rx: 155, ry: 70 };
-// Capas que tapan a quien pasa por detrás: [x, y, ancho, alto, y de la base]
-const DELANTE = [
-  [205, 486, 150, 84, 628],    // copa del árbol izquierdo
-  [1250, 486, 145, 82, 622]    // copa del árbol derecho
-];
 const FAROLAS = [[360, 352], [1241, 352], [953, 658]];
 
 // =====================================================================
@@ -93,7 +88,6 @@ class PlazaScene extends Phaser.Scene {
     this.suelo = new Phaser.Geom.Polygon(SUELO.map(([x, y]) => new Phaser.Geom.Point(x * K, y * K)));
     this.bloques = BLOQUES.map(([x, y, w, h]) => new Phaser.Geom.Rectangle(x * K, y * K, w * K, h * K));
     this.fuente = new Phaser.Geom.Ellipse(FUENTE_AGUA.x * K, FUENTE_AGUA.y * K, FUENTE_AGUA.rx * 2 * K, FUENTE_AGUA.ry * 2 * K);
-    DELANTE.forEach(([x, y, w, h, base]) => this.add.image(0, 0, 'plaza').setOrigin(0).setCrop(x * K, y * K, w * K, h * K).setDepth(base * K));
 
     // Personajes
     this.tendero = this.personaje('tendero', ...P(470, 525), 'abajo');
