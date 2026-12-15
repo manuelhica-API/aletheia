@@ -361,34 +361,39 @@ const Sonido = {
     const hf = c.createBiquadFilter(); hf.type = 'highpass'; hf.frequency.value = 3500;
     const hg = c.createGain(); hg.gain.value = 0.025;
     h.connect(hf); hf.connect(hg); hg.connect(a.gain); h.start();
-    // Chasquidos: pequeños golpes secos, a veces en ráfagas, y algún estallido más grave
-    const chasquidos = (seg) => {
+    // Respiración de las llamas: un soplo medio que ondula
+    const r = c.createBufferSource(); r.buffer = this.ruidoBuf; r.loop = true; r.playbackRate.value = 0.8;
+    const rf = c.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 650; rf.Q.value = 0.7;
+    const rg = c.createGain(); rg.gain.value = 0.06;
+    [[0.53, 0.03], [1.7, 0.02]].forEach(([fr, prof]) => {
+      const o = c.createOscillator(); o.frequency.value = fr;
+      const og = c.createGain(); og.gain.value = prof;
+      o.connect(og); og.connect(rg.gain); o.start();
+    });
+    r.connect(rf); rf.connect(rg); rg.connect(a.gain); r.start();
+    // Chispazos: muchos crujidos diminutos y agudos, a ritmo irregular (nada de golpes graves)
+    const chispas = (seg) => {
       const n = Math.floor(sr * seg), buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0);
-      let t = 0;
+      let t = Math.random() * 0.2;
       while (t < seg) {
-        const rafaga = Math.random() < 0.3 ? 2 + Math.floor(Math.random() * 4) : 1;
-        for (let r = 0; r < rafaga; r++) {
-          const p0 = Math.floor((t + r * (0.015 + Math.random() * 0.05)) * sr);
-          const grande = Math.random() < 0.12;
-          const largo = Math.floor(sr * (grande ? 0.02 : 0.002 + Math.random() * 0.005));
-          const amp = (grande ? 0.9 : 0.25 + Math.random() * 0.55) * (r ? 0.6 : 1);
-          let y = 0;
-          for (let k = 0; k < largo && p0 + k < n; k++) {
-            const w = Math.random() * 2 - 1;
-            y = grande ? 0.6 * y + 0.4 * w : w;   // los grandes, más graves
-            d[p0 + k] += y * amp * Math.exp(-k / (largo * 0.25));
-          }
+        const rafaga = Math.random() < 0.35 ? 2 + Math.floor(Math.random() * 6) : 1;
+        let tt = t;
+        for (let k = 0; k < rafaga; k++) {
+          const p0 = Math.floor(tt * sr), largo = Math.floor(sr * (0.0003 + Math.random() * 0.0012));
+          const amp = 0.15 + Math.pow(Math.random(), 2) * 0.6;
+          for (let q = 0; q < largo && p0 + q < n; q++) d[p0 + q] += (Math.random() * 2 - 1) * amp * Math.exp(-q / (largo * 0.3));
+          tt += 0.004 + Math.random() * 0.03;
         }
-        t += 0.06 + -Math.log(Math.random()) * 0.28;
+        t += 0.02 + -Math.log(Math.random()) * 0.16;
       }
       return buf;
     };
-    [2.3, 3.7].forEach(seg => {
-      const b = c.createBufferSource(); b.buffer = chasquidos(seg); b.loop = true;
-      const bf = c.createBiquadFilter(); bf.type = 'highpass'; bf.frequency.value = 700;
-      const pk = c.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 2400; pk.gain.value = 4;
-      const bg = c.createGain(); bg.gain.value = 0.32;
-      b.connect(bf); bf.connect(pk); pk.connect(bg); bg.connect(a.gain); b.start(this.t + Math.random());
+    [2.9, 4.3].forEach((seg, k) => {
+      const b = c.createBufferSource(); b.buffer = chispas(seg); b.loop = true;
+      b.playbackRate.value = k ? 0.93 : 1.07;
+      const bf = c.createBiquadFilter(); bf.type = 'highpass'; bf.frequency.value = 1800;
+      const bg = c.createGain(); bg.gain.value = 0.14;
+      b.connect(bf); bf.connect(bg); bg.connect(a.gain); b.start(this.t + Math.random());
     });
     return a;
   },
