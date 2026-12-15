@@ -31,7 +31,9 @@ const NOTAS_F = {
   recordar: 'Es la teoría de la reminiscencia (anámnesis): aprender es recordar. Y sirve, en el Fedón, como argumento a favor de la inmortalidad del alma.'
 };
 
-const SUELO_CELDA = [[600, 410], [900, 390], [1150, 470], [1150, 560], [975, 600], [940, 695], [620, 730], [600, 700]];
+// Incluye la franja de delante de la cama (la de la paja)
+const SUELO_CELDA = [[440, 418], [600, 398], [900, 380], [1155, 462], [1158, 562], [985, 598], [968, 702], [700, 735], [468, 772], [418, 742], [425, 708], [612, 706], [612, 592]];
+const BLOQUES_CELDA = [[495, 425, 95, 100]];   // el taburete
 const MADEROS = [
   { id: 'A', x: 870, y: 455, igualdad: 97.8, dif: 0.06, texto: 'Tres maderos casi iguales, junto a unas piedras.' },
   { id: 'B', x: 635, y: 555, igualdad: 99.2, dif: 0.025, texto: 'Unos leños cruzados en el suelo.' },
@@ -63,7 +65,7 @@ class CeldaScene extends EscenaBase {
   }
 
   create() {
-    this.montar({ fondo: 'celda', suelo: SUELO_CELDA, bloques: [], yo: this.recuerdo ? [820, 600, 'arriba'] : [900, 650, 'arriba'], noche: this.recuerdo ? 0.15 : 0.3, escala: 0.8 });
+    this.montar({ fondo: 'celda', suelo: SUELO_CELDA, bloques: BLOQUES_CELDA, yo: this.recuerdo ? [820, 600, 'arriba'] : [900, 650, 'arriba'], noche: this.recuerdo ? 0.15 : 0.3, escala: 0.8 });
     this.lampara = this.luz(1145, 315, 0.6, 0.75);
     this.tweens.add({ targets: this.lampara, alpha: 0.5, duration: 260, yoyo: true, repeat: -1 });
     this.rayo = this.add.image(720 * K, 420 * K, 'halo').setDepth(6003).setBlendMode(Phaser.BlendModes.ADD).setScale(1.4, 0.8).setAlpha(0.35);
@@ -308,7 +310,7 @@ class IdeasScene extends EscenaBase {
     // El alma: algo transparente y luminosa, flotando
     this.yo.setAlpha(0.75).setTint(0xfff3d8);
     this.aura = this.add.image(0, 0, 'halo').setBlendMode(Phaser.BlendModes.ADD).setScale(0.6).setAlpha(0.5);
-    this.porFotograma = (t) => { this.aura.setPosition(this.yo.x, this.yo.y - 60).setDepth(this.yo.depth - 1); this.yo.y += Math.sin(t / 400) * 0.15; };
+    this.porFotograma = () => { this.aura.setPosition(this.yo.x, this.yo.y - 60).setDepth(this.yo.depth - 1); };
     // Un brillo grande sobre cada Idea que falta por contemplar (se apaga al verla)
     this.brillos = PEDESTALES.map(p => { const l = this.luz(p.x, p.y - 90, 1.1, 0.75); this.tweens.add({ targets: l, alpha: 0.35, scale: 0.9, duration: 1100, yoyo: true, repeat: -1 }); return l; });
     this.puntos = PEDESTALES.map(p => ({ x: p.x, y: p.y, r: 260, texto: 'contemplar', activo: () => !this.vistos.has(p.idea) && !this.naciendo, accion: () => this.contemplar(p) }));

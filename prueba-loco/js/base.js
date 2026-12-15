@@ -29,6 +29,8 @@ const CAPAS = {};
 // =====================================================================
 class PortadaScene extends Phaser.Scene {
   constructor() { super('portada'); }
+  // Al volver de un juego, la escena se reinicia: hay que soltar los cerrojos de la vez anterior
+  init() { this.yendo = false; this.jugando = false; }
   preload() {
     ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
@@ -44,6 +46,16 @@ class PortadaScene extends Phaser.Scene {
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
   }
   create() {
+    this.cameras.main.resetFX();
+    this.cameras.main.setAlpha(1);
+    // Si se vuelve de terminar un juego, directamente al menú de ese autor (sin volver a elegir personaje)
+    if (this.registry.get('enJuego') && this.registry.get('quien')) {
+      this.registry.set('enJuego', false);
+      const autor = AUTORES.find(a => a.nombre === this.registry.get('autor'));
+      Sonido.callar(0.5);
+      if (autor) this.menuJuegos(autor); else this.menuAutores();
+      return;
+    }
     this.add.image(0, 0, 'plaza').setOrigin(0).setScale(0.5).setAlpha(0.35);
     this.add.rectangle(0, 0, 1280, 720, 0x14110f, 0.55).setOrigin(0);
     this.add.text(640, 150, 'LOS JUEGOS DEL PROFE', { fontFamily: FUENTE, fontSize: '56px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(8);
@@ -100,6 +112,7 @@ class PortadaScene extends Phaser.Scene {
   }
 
   menuJuegos(a) {
+    this.registry.set('autor', a.nombre);
     this.fondoMenu('LOS JUEGOS DEL PROFE · ' + a.nombre.toUpperCase(), 'Elige un texto');
     a.juegos.forEach((j, i) => this.caja(236 + i * 92, j.titulo, j.sub, !!j.escena, () => this.jugar(j)));
     const volver = this.add.text(70, 40, '← Autores', { fontFamily: FUENTE, fontSize: '18px', color: '#d6c3a0', backgroundColor: '#1a1512', padding: { x: 12, y: 6 } }).setInteractive({ useHandCursor: true });
@@ -112,6 +125,7 @@ class PortadaScene extends Phaser.Scene {
     Sonido.elegir();
     this.registry.set('postura', null);
     this.registry.set('notas', 0);
+    this.registry.set('enJuego', true);
     this.cameras.main.fadeOut(500, 20, 17, 15);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(j.escena));
   }
