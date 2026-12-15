@@ -781,7 +781,7 @@ class SuenoBScene extends SuenoPantallasScene {
     this.alAvanzar = null;
     this.registry.set('c2_hecho', true);
     this.decir([
-      'Alex se despierta. Las 6:58. Esta vez no pregunta si está despierto.',
+      'Alex se despierta. Las 6:38. Esta vez no pregunta si está despierto.',
       'Coge el móvil de empresa. Tiene un mensaje de ATLAS: «Buenos días, Alex. Hoy vas a decir que sí a Irene».',
       'Alex: Eso ya lo veremos.'
     ], () => {
