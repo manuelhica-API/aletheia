@@ -35,7 +35,7 @@ class IglesiaScene extends EscenaBase {
   init(d) { this.n = (d && d.n) || 1; this.yendo = false; this.bloqueado = false; this.locoListo = false; }
 
   create() {
-    this.montar({ fondo: 'iglesia', suelo: SUELO_IGLESIA, bloques: BLOQUES_IGLESIA, yo: [630, 612, 'arriba'], noche: this.n === 1 ? 0.3 : 0.45 });
+    this.montar({ fondo: 'iglesia', suelo: SUELO_IGLESIA, bloques: BLOQUES_IGLESIA, yo: [805, 630, 'arriba'], noche: this.n === 1 ? 0.3 : 0.45 });
     if (this.n === 2) this.add.rectangle(-100, -100, 1480, 920, 0x7f95c8, 0.25).setOrigin(0).setScrollFactor(0).setDepth(6001).setBlendMode(Phaser.BlendModes.MULTIPLY);
     this.velas = VELAS_IGLESIA.map(([x, y]) => this.luz(x, y, 0.55, 0.8));
     this.lamparas = LAMPARAS_IGLESIA.map(([x, y]) => this.luz(x, y, 0.4, 0.55));
