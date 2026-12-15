@@ -59,12 +59,44 @@ class PortadaScene extends Phaser.Scene {
     Sonido.iniciar();
     Sonido.elegir();
     this.registry.set('quien', quien);
+    this.children.removeAll(true);
+    this.add.image(0, 0, 'plaza').setOrigin(0).setScale(0.5).setAlpha(0.3);
+    this.add.rectangle(0, 0, 1280, 720, 0x14110f, 0.65).setOrigin(0);
+    this.add.text(640, 110, 'LOS JUEGOS DEL PROFE · NIETZSCHE', { fontFamily: FUENTE, fontSize: '30px', fontStyle: 'bold', color: '#f3e6c8' }).setOrigin(0.5).setLetterSpacing(4);
+    this.add.text(640, 156, 'Elige un texto', { fontFamily: FUENTE, fontSize: '20px', color: '#a8977a' }).setOrigin(0.5);
+    JUEGOS.forEach((j, i) => {
+      const y = 236 + i * 92;
+      const listo = !!j.escena;
+      const caja = this.add.rectangle(640, y, 760, 82, 0x1a1512, 0.92).setStrokeStyle(2, listo ? 0xa8977a : 0x4a4036);
+      this.add.text(300, y - 22, j.titulo, { fontFamily: FUENTE, fontSize: '24px', fontStyle: 'bold', color: listo ? '#f3e6c8' : '#6f6250' });
+      this.add.text(300, y + 10, listo ? j.sub : j.sub + ' · próximamente', { fontFamily: FUENTE, fontSize: '16px', color: listo ? '#d6c3a0' : '#6f6250' });
+      if (!listo) return;
+      caja.setInteractive({ useHandCursor: true });
+      caja.on('pointerover', () => caja.setStrokeStyle(2, 0xe8b04a));
+      caja.on('pointerout', () => caja.setStrokeStyle(2, 0xa8977a));
+      caja.on('pointerdown', () => this.jugar(j));
+    });
+  }
+
+  jugar(j) {
+    if (this.jugando) return;
+    this.jugando = true;
+    Sonido.elegir();
     this.registry.set('postura', null);
     this.registry.set('notas', 0);
     this.cameras.main.fadeOut(500, 20, 17, 15);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('plaza'));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(j.escena));
   }
 }
+
+// Juegos disponibles (los que no tienen escena aún salen como «próximamente»)
+const JUEGOS = [
+  { titulo: '§125 · El loco', sub: 'La gaya ciencia · «Dios ha muerto»', escena: 'plaza' },
+  { titulo: '§343 · Lo que significa nuestra alegría', sub: 'La gaya ciencia · el ocaso y la aurora', escena: 'ocaso' },
+  { titulo: '§110 · Origen del conocimiento', sub: 'La gaya ciencia · los errores que conservan la vida', escena: null },
+  { titulo: '§355 · Nuestro concepto de «conocimiento»', sub: 'La gaya ciencia · lo familiar y lo extraño', escena: null },
+  { titulo: 'Crepúsculo de los ídolos', sub: 'La «razón» en la filosofía · la fábula del mundo verdadero', escena: null }
+];
 
 // =====================================================================
 // Escena base: todo lo que comparten la plaza, las calles y las iglesias
@@ -432,6 +464,11 @@ class EscenaBase extends Phaser.Scene {
       const a = Phaser.Math.DegToRad(this.giro), c = Math.cos(a), s = Math.sin(a);
       [vx, vy] = [vx * c - vy * s, vx * s + vy * c];
     }
+    this.moverYo(vx, vy, fuerza, delta);
+    this.despuesDeMover(pulsaE);
+  }
+
+  moverYo(vx, vy, fuerza, delta) {
     if (vx || vy) {
       const n = Math.hypot(vx, vy), v = 230 * fuerza * delta / 1000;
       const nx = this.yo.x + vx / n * v, ny = this.yo.y + vy / n * v;
@@ -448,7 +485,9 @@ class EscenaBase extends Phaser.Scene {
       } else this.pararYo();
       this.yo.setDepth(this.yo.y);
     } else this.pararYo();
+  }
 
+  despuesDeMover(pulsaE) {
     // Punto de interacción más cercano
     let mejor = null, dm = 1e9;
     this.puntos.forEach(p => {

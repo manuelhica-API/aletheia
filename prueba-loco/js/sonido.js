@@ -147,6 +147,28 @@ const Sonido = {
     return a;
   },
 
+  // El mar: oleaje que sube y baja, y alguna gaviota
+  crear_mar() {
+    const a = this.nuevoAmbiente(), c = this.ctx;
+    const s = c.createBufferSource(); s.buffer = this.ruidoBuf; s.loop = true;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+    const g = c.createGain(); g.gain.value = 0.12;
+    const lfo = c.createOscillator(); lfo.frequency.value = 0.12;
+    const lg = c.createGain(); lg.gain.value = 0.09;
+    lfo.connect(lg); lg.connect(g.gain); lfo.start();
+    s.connect(f); f.connect(g); g.connect(a.gain); s.start();
+    const gaviota = () => {
+      if (this.ambientes.mar !== a) return;
+      if (a.nivel > 0.2) {
+        const f0 = 1500 + Math.random() * 500;
+        for (let i = 0; i < 2 + Math.floor(Math.random() * 3); i++) this.tono(f0, 0.22, { hasta: f0 * 0.7, tipo: 'triangle', vol: 0.04 * a.nivel, cuando: i * 0.28, reverb: 0.5 });
+      }
+      a.temp = setTimeout(gaviota, 4000 + Math.random() * 7000);
+    };
+    a.temp = setTimeout(gaviota, 2000);
+    return a;
+  },
+
   // Zumbido grave, inquietante: dos osciladores casi iguales que «baten»
   crear_dron() {
     const a = this.nuevoAmbiente(), c = this.ctx;

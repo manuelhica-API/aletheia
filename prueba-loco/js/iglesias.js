@@ -282,12 +282,3 @@ class PlazuelaScene extends EscenaBase {
   }
 }
 
-window.game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: 'juego',
-  width: 1280,
-  height: 720,
-  backgroundColor: '#14110f',
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [PortadaScene, PlazaScene, IglesiaScene, CalleScene, PlazuelaScene]
-});
