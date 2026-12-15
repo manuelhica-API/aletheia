@@ -454,7 +454,7 @@ class MarScene extends EscenaBase {
         t(430, 'Notas del profe que has abierto: ' + (this.registry.get('notas') || 0) + ' de 9', '20px', '#a8977a');
         t(650, 'Fin · toca o pulsa E para volver al menú', '16px', '#6f6250');
         this.time.delayedCall(800, () => {
-          const volver = () => this.scene.start('portada');
+          const volver = () => this.volverAlMenu();
           this.input.once('pointerdown', volver);
           this.input.keyboard.once('keydown-E', volver);
         });

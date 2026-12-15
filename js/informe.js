@@ -108,12 +108,13 @@ class InformeScene extends PisoScene {
     this.anadirPunto(1765, 680, 110, 'acostarse', () => this.acostarse());
     this.anadirPunto(545, 1000, 110, 'salir', () => this.decir(['Alex: Es tarde. Y todavía tengo deberes. Para NEXUS.']));
 
-    if (tras === 'carro' || tras === 'correo') this.crearAlex(670, 830, 'arriba');
+    if (tras === 'carro' || tras === 'correo' || tras === 'juegoProfe') this.crearAlex(670, 830, 'arriba');
     else this.crearAlex(620, 960, 'derecha');
     this.dibujarAyuda();
 
     if (tras === 'carro') this.trasElCarro();
     else if (tras === 'correo') this.trasElCorreo();
+    else if (tras === 'juegoProfe') JuegosProfe.alVolver(this, datos, () => this.ponerObjetivo(r.get('c1_paso') >= 15 ? 'Vete a dormir.' : 'Escribe el informe para Irene en el portátil.'));
     else if ((r.get('c1_paso') || 0) < 13) this.llegarACasa();
     else this.ponerObjetivo(r.get('c1_paso') >= 15 ? 'Vete a dormir.' : 'Escribe el informe para Irene en el portátil.');
   }
@@ -148,6 +149,11 @@ class InformeScene extends PisoScene {
   objetivoInforme() { this.ponerObjetivo('Escribe el informe para Irene en el portátil.'); }
 
   usarPortatil() {
+    const paso = this.registry.get('c1_paso') || 0;
+    JuegosProfe.portatil(this, paso >= 15 ? null : { texto: 'Escribir el informe para Irene', accion: () => this.usarPortatilNormal() });
+  }
+
+  usarPortatilNormal() {
     const r = this.registry;
     const paso = r.get('c1_paso') || 0;
     if (paso >= 15) { this.decir(['El informe ya está enviado. No hay vuelta atrás.']); return; }

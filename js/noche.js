@@ -41,7 +41,7 @@ class NocheScene extends PisoScene {
       this.decir(['Alex: Es tarde. No voy a ningún sitio.']));
 
     const tras = datos && datos.tras;
-    if (['usb', 'disertacion', 'nota', 'herramientas'].includes(tras)) this.crearAlex(670, 830, 'arriba');
+    if (['usb', 'disertacion', 'nota', 'herramientas', 'juegoProfe'].includes(tras)) this.crearAlex(670, 830, 'arriba');
     else this.crearAlex(620, 960, 'derecha');
 
     this.dibujarAyuda();
@@ -50,6 +50,10 @@ class NocheScene extends PisoScene {
     else if (tras === 'disertacion') this.trasLaDisertacion();
     else if (tras === 'nota') this.trasLaNota();
     else if (tras === 'herramientas') this.trasLasHerramientas();
+    else if (tras === 'juegoProfe') JuegosProfe.alVolver(this, datos, () => {
+      if (this.registry.get('tieneUsb') || this.registry.get('usbSuperada')) this.retomar();
+      else this.ponerObjetivo('Busca algo de Filosofía en el piso.');
+    });
     else this.retomar();
   }
 
@@ -103,8 +107,17 @@ class NocheScene extends PisoScene {
     });
   }
 
-  // ---------- Portátil: Puzzle 5 (USB) y disertación ----------
+  // ---------- Portátil: Puzzle 5 (USB) y disertación, y los juegos del profe ----------
   usarPortatil() {
+    const r = this.registry;
+    let principal = null;
+    if (r.get('disertacionHecha')) principal = null;
+    else if (r.get('usbSuperada')) principal = { texto: 'Preparar la respuesta para mañana', accion: () => this.usarPortatilNormal() };
+    else if (r.get('tieneUsb')) principal = { texto: 'Abrir el USB', accion: () => this.usarPortatilNormal() };
+    JuegosProfe.portatil(this, principal);
+  }
+
+  usarPortatilNormal() {
     const r = this.registry;
     if (r.get('disertacionHecha')) {
       this.decir(['Alex: La respuesta está preparada. Ahora, a dormir.']);

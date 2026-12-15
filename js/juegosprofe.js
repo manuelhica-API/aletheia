@@ -1,0 +1,167 @@
+// «Los juegos del profe»: los minijuegos de Manuel Higueras que Alex juega en su portátil.
+// Son opcionales. Se abren dentro del portátil (los juegos viven en prueba-loco/ y se cargan en un marco),
+// y al terminar avisan a Aletheia: cuántas notas del profe se han abierto. Con eso se dan Teoría y Memoria.
+
+const JUEGOS_PROFE = [
+  {
+    id: 'fedon', titulo: 'Platón · Fedón: «Lo igual en sí»', escena: 'celda', capitulo: 1,
+    // Desde la primera noche (ese día Marín ha explicado la reminiscencia en el patio)
+    desde: ['noche', 'informe'], textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
+    comentario: [
+      'Alex: Lo igual en sí... Ningún palo es igual del todo a otro, y aun así sé lo que es «igual».',
+      'Alex: Como lo del cuadrado de esta mañana en el patio. Marín diría que no lo aprendí: que lo recordé.'
+    ]
+  },
+  {
+    id: 'republica', titulo: 'Platón · República VI: «El sol y la línea»', escena: 'jardin', capitulo: 1,
+    // Desde la segunda noche, como repaso de la línea y del Bien antes del final del capítulo
+    desde: ['informe'], textos: ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica'], totalNotas: 11,
+    comentario: [
+      'Alex: Conjetura, creencia, pensamiento discursivo, inteligencia. Ahora la línea me cabe en la cabeza.',
+      'Alex: Y el sol... Si el Bien es como el sol, la caverna es lo que pasa cuando no hay sol.'
+    ]
+  }
+];
+
+const JuegosProfe = {
+  // Juegos que se pueden jugar en esta escena
+  disponibles(escena) {
+    return JUEGOS_PROFE.filter(j => j.desde.includes(escena.scene.key));
+  },
+
+  terminado(registro, id) { return Estado.lista(registro, 'juegosProfe').includes(id); },
+
+  // Envuelve el uso del portátil: si hay juegos, pregunta qué hacer; si no, hace lo de siempre
+  // principal: { texto, accion } o null cuando no hay nada más que hacer en el portátil
+  portatil(escena, principal) {
+    const juegos = JuegosProfe.disponibles(escena);
+    if (!juegos.length) { if (principal) principal.accion(); return; }
+    const r = escena.registry;
+    if (!r.get('vioReelProfe')) {
+      r.set('vioReelProfe', true);
+      escena.decir([
+        'Al abrir el portátil, salta un vídeo de Instagram. Un profe de Filosofía habla a la cámara.',
+        '«¡Hola! Soy Manuel Higueras, profe de Filosofía. He hecho unos juegos para aprender filosofía jugando. Os dejo el enlace.»',
+        'Alex: Manuel Higueras... Yo seguía a este profe en 4.º. Sus vídeos eran lo único de Filosofía que entendía.',
+        'Alex guarda el enlace en una carpeta del escritorio: «Los juegos del profe».'
+      ], () => { Estado.avisar(r, 'Portátil: Los juegos del profe'); escena.mostrarAvisos(); JuegosProfe.menu(escena, principal); });
+      return;
+    }
+    JuegosProfe.menu(escena, principal);
+  },
+
+  menu(escena, principal) {
+    const r = escena.registry;
+    const opciones = [];
+    if (principal) opciones.push({ texto: principal.texto, accion: principal.accion });
+    JuegosProfe.disponibles(escena).forEach(j => opciones.push({
+      texto: (JuegosProfe.terminado(r, j.id) ? '✓ ' : '★ ') + j.titulo,
+      accion: () => JuegosProfe.jugar(escena, j)
+    }));
+    opciones.push({ texto: 'Cerrar el portátil', accion: () => {} });
+    escena.elegir(principal ? '¿Qué haces en el portátil?' : 'Los juegos del profe (opcionales)', opciones.slice(0, 4));
+  },
+
+  // Al volver del juego: Alex comenta algo y sigue donde estaba
+  alVolver(escena, datos, despues) {
+    const j = JUEGOS_PROFE.find(x => x.id === datos.juego);
+    escena.mostrarAvisos();
+    if (!datos.terminado || !j) { escena.decir(['Alex: Ya lo terminaré otro rato.'], despues); return; }
+    escena.decir(datos.primera ? j.comentario : ['Alex: Otra vez el juego del profe. Se me queda mejor cada vez.'], despues);
+  },
+
+  jugar(escena, j) {
+    escena.decir(['Alex: Venga, uno rápido.'], () => escena.irA('juegoProfe', { juego: j.id, volverA: escena.scene.key }));
+  }
+};
+
+// ---------- La pantalla del portátil con el juego dentro ----------
+class JuegoProfeScene extends Phaser.Scene {
+  constructor() { super('juegoProfe'); }
+
+  init(datos) { this.datos = datos; this.saliendo = false; }
+
+  create() {
+    const j = JUEGOS_PROFE.find(x => x.id === this.datos.juego);
+    this.juego = j;
+    Sonido.ambiente(null);
+    if (window.Tactil && Tactil.cancelar) Tactil.cancelar();
+    this.add.rectangle(0, 0, 1280, 720, 0x0b0f17).setOrigin(0);
+    this.add.text(640, 340, 'Cargando «' + j.titulo + '»...', { fontFamily: FUENTE, fontSize: '22px', color: '#9ca3af' }).setOrigin(0.5);
+
+    // El marco con el juego, encima del lienzo de Phaser
+    const quien = this.registry.get('genero') === 'chica' ? 'chica' : 'chico';
+    const marco = this.marco = document.createElement('iframe');
+    marco.src = 'prueba-loco/index.html?embebido=1&juego=' + j.escena + '&quien=' + quien + '&v=' + Date.now();
+    marco.setAttribute('allow', 'autoplay; fullscreen');
+    marco.setAttribute('title', j.titulo);
+    Object.assign(marco.style, { position: 'fixed', border: '0', zIndex: '9000', background: '#14110f' });
+    document.body.appendChild(marco);
+    marco.addEventListener('load', () => { try { marco.focus(); } catch (e) { /* nada */ } });
+
+    // Botón para salir sin terminar
+    const salir = this.salir = document.createElement('button');
+    salir.textContent = '✕ Cerrar el juego';
+    Object.assign(salir.style, {
+      position: 'fixed', zIndex: '9001', padding: '8px 14px', border: '0', borderRadius: '6px',
+      background: '#111827cc', color: '#f3f4f6', font: '15px ' + FUENTE, cursor: 'pointer'
+    });
+    salir.addEventListener('click', () => this.cerrar(null));
+    document.body.appendChild(salir);
+
+    this.colocar = () => {
+      const c = this.game.canvas.getBoundingClientRect();
+      Object.assign(marco.style, { left: c.left + 'px', top: c.top + 'px', width: c.width + 'px', height: c.height + 'px' });
+      Object.assign(salir.style, { left: (c.left + c.width * 0.66) + 'px', top: (c.top + c.height * 0.012) + 'px' });
+    };
+    this.colocar();
+    window.addEventListener('resize', this.colocar);
+    this.vigilar = setInterval(this.colocar, 1000);
+
+    // El juego avisa al terminar
+    this.alMensaje = e => {
+      const d = e.data || {};
+      if (d.tipo === 'juegoProfeFin') this.cerrar(d);
+    };
+    window.addEventListener('message', this.alMensaje);
+    this.events.once('shutdown', () => this.limpiar());
+  }
+
+  limpiar() {
+    window.removeEventListener('message', this.alMensaje);
+    window.removeEventListener('resize', this.colocar);
+    clearInterval(this.vigilar);
+    if (this.marco) this.marco.remove();
+    if (this.salir) this.salir.remove();
+    this.marco = this.salir = null;
+  }
+
+  // fin: { notas } si se ha terminado el juego; null si se ha cerrado antes
+  cerrar(fin) {
+    if (this.saliendo) return;
+    this.saliendo = true;
+    const r = this.registry, j = this.juego;
+    let primera = false;
+    if (fin) {
+      primera = Estado.anadirALista(r, 'juegosProfe', j.id);
+      // Teoría por terminarlo (solo la primera vez) y Memoria por las notas del profe abiertas (la mejor partida)
+      if (primera) Estado.sumarNota(r, 'teoria', 0.5);
+      const notas = Math.min(j.totalNotas, fin.notas || 0);
+      const antes = r.get('notasJuego_' + j.id) || 0;
+      if (notas > antes) {
+        r.set('notasJuego_' + j.id, notas);
+        Estado.sumarNota(r, 'memoria', Math.round((notas - antes) * 0.1 * 10) / 10);
+      }
+      j.textos.forEach(id => {
+        if (TEXTOS[id] && Estado.anadirALista(r, 'textos', id)) {
+          Estado.marcarNuevo(r, 'textos', id);
+          Estado.avisar(r, 'Texto nuevo: ' + TEXTOS[id].ref);
+        }
+      });
+    }
+    this.limpiar();
+    this.cameras.main.fadeOut(300);
+    this.cameras.main.once('camerafadeoutcomplete', () =>
+      this.scene.start(this.datos.volverA, { tras: 'juegoProfe', juego: j.id, terminado: !!fin, primera }));
+  }
+}

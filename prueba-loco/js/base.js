@@ -18,6 +18,9 @@ const HOJAS = {
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
 const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
 const PULSA = TACTIL ? 'Toca' : 'E';
+// Dentro de Aletheia (en el portátil de Alex): se entra directo al juego y al terminar se avisa a Aletheia
+const PARAMS = new URLSearchParams(location.search);
+const EMBEBIDO = PARAMS.get('embebido') === '1';
 // Retrato de cada nombre en los diálogos («Nombre!:» en el guion = gritando)
 const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe',
   Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon',
@@ -47,6 +50,19 @@ class PortadaScene extends Phaser.Scene {
   }
   create() {
     this.cameras.main.resetFX();
+    if (EMBEBIDO && !this.registry.get('embebidoIniciado')) {
+      this.registry.set('embebidoIniciado', true);
+      this.registry.set('quien', PARAMS.get('quien') === 'chica' ? 'chica' : 'chico');
+      this.registry.set('postura', null);
+      this.registry.set('notas', 0);
+      this.add.rectangle(0, 0, 1280, 720, 0x14110f).setOrigin(0);
+      const t = this.add.text(640, 360, TACTIL ? 'Toca para empezar' : 'Haz clic para empezar', { fontFamily: FUENTE, fontSize: '30px', color: '#f3e6c8' }).setOrigin(0.5);
+      this.tweens.add({ targets: t, alpha: 0.4, duration: 800, yoyo: true, repeat: -1 });
+      // Un toque dentro del juego permite que suene el audio
+      this.input.once('pointerdown', () => { Sonido.iniciar(); this.scene.start(PARAMS.get('juego') || 'celda'); });
+      this.input.keyboard.once('keydown', () => { Sonido.iniciar(); this.scene.start(PARAMS.get('juego') || 'celda'); });
+      return;
+    }
     this.cameras.main.setAlpha(1);
     // Si se vuelve de terminar un juego, directamente al menú de ese autor (sin volver a elegir personaje)
     if (this.registry.get('enJuego') && this.registry.get('quien')) {
@@ -316,6 +332,7 @@ class EscenaBase extends Phaser.Scene {
     this.joyMando = this.add.circle(0, 0, 26, 0xf3e6c8, 0.6).setScrollFactor(0).setDepth(8501).setVisible(false);
 
     this.input.on('pointerdown', p => {
+      Sonido.iniciar();
       if (this.notaAbierta) { this.cerrarNota(); return; }
       if (this.alTocar) { this.alTocar(); return; }
       if (this.hablando) {
@@ -639,6 +656,16 @@ class EscenaBase extends Phaser.Scene {
     this.tweens.add({ targets: t, alpha: 1, scale: 1, duration: 400, yoyo: true, hold: ms, onComplete: () => t.destroy() });
   }
 
+  // Al terminar: en Aletheia, se avisa al portátil; si no, al menú de juegos
+  volverAlMenu() {
+    if (EMBEBIDO && window.parent !== window) {
+      window.parent.postMessage({ tipo: 'juegoProfeFin', juego: PARAMS.get('juego'), notas: this.registry.get('notas') || 0 }, '*');
+      return;
+    }
+    this.cameras.main.setRotation(0);
+    this.scene.start('portada');
+  }
+
   // Cartel final común a todos los juegos
   cartelFin(titulo, sub, totalNotas) {
     this.bloqueado = true;
@@ -649,9 +676,9 @@ class EscenaBase extends Phaser.Scene {
       t(280, titulo, '44px', '#f3e6c8');
       t(345, sub, '24px', '#d6c3a0');
       t(430, 'Notas del profe que has abierto: ' + (this.registry.get('notas') || 0) + ' de ' + totalNotas, '20px', '#a8977a');
-      t(650, TACTIL ? 'Fin · toca para volver al menú' : 'Fin · pulsa E para volver al menú', '16px', '#6f6250');
+      t(650, EMBEBIDO ? (TACTIL ? 'Fin · toca para cerrar el juego' : 'Fin · pulsa E para cerrar el juego') : (TACTIL ? 'Fin · toca para volver al menú' : 'Fin · pulsa E para volver al menú'), '16px', '#6f6250');
       this.time.delayedCall(800, () => {
-        const volver = () => this.scene.start('portada');
+        const volver = () => this.volverAlMenu();
         this.alTocar = volver;
         this.alPulsar = volver;
       });

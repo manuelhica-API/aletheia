@@ -273,7 +273,7 @@ class PlazuelaScene extends EscenaBase {
         t(452, 'Notas del profe que has abierto: ' + notas + ' de 11', '20px', '#a8977a');
         t(650, 'Fin · toca o pulsa E para volver a empezar', '16px', '#6f6250');
         this.time.delayedCall(800, () => {
-          const volver = () => { this.cameras.main.setRotation(0); this.scene.start('portada'); };
+          const volver = () => this.volverAlMenu();
           this.input.once('pointerdown', volver);
           this.input.keyboard.once('keydown-E', volver);
         });
