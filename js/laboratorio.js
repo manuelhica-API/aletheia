@@ -123,7 +123,8 @@ class LaboratorioScene extends EscenaJugable {
     const p = this.paso();
     if (p <= 1) {
       this.decir([
-        'Elena: Primera práctica: ensayo a la llama. Cada pareja tiene una sal sin etiqueta. El catión metálico da a la llama un color característico.',
+        'Elena: Primera práctica: ensayo a la llama. Cada pareja tiene una sal sin etiqueta. Hay que averiguar qué metal lleva.',
+        'Elena: Al calentarlo, cada metal da a la llama un color propio, como una huella. En la sal, el metal está como catión: un ion con carga positiva, Na⁺, K⁺, Cu²⁺...',
         'Dani: ATLAS ya me lo ha dicho. Sodio. Fin de la práctica.',
         'Elena: ATLAS no ha visto tu llama, Dani. Y tú tampoco, todavía.',
         'Carla: ¿Lo haces tú? A mí el mechero me da un poco de respeto.'
@@ -176,13 +177,15 @@ class LaboratorioScene extends EscenaJugable {
   mirarBureta() {
     const p = this.paso();
     if (p < 4) {
-      this.decir(['Una bureta de 25 mL sujeta a un soporte, una pipeta y un erlenmeyer. Elena aún no ha dicho para qué.']);
+      this.decir(['Una bureta de 25 mL (un tubo largo graduado, con una llave abajo) sujeta a un soporte, una pipeta y un erlenmeyer. Elena aún no ha dicho para qué.']);
       return;
     }
     if (p === 4) {
       this.hablarCon(this.elena, [
-        'Elena: Tenemos ácido clorhídrico de concentración desconocida y una disolución de hidróxido de sodio 0,100 M.',
-        'Elena: Hay que averiguar la concentración del ácido. Sin adivinar y sin preguntarle a nadie que no sea el matraz.'
+        'Elena: Segunda práctica: una valoración. Aquí hay ácido clorhídrico, HCl, pero no sabemos su concentración: cuánto ácido hay disuelto en cada litro.',
+        'Elena: Para saberlo, le echamos poco a poco una base que sí conocemos: hidróxido de sodio, NaOH, 0,100 M. La base cae desde la bureta, que marca exactamente cuántos mililitros gastas.',
+        'Elena: La base neutraliza el ácido. Mientras quede ácido, no pasa nada. Cuando se acaba, la primera gota de base que sobra vuelve rosa el indicador, la fenolftaleína. Ahí se para.',
+        'Elena: Si sabes cuánta base has gastado, sabes cuánto ácido había. Y si se te atasca algún nombre, en el cuaderno tienes un glosario.'
       ], () => this.irA('practica', { modo: 'valoracion' }));
       return;
     }
@@ -311,6 +314,25 @@ const COLORES_LLAMA = [
   ['Cobre (Cu²⁺)', 'verde azulado', 0x2ad0a0]
 ];
 
+const GLOSARIO_LLAMA = [
+  ['Ensayo a la llama', 'Al calentar una sal, el metal que lleva emite luz de un color propio. Ese color sirve para identificarlo.'],
+  ['Catión', 'Ion con carga positiva. En una sal, es el metal: Na⁺ (sodio), K⁺ (potasio), Cu²⁺ (cobre)...'],
+  ['Mechero Bunsen', 'Quemador de gas. Bien regulado da una llama azul, casi sin color: así se ve bien el color de la muestra.'],
+  ['Hilo de nicrom', 'Alambre de níquel y cromo con mango. Aguanta la llama sin dar color propio. Con él se acerca la muestra.'],
+  ['HCl (ácido clorhídrico)', 'Aquí sirve para limpiar el hilo: arrastra los restos de otras muestras.'],
+  ['Vidrio de cobalto', 'Cristal azul que absorbe la luz amarilla. Deja ver los colores que el sodio tapa.']
+];
+const GLOSARIO_VALORACION = [
+  ['Valoración', 'Averiguar la concentración de una disolución haciéndola reaccionar con otra cuya concentración sí conocemos.'],
+  ['Bureta', 'Tubo largo graduado, con una llave abajo. Permite echar líquido poco a poco y saber cuántos mL has gastado.'],
+  ['Enrasar', 'Ajustar el líquido justo a una marca; aquí, al 0,00 mL de la bureta.'],
+  ['Pipeta', 'Tubo fino para coger un volumen exacto de líquido (aquí, 10,0 mL de ácido).'],
+  ['Erlenmeyer', 'Matraz con forma de cono: se puede agitar sin que se derrame.'],
+  ['Indicador (fenolftaleína)', 'Incolora mientras queda ácido; rosa en cuanto sobra un poco de base. Avisa de cuándo parar.'],
+  ['Neutralización', 'HCl + NaOH → NaCl + H₂O. El ácido y la base se anulan, molécula a molécula (1 a 1).'],
+  ['Molaridad (M)', 'Moles de sustancia en cada litro de disolución. NaOH 0,100 M: 0,100 mol en cada litro.']
+];
+
 class PracticaScene extends Phaser.Scene {
   constructor() { super('practica'); }
 
@@ -348,6 +370,43 @@ class PracticaScene extends Phaser.Scene {
     this.cameras.main.fadeIn(300);
     if (d.modo === 'llama') this.empezarLlama();
     else this.empezarValoracion();
+    this.crearGlosario(d.modo === 'llama' ? GLOSARIO_LLAMA : GLOSARIO_VALORACION);
+  }
+
+  // Botón «? Glosario» (o tecla M): explica el material y los conceptos de la práctica
+  crearGlosario(lista) {
+    const bg = this.add.graphics().setDepth(20);
+    bg.fillStyle(0x385487).fillRoundedRect(500, 20, 130, 32, 8);
+    this.add.text(565, 36, '? Glosario', { fontFamily: FUENTE, fontSize: '15px', fontStyle: 'bold', color: '#ffffff' }).setOrigin(0.5).setDepth(21);
+    this.add.zone(500, 20, 130, 32).setOrigin(0).setDepth(22).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.alternarGlosario());
+    const c = this.glosario = this.add.container(0, 0).setDepth(30).setVisible(false);
+    const g = this.add.graphics();
+    g.fillStyle(0x0d1020, 0.97).fillRoundedRect(20, 60, 612, 520, 10);
+    g.lineStyle(1, 0x7c83a8).strokeRoundedRect(20, 60, 612, 520, 10);
+    c.add(g);
+    c.add(this.add.text(40, 74, 'GLOSARIO DEL LABORATORIO', { fontFamily: FUENTE, fontSize: '13px', fontStyle: 'bold', color: '#fbbf24' }));
+    let y = 100;
+    lista.forEach(([termino, def]) => {
+      const t1 = this.add.text(40, y, termino, { fontFamily: FUENTE, fontSize: '15px', fontStyle: 'bold', color: '#f3f4f6' });
+      const t2 = this.add.text(40, y + 20, def, { fontFamily: FUENTE, fontSize: '14px', color: '#c7ccd6', wordWrap: { width: 570 }, lineSpacing: 2 });
+      c.add([t1, t2]);
+      y += 26 + t2.height + 8;
+    });
+    c.add(this.add.text(612, 566, 'M o clic · cerrar', { fontFamily: FUENTE, fontSize: '12px', color: '#7c83a8' }).setOrigin(1, 1));
+    c.add(this.add.zone(20, 60, 612, 520).setOrigin(0).setInteractive().on('pointerdown', () => this.alternarGlosario()));
+    this.teclaM = this.input.keyboard.addKey('M');
+  }
+
+  alternarGlosario() { this.glosario.setVisible(!this.glosario.visible); }
+
+  // Etiqueta pequeña con una línea que señala una pieza del aparato
+  etiqueta(x, y, texto, hx, hy) {
+    const g = this.add.graphics();
+    g.lineStyle(2, 0x8b97a8, 0.9);
+    g.beginPath(); g.moveTo(x + (x < hx ? 4 : -4), y + 9); g.lineTo(hx, hy); g.strokePath();
+    g.fillStyle(0x8b97a8).fillCircle(hx, hy, 3);
+    const t = this.add.text(x, y, texto, { fontFamily: FUENTE, fontSize: '13px', color: '#aeb8c4', backgroundColor: '#1b2129' }).setOrigin(x < hx ? 1 : 0, 0);
+    this.dibujo.add([g, t]);
   }
 
   // ---------- Utilidades del cuaderno ----------
@@ -426,6 +485,7 @@ class PracticaScene extends Phaser.Scene {
       if (J(this.teclas.down)) { this.sel = (this.sel + 1) % this.opciones.length; this.repintarOpciones(); }
       if (J(this.teclas.up)) { this.sel = (this.sel + this.opciones.length - 1) % this.opciones.length; this.repintarOpciones(); }
     }
+    if (this.teclaM && J(this.teclaM)) this.alternarGlosario();
     if (this.modoBureta) { this.actualizarBureta(delta); return; }
     if (J(this.teclaIntro) && this.alPulsarIntro && !this.bloqueado) { this.alPulsarIntro(); return; }
     if ((J(this.teclaE) || J(this.teclaIntro)) && this.alPulsarE && !this.bloqueado) this.alPulsarE();
@@ -463,6 +523,9 @@ class PracticaScene extends Phaser.Scene {
     this.hilo.add(h);
     this.dibujo.add(this.hilo);
     this.add.text(34, 30, 'Mechero Bunsen · hilo de nicrom · muestra 4 (sin etiqueta)', { fontFamily: FUENTE, fontSize: '15px', color: '#9aa3ad' });
+    this.etiqueta(230, 470, 'mechero Bunsen', 290, 490);
+    this.etiqueta(220, 230, 'llama', 280, 290);
+    this.etiqueta(520, 200, 'hilo de nicrom', 565, 244);
   }
 
   colorLlama(color, alfa = 0.75) {
@@ -482,7 +545,7 @@ class PracticaScene extends Phaser.Scene {
       'Lo mojo en HCl y lo paso por la llama hasta que no dé color',
       'Nada: si está brillante, está limpio'
     ], i => this.responderLimpiar(i));
-    this.elena('Elena: Primero, el hilo. Un ensayo a la llama solo vale si lo único que arde es tu muestra.');
+    this.elena('Elena: Primero, el hilo de nicrom: es el alambre con el que acercas la muestra a la llama. El ensayo solo vale si lo único que arde es tu muestra.');
   }
 
   responderLimpiar(i) {
@@ -662,7 +725,11 @@ class PracticaScene extends Phaser.Scene {
     this.dibujo.add(this.gota);
     this.lectura = this.add.text(380, 200, '', { fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold', color: '#f3f4f6' });
     this.dibujo.add(this.lectura);
-    this.add.text(34, 30, 'Bureta: NaOH 0,100 M · Erlenmeyer: 10,0 mL de HCl + fenolftaleína', { fontFamily: FUENTE, fontSize: '15px', color: '#9aa3ad' });
+    this.add.text(34, 30, 'Bureta: NaOH 0,100 M · Erlenmeyer: 10,0 mL de HCl', { fontFamily: FUENTE, fontSize: '15px', color: '#9aa3ad' });
+    this.etiqueta(150, 110, 'bureta (con NaOH)', 278, 130);
+    this.etiqueta(150, 196, 'soporte', 181, 240);
+    this.etiqueta(150, 404, 'llave', 268, 419);
+    this.etiqueta(400, 470, 'erlenmeyer (HCl + indicador)', 330, 515);
     this.volumen = 0;
     this.pintarMontaje(0, 0);
   }
@@ -691,15 +758,15 @@ class PracticaScene extends Phaser.Scene {
   fase1Analisis() {
     this.limpiar();
     this.t(730, 110, 'Regla 2 · Análisis', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
-    this.t(730, 134, 'Divide el problema en partes. Marca las TRES que necesitas para hallar la concentración del ácido.');
+    this.t(730, 134, 'Marca las TRES partes que necesitas para saber cuánto ácido hay en cada litro.');
     this.marcadas = new Set();
     const partes = [
-      ['Calcular los moles de NaOH gastados: n = M · V', true],
-      ['Medir la temperatura del laboratorio', false],
-      ['Escribir la reacción: HCl + NaOH → NaCl + H₂O (1:1)', true],
-      ['Pesar el erlenmeyer vacío', false],
-      ['Pasar de moles a concentración: M = n / V', true],
-      ['Preguntar a ATLAS el resultado', false]
+      ['Calcular cuánta base he gastado, en moles: n = M · V', true],
+      ['Medir la temperatura del laboratorio antes de empezar, por si influye', false],
+      ['Saber en qué proporción reaccionan: HCl + NaOH → NaCl + H₂O (1 a 1)', true],
+      ['Pesar el erlenmeyer vacío para saber cuánto líquido le cabe', false],
+      ['Pasar de moles de ácido a concentración: M = n / V', true],
+      ['Pedirle el resultado a ATLAS y comprobar que suena razonable', false]
     ];
     this.partes = partes;
     this.ponerOpciones(212, partes.map(p => p[0]), i => {
@@ -711,7 +778,7 @@ class PracticaScene extends Phaser.Scene {
     });
     this.boton('Comprobar', () => this.comprobarAnalisis());
     this.alPulsarIntro = () => this.comprobarAnalisis();
-    this.elena('Elena: Antes de tocar nada: ¿qué necesitas saber? Divide el problema. Pulsa en las partes para marcarlas.');
+    this.elena('Elena: Antes de tocar nada, piensa qué necesitas. Si sé cuánta base gasto y en qué proporción reacciona, sé cuánto ácido había. Pulsa las partes para marcarlas.');
   }
 
   comprobarAnalisis() {
@@ -730,7 +797,7 @@ class PracticaScene extends Phaser.Scene {
     this.bloqueado = true;
     this.opciones.forEach((o, i) => { o.estado = this.partes[i][1] ? 'bien' : null; });
     this.repintarOpciones();
-    this.elena('Elena: Eso es. Reacción 1:1, moles de base, concentración del ácido. Tres problemas pequeños en vez de uno grande.');
+    this.elena('Elena: Eso es. Cuánta base, en qué proporción y cuánto ácido por litro. Tres problemas pequeños en vez de uno grande.');
     this.time.delayedCall(2400, () => { this.bloqueado = false; this.fase2Sintesis(); });
   }
 
@@ -740,12 +807,12 @@ class PracticaScene extends Phaser.Scene {
     this.t(730, 110, 'Regla 3 · Síntesis', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
     this.t(730, 134, 'Ordena el procedimiento, de lo primero a lo último. Pulsa los pasos en orden.');
     this.pasos = [
-      'Enjuagar la bureta con NaOH y enrasar a 0,00 mL',
-      'Pipetear 10,0 mL de HCl en el erlenmeyer',
-      'Añadir 2 o 3 gotas de fenolftaleína',
-      'Dejar caer NaOH gota a gota, agitando',
-      'Parar con el primer rosa pálido que dura 30 s',
-      'Leer en la bureta el volumen gastado'
+      'Llenar la bureta con NaOH y enrasar (nivel justo en 0,00 mL)',
+      'Medir 10,0 mL de HCl con la pipeta y echarlos al erlenmeyer',
+      'Añadir 2 o 3 gotas de fenolftaleína, el indicador',
+      'Abrir la llave y dejar caer NaOH, agitando el erlenmeyer',
+      'Cerrar la llave con el primer rosa pálido que no se va',
+      'Leer en la bureta cuántos mL de NaOH has gastado'
     ];
     this.orden = Phaser.Utils.Array.Shuffle([0, 1, 2, 3, 4, 5]);
     this.siguientePaso = 0;
@@ -761,11 +828,11 @@ class PracticaScene extends Phaser.Scene {
       this.erroresFase++;
       Sonido.play('fallo');
       const pistas = [
-        'Elena: Antes de nada, la bureta tiene que estar lista: enjuagada con la base y enrasada.',
-        'Elena: ¿Qué valoras, si aún no hay ácido en el matraz?',
+        'Elena: Antes de nada, la bureta tiene que estar lista: llena de base y con el nivel justo en el cero.',
+        'Elena: ¿Qué valoras, si aún no hay ácido en el erlenmeyer?',
         'Elena: Sin indicador no verás cuándo parar.',
         'Elena: Primero hay que añadir la base, ¿no?',
-        'Elena: ¿Cómo vas a parar si aún no ha virado?',
+        'Elena: ¿Cómo vas a parar si aún no ha cambiado de color?',
         'Elena: Leer el volumen es lo último.'
       ];
       this.elena(pistas[this.siguientePaso]);
@@ -791,7 +858,7 @@ class PracticaScene extends Phaser.Scene {
     this.punto = 12.45 + Math.random() * 0.1;     // punto de equivalencia de esta medida (~12,5 mL)
     this.pintarMontaje(0, 0);
     this.t(730, 110, 'Medida ' + (this.medidas.length + 1) + ' de 3', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
-    this.t(730, 134, 'Mantén pulsado «Abrir la llave» (o la tecla E) para dejar caer NaOH. Cerca del final, ve gota a gota. Para con el primer rosa pálido que no desaparece.', { fontSize: '17px' });
+    this.t(730, 134, 'Mantén pulsado «Abrir la llave» (o la tecla E) para dejar caer NaOH. Si al caer aparece un rosa que se va al agitar, aún queda ácido: sigue, cada vez más despacio. Para con el primer rosa pálido que se queda.', { fontSize: '17px' });
     this.tablaMedidas(300);
 
     // Botones: abrir la llave (mantener), una gota, anotar
@@ -814,7 +881,7 @@ class PracticaScene extends Phaser.Scene {
     this.modoBureta = true;
     this.grifo = false;
     this.rosaPasajero = 0;
-    this.elena('Elena: Al principio puedes abrir con alegría. Cuando el rosa empiece a tardar en irse, gota a gota.');
+    this.elena('Elena: Al principio puedes abrir con alegría. Cuando el rosa empiece a tardar en irse, estás cerca del final: gota a gota.');
   }
 
   tablaMedidas(y) {
@@ -896,15 +963,50 @@ class PracticaScene extends Phaser.Scene {
       return;
     }
     this.vMedio = m.reduce((a, b) => a + b, 0) / 3;
-    const c = 0.100 * this.vMedio / 10.0;
+    this.cMolar = 0.100 * this.vMedio / 10.0;
+    this.cConcentracion = this.cMolar.toFixed(3).replace('.', ',');
+    this.calculoMoles();
+  }
+
+  // Paso 1 de la cuenta: moles de NaOH gastados (con el volumen en litros)
+  calculoMoles() {
+    this.limpiar();
+    const fm = x => x.toFixed(x < 0.01 ? 5 : x < 1 ? 4 : 2).replace('.', ',') + ' mol';
+    const vmL = this.vMedio.toFixed(2).replace('.', ','), vL = (this.vMedio / 1000).toFixed(5).replace('.', ',');
+    this.t(730, 110, 'La cuenta · Paso 1 de 2', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
+    this.t(730, 134, 'Volumen medio de NaOH gastado: ' + vmL + ' mL = ' + vL + ' L  (1 L = 1000 mL)');
+    this.t(730, 196, '¿Cuántos moles de NaOH has gastado?  n = M · V', { fontStyle: 'bold' });
+    const n = 0.100 * this.vMedio / 1000;
+    const ops = Phaser.Utils.Array.Shuffle([[fm(n), true], [fm(0.100 * this.vMedio), false], [fm(n * 10), false]]);
+    this.ponerOpciones(240, ops.map(o => o[0]), i => {
+      if (this.bloqueado) return;
+      if (!ops[i][1]) {
+        this.erroresFase++; Sonido.play('fallo');
+        this.opciones[i].estado = 'mal'; this.repintarOpciones();
+        this.elena('Elena: Molaridad por volumen, y el volumen en litros: 0,100 mol/L · ' + vL + ' L.');
+        return;
+      }
+      Sonido.play('acierto');
+      this.bloqueado = true;
+      this.opciones[i].estado = 'bien'; this.repintarOpciones();
+      this.nMoles = fm(n);
+      this.elena('Elena: Eso es: ' + fm(n) + ' de NaOH. Como reaccionan 1 a 1, había los mismos moles de HCl.');
+      this.time.delayedCall(2400, () => { this.bloqueado = false; this.calculoConcentracion(); });
+    });
+    this.elena('Elena: Ahora la cuenta, en dos pasos. Primero, cuánta base has gastado. Ojo: en la fórmula, el volumen va en litros.');
+  }
+
+  // Paso 2: concentración del ácido
+  calculoConcentracion() {
+    this.limpiar();
+    const c = this.cMolar;
     const f = x => x.toFixed(x < 0.1 ? 4 : 3).replace('.', ',') + ' M';
-    this.t(730, 260, 'Medidas concordantes. Volumen medio: ' + this.vMedio.toFixed(2).replace('.', ',') + ' mL.');
-    this.t(730, 316, '¿Cuál es la concentración del HCl?', { fontStyle: 'bold' });
-    const ops = Phaser.Utils.Array.Shuffle([[f(c), true], [f(c / 10), false], [f(c * 10), false], [f(0.100 * 10.0 / this.vMedio), false]]);
-    this.opcionesCalculo = ops;
-    this.ponerOpciones(354, ops.map(o => o[0]), i => this.responderCalculo(i));
-    this.elena('Elena: Ahora la cuenta. Cuidado con los mililitros: en la fórmula van en litros.');
-    this.cConcentracion = f(c).replace(' M', '');
+    this.t(730, 110, 'La cuenta · Paso 2 de 2', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
+    this.t(730, 134, 'Moles de HCl = moles de NaOH = ' + this.nMoles + '\nVolumen de ácido: 10,0 mL = 0,0100 L');
+    this.t(730, 218, '¿Cuál es la concentración del HCl?  M = n / V', { fontStyle: 'bold' });
+    const ops = this.opcionesCalculo = Phaser.Utils.Array.Shuffle([[f(c), true], [f(c / 10), false], [f(c * 10), false]]);
+    this.ponerOpciones(262, ops.map(o => o[0]), i => this.responderCalculo(i));
+    this.elena('Elena: Último paso: los moles de ácido, entre los litros de ácido que pusiste en el erlenmeyer.');
   }
 
   responderCalculo(i) {
@@ -913,19 +1015,18 @@ class PracticaScene extends Phaser.Scene {
       this.erroresFase++;
       Sonido.play('fallo');
       this.opciones[i].estado = 'mal'; this.repintarOpciones();
-      this.elena('Elena: Repasa: n(NaOH) = 0,100 · V (en litros). Como la reacción es 1:1, esos son los moles de HCl. Y se dividen entre 0,0100 L.');
+      this.elena('Elena: Repasa: ' + this.nMoles + ' entre 0,0100 L. Los dos en las mismas unidades: moles y litros.');
       return;
     }
     Sonido.play('acierto');
     this.bloqueado = true;
     this.opciones[i].estado = 'bien'; this.repintarOpciones();
-    const vL = (this.vMedio / 1000).toFixed(5).replace('.', ',');
-    this.elena('Elena: n = 0,100 · ' + vL + ' L; [HCl] = n / 0,0100 L. Exacto.');
+    this.elena('Elena: ' + this.cConcentracion + ' mol en cada litro de ácido. Exacto.');
     this.time.delayedCall(2400, () => {
       this.limpiar();
       this.t(730, 110, 'Revisión final', { fontSize: '14px', fontStyle: 'bold', color: '#b9566f' });
       [
-        '✓  Reacción ajustada: proporción 1:1',
+        '✓  Reacción ajustada: proporción 1 a 1',
         '✓  Volúmenes pasados a litros',
         '✓  Tres medidas concordantes',
         '✓  Resultado con sus unidades: ' + this.cConcentracion + ' M'
