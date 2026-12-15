@@ -60,7 +60,7 @@ class ConocidoScene extends EscenaBase {
   init() { this.yendo = false; this.bloqueado = false; this.fase = 'miedo'; this.resueltas = new Set(); this.extranadas = new Set(); }
 
   create() {
-    this.montar({ fondo: 'habitacion', suelo: SUELO_HABITACION, bloques: BLOQUES_HABITACION, yo: [800, 660, 'arriba'], noche: 0.62 });
+    this.montar({ fondo: 'habitacion', suelo: SUELO_HABITACION, bloques: BLOQUES_HABITACION, yo: [800, 660, 'arriba'], noche: 0.62, escala: 0.85 });
     this.quinque = this.luz(1080, 290, 0.9, 0.75);
     this.tweens.add({ targets: this.quinque, alpha: 0.5, duration: 140, yoyo: true, repeat: -1, repeatDelay: 300 });
     this.vela = this.luz(490, 318, 0.4, 0.7);

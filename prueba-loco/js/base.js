@@ -118,6 +118,7 @@ class EscenaBase extends Phaser.Scene {
     this.bloques = (cfg.bloques || []).map(([x, y, w, h]) => new Phaser.Geom.Rectangle(x * K, y * K, w * K, h * K));
     this.elipses = (cfg.elipses || []).map(([x, y, rx, ry]) => new Phaser.Geom.Ellipse(x * K, y * K, rx * 2 * K, ry * 2 * K));
     this.capas = (CAPAS[cfg.fondo] || []).map(c => { const im = this.add.image(c.x, c.y, 'capa_' + c.n).setOrigin(0).setDepth(c.base); im.base = c.base; return im; });
+    this.escala = cfg.escala || ESCALA;   // en interiores pequeños los personajes van más grandes
     this.npcs = [];
     this.puntos = [];
     this.giro = 0;
@@ -158,7 +159,7 @@ class EscenaBase extends Phaser.Scene {
 
   personaje(clave, x, y, dir) {
     const [, h] = HOJAS[clave];
-    const s = this.add.sprite(x, y, clave, FILA[dir] * 3 + 1).setOrigin(0.5, 1 - 3 / h).setScale(ESCALA).setDepth(y);
+    const s = this.add.sprite(x, y, clave, FILA[dir] * 3 + 1).setOrigin(0.5, 1 - 3 / h).setScale(this.escala || ESCALA).setDepth(y);
     s.clave = clave; s.dir = dir;
     return s;
   }
@@ -440,7 +441,7 @@ class EscenaBase extends Phaser.Scene {
 
   // ---------- Movimiento ----------
   puedePisar(x, y) {
-    const m = 16;
+    const m = 16 * (this.escala || ESCALA) / ESCALA;
     return [x - m, x, x + m].every(px => this.suelo.contains(px, y)
       && !this.bloques.some(b => b.contains(px, y)) && !this.elipses.some(e => e.contains(px, y)))
       && !this.personajesCerca(x, y);
@@ -500,7 +501,7 @@ class EscenaBase extends Phaser.Scene {
 
   moverYo(vx, vy, fuerza, delta) {
     if (vx || vy) {
-      const n = Math.hypot(vx, vy), v = 230 * fuerza * delta / 1000;
+      const n = Math.hypot(vx, vy), v = 230 * fuerza * delta / 1000 * Math.sqrt((this.escala || ESCALA) / ESCALA);
       const nx = this.yo.x + vx / n * v, ny = this.yo.y + vy / n * v;
       let movio = false;
       // Si por lo que sea estás en un sitio no pisable, puedes salir andando en cualquier dirección

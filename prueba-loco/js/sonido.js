@@ -342,22 +342,54 @@ const Sonido = {
     this.tono(180, 0.5, { hasta: 360, tipo: 'triangle', vol: 0.12, ataque: 0.15 });
   },
 
-  // Fuego de campamento: chasquidos sueltos sobre un rumor grave
+  // Fuego de campamento: un rumor grave que respira, un siseo suave y chasquidos sueltos.
+  // Los chasquidos se generan una vez en dos bucles de distinta duración, para que no se note la repetición.
   crear_fuego() {
-    const a = this.nuevoAmbiente(), c = this.ctx;
+    const a = this.nuevoAmbiente(), c = this.ctx, sr = c.sampleRate;
+    // Rumor: ruido grave filtrado, con un volumen que sube y baja como las llamas
     const s = c.createBufferSource(); s.buffer = this.ruidoBuf; s.loop = true;
-    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
-    const g = c.createGain(); g.gain.value = 0.35;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 260; f.Q.value = 0.5;
+    const g = c.createGain(); g.gain.value = 0.5;
+    [[0.37, 0.12], [0.91, 0.08], [2.3, 0.05]].forEach(([fr, prof]) => {
+      const o = c.createOscillator(); o.frequency.value = fr;
+      const og = c.createGain(); og.gain.value = prof;
+      o.connect(og); og.connect(g.gain); o.start();
+    });
     s.connect(f); f.connect(g); g.connect(a.gain); s.start();
-    const chasquido = () => {
-      if (!this.ambientes.fuego || this.ambientes.fuego.nivel <= 0) { setTimeout(chasquido, 400); return; }
-      const t = this.t, b = c.createBufferSource(); b.buffer = this.ruidoBuf;
-      const bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = 1800 + Math.random() * 2500; bf.Q.value = 2;
-      const bg = c.createGain(); bg.gain.setValueAtTime(0.5 + Math.random() * 0.5, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
-      b.connect(bf); bf.connect(bg); bg.connect(a.gain); b.start(t, Math.random()); b.stop(t + 0.05);
-      setTimeout(chasquido, 80 + Math.random() * 500);
+    // Siseo de la madera: muy suave, solo agudos
+    const h = c.createBufferSource(); h.buffer = this.ruidoBuf; h.loop = true; h.playbackRate.value = 1.3;
+    const hf = c.createBiquadFilter(); hf.type = 'highpass'; hf.frequency.value = 3500;
+    const hg = c.createGain(); hg.gain.value = 0.025;
+    h.connect(hf); hf.connect(hg); hg.connect(a.gain); h.start();
+    // Chasquidos: pequeños golpes secos, a veces en ráfagas, y algún estallido más grave
+    const chasquidos = (seg) => {
+      const n = Math.floor(sr * seg), buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      let t = 0;
+      while (t < seg) {
+        const rafaga = Math.random() < 0.3 ? 2 + Math.floor(Math.random() * 4) : 1;
+        for (let r = 0; r < rafaga; r++) {
+          const p0 = Math.floor((t + r * (0.015 + Math.random() * 0.05)) * sr);
+          const grande = Math.random() < 0.12;
+          const largo = Math.floor(sr * (grande ? 0.02 : 0.002 + Math.random() * 0.005));
+          const amp = (grande ? 0.9 : 0.25 + Math.random() * 0.55) * (r ? 0.6 : 1);
+          let y = 0;
+          for (let k = 0; k < largo && p0 + k < n; k++) {
+            const w = Math.random() * 2 - 1;
+            y = grande ? 0.6 * y + 0.4 * w : w;   // los grandes, más graves
+            d[p0 + k] += y * amp * Math.exp(-k / (largo * 0.25));
+          }
+        }
+        t += 0.06 + -Math.log(Math.random()) * 0.28;
+      }
+      return buf;
     };
-    chasquido();
+    [2.3, 3.7].forEach(seg => {
+      const b = c.createBufferSource(); b.buffer = chasquidos(seg); b.loop = true;
+      const bf = c.createBiquadFilter(); bf.type = 'highpass'; bf.frequency.value = 700;
+      const pk = c.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 2400; pk.gain.value = 4;
+      const bg = c.createGain(); bg.gain.value = 0.32;
+      b.connect(bf); bf.connect(pk); pk.connect(bg); bg.connect(a.gain); b.start(this.t + Math.random());
+    });
     return a;
   },
 
