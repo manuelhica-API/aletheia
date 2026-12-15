@@ -290,11 +290,11 @@ class CeldaScene extends EscenaBase {
 const SUELO_IDEAS = [[130, 300], [215, 255], [215, 210], [225, 95], [130, 92], [0, 92], [0, 0], [210, 0], [300, 80], [325, 95], [318, 195], [330, 185], [560, 190], [610, 240], [565, 330], [650, 370], [800, 330], [950, 370], [1030, 330], [1040, 250], [1190, 180], [1290, 165], [1375, 92], [1395, 40], [1420, 0], [1600, 0], [1600, 60], [1475, 95], [1460, 130], [1385, 210], [1420, 250], [1440, 300], [1220, 370], [1200, 420], [1220, 520], [1090, 560], [1210, 630], [1500, 640], [1600, 700], [1600, 900], [1000, 900], [1010, 800], [1120, 690], [950, 610], [800, 660], [650, 610], [560, 640], [540, 800], [520, 900], [0, 900], [0, 700], [300, 650], [560, 590], [560, 520], [390, 480], [380, 420], [550, 360], [420, 330]];
 const BLOQUES_IDEAS = [[320, 190, 130, 90], [1160, 180, 140, 90], [110, 560, 110, 150], [1360, 560, 110, 150], [1130, 690, 110, 140], [170, 150, 40, 160], [775, 150, 40, 160]];
 const PEDESTALES = [
-  { idea: 'Lo Igual en sí', x: 1060, y: 780, ve: 'Dos varas de oro, perfectamente iguales. Ni un pelo de diferencia. No «casi»: iguales.' },
-  { idea: 'Lo Bello en sí', x: 380, y: 300, ve: 'Un círculo de luz dorada. No es bello por algo: es la Belleza misma, de la que todo lo bello toma su belleza.' },
-  { idea: 'El Triángulo en sí', x: 250, y: 700, ve: 'Un triángulo sin una sola imperfección. Ningún dibujo se le ha parecido nunca del todo.' },
-  { idea: 'Lo Bueno en sí', x: 1400, y: 720, ve: 'Una esfera de luz serena. Mirarla da calma, como si todo estuviera en su sitio.' },
-  { idea: 'Lo Justo en sí', x: 1230, y: 300, ve: 'Un cubo de mármol en perfecto equilibrio: cada cara igual a las demás, nada de más, nada de menos.' }
+  { idea: 'Lo Igual en sí', donde: 'las varas de oro, abajo a la derecha', x: 1060, y: 780, ve: 'Dos varas de oro, perfectamente iguales. Ni un pelo de diferencia. No «casi»: iguales.' },
+  { idea: 'Lo Bello en sí', donde: 'el círculo dorado, arriba a la izquierda', x: 380, y: 300, ve: 'Un círculo de luz dorada. No es bello por algo: es la Belleza misma, de la que todo lo bello toma su belleza.' },
+  { idea: 'El Triángulo en sí', donde: 'la pirámide, abajo a la izquierda', x: 250, y: 700, ve: 'Un triángulo sin una sola imperfección. Ningún dibujo se le ha parecido nunca del todo.' },
+  { idea: 'Lo Bueno en sí', donde: 'la esfera de luz, a la derecha', x: 1400, y: 720, ve: 'Una esfera de luz serena. Mirarla da calma, como si todo estuviera en su sitio.' },
+  { idea: 'Lo Justo en sí', donde: 'el cubo de mármol, arriba a la derecha', x: 1230, y: 300, ve: 'Un cubo de mármol en perfecto equilibrio: cada cara igual a las demás, nada de más, nada de menos.' }
 ];
 
 class IdeasScene extends EscenaBase {
@@ -309,7 +309,8 @@ class IdeasScene extends EscenaBase {
     this.yo.setAlpha(0.75).setTint(0xfff3d8);
     this.aura = this.add.image(0, 0, 'halo').setBlendMode(Phaser.BlendModes.ADD).setScale(0.6).setAlpha(0.5);
     this.porFotograma = (t) => { this.aura.setPosition(this.yo.x, this.yo.y - 60).setDepth(this.yo.depth - 1); this.yo.y += Math.sin(t / 400) * 0.15; };
-    PEDESTALES.forEach(p => { const l = this.luz(p.x, p.y - 70, 0.6, 0.5); this.tweens.add({ targets: l, alpha: 0.25, duration: 1400, yoyo: true, repeat: -1 }); });
+    // Un brillo grande sobre cada Idea que falta por contemplar (se apaga al verla)
+    this.brillos = PEDESTALES.map(p => { const l = this.luz(p.x, p.y - 90, 1.1, 0.75); this.tweens.add({ targets: l, alpha: 0.35, scale: 0.9, duration: 1100, yoyo: true, repeat: -1 }); return l; });
     this.puntos = PEDESTALES.map(p => ({ x: p.x, y: p.y, r: 260, texto: 'contemplar', activo: () => !this.vistos.has(p.idea) && !this.naciendo, accion: () => this.contemplar(p) }));
 
     Sonido.iniciar();
@@ -324,10 +325,17 @@ class IdeasScene extends EscenaBase {
 
   contemplar(p) {
     this.vistos.add(p.idea);
+    const b = this.brillos[PEDESTALES.indexOf(p)];
+    this.tweens.killTweensOf(b);
+    this.tweens.add({ targets: b, alpha: 0, duration: 800 });
     Sonido.campana(523, 0.06);
     this.rotulo(p.idea, 46, '#8a6a20', 1000);
     this.decir([p.ve], () => {
-      if (this.vistos.size < 5) { this.objetivo('Ideas contempladas: ' + this.vistos.size + ' de 5.'); return; }
+      if (this.vistos.size < 5) {
+        const faltan = PEDESTALES.filter(q => !this.vistos.has(q.idea));
+        this.objetivo('Ideas contempladas: ' + this.vistos.size + ' de 5. ' + (faltan.length <= 2 ? 'Te falta: ' + faltan.map(q => q.donde).join('; ') + '.' : ''));
+        return;
+      }
       this.naciendo = true;
       this.objetivo('');
       this.decir([
