@@ -35,6 +35,7 @@ class PortadaScene extends Phaser.Scene {
       this.load.image('retrato_' + n + '_grito', 'assets/retrato_' + n + '_grito.png');
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png');
+    ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
     ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png');
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png');
@@ -205,10 +206,10 @@ class EscenaBase extends Phaser.Scene {
       x.fillStyle = g; x.fillRect(0, 0, 256, 256); c.refresh();
     }
     if (!this.textures.exists('bruma_arriba')) {
-      const c = this.textures.createCanvas('bruma_arriba', 16, 256), x = c.getContext();
-      const g = x.createLinearGradient(0, 0, 0, 256);
+      const c = this.textures.createCanvas('bruma_arriba', 18, 250), x = c.getContext();
+      const g = x.createLinearGradient(0, 0, 0, 250);
       g.addColorStop(0, 'rgba(70,76,92,1)'); g.addColorStop(0.55, 'rgba(70,76,92,0.75)'); g.addColorStop(1, 'rgba(70,76,92,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 16, 256); c.refresh();
+      x.fillStyle = g; x.fillRect(0, 0, 18, 250); c.refresh();
     }
   }
 

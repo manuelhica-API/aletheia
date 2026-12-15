@@ -282,6 +282,9 @@ class MarScene extends EscenaBase {
     // La barca
     this.yo = this.add.sprite(1280, 2850, 'barca').setDepth(100).setAngle(0);
     this.vel = new Phaser.Math.Vector2(0, 0);
+    // El farol de popa de la barca
+    this.farol = this.add.image(1294, 2942, 'halo').setDepth(101).setBlendMode(Phaser.BlendModes.ADD).setScale(0.35).setAlpha(0.8);
+    this.tweens.add({ targets: this.farol, alpha: 0.55, duration: 400, yoyo: true, repeat: -1 });
     this.cameras.main.setBounds(0, 0, ANCHO_MAR, ALTO_MAR);
     this.cameras.main.startFollow(this.yo, true, 0.08, 0.08);
     this.suelo = new Phaser.Geom.Polygon([60, 60, ANCHO_MAR - 60, 60, ANCHO_MAR - 60, 2930, 60, 2930].map((v, i, a) => i % 2 ? null : new Phaser.Geom.Point(v, a[i + 1])).filter(Boolean));
@@ -349,10 +352,11 @@ class MarScene extends EscenaBase {
       c.refresh();
     }
     if (!this.textures.exists('aurora')) {
-      const c = this.textures.createCanvas('aurora', 16, 256), x = c.getContext();
-      const g = x.createLinearGradient(0, 0, 0, 256);
+      // Alto que no es potencia de dos: así la textura no se repite y no deja una raya en el borde
+      const c = this.textures.createCanvas('aurora', 18, 250), x = c.getContext();
+      const g = x.createLinearGradient(0, 0, 0, 250);
       g.addColorStop(0, 'rgba(255,220,150,0.95)'); g.addColorStop(0.5, 'rgba(255,190,140,0.35)'); g.addColorStop(1, 'rgba(255,180,140,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 16, 256); c.refresh();
+      x.fillStyle = g; x.fillRect(0, 0, 18, 250); c.refresh();
     }
     if (!this.textures.exists('barca')) {
       const g = this.make.graphics({ x: 0, y: 0, add: false });
@@ -376,33 +380,20 @@ class MarScene extends EscenaBase {
     for (let x = 0; x < ANCHO_MAR; x += 120) g.strokeRect(x, 2968, 120, 60);
     for (let x = 60; x < ANCHO_MAR; x += 120) g.strokeRect(x, 3028, 120, 60);
     // Barcas amarradas
-    [[500, 2860], [820, 2880], [1720, 2870], [2050, 2855]].forEach(([x, y]) => this.add.image(x, y, 'barca').setDepth(3).setAlpha(0.9));
+    [[500, 2860], [620, 2870], [1720, 2870], [2050, 2855]].forEach(([x, y], i) => this.add.image(x, y, 'barca_amarrada_' + (i % 3)).setDepth(3));
     // Bolardos
     g.fillStyle(0x2a2420);
     for (let x = 200; x < ANCHO_MAR; x += 300) g.fillCircle(x, 2985, 12);
   }
 
   dibujarIsla(is, i) {
-    const g = this.add.graphics().setDepth(4);
-    g.fillStyle(0x000000, 0.2).fillEllipse(is.x + 10, is.y + 20, 300, 150);
-    g.fillStyle(0xcab98f).fillEllipse(is.x, is.y, 290, 140);
-    g.fillStyle(0x8c8a70).fillEllipse(is.x - 10, is.y - 10, 220, 100);
-    g.lineStyle(4, 0x2a2420).strokeEllipse(is.x, is.y, 290, 140);
-    if (i === 0) { // cartel
-      g.fillStyle(0x5a3a22).fillRect(is.x - 6, is.y - 90, 12, 80);
-      g.fillStyle(0xe8d9b0).fillRect(is.x - 60, is.y - 120, 120, 50); g.lineStyle(3, 0x2a1a10).strokeRect(is.x - 60, is.y - 120, 120, 50);
-    } else if (i === 1) { // faro
-      g.fillStyle(0xe8d9b0).fillRect(is.x - 26, is.y - 170, 52, 160);
-      g.fillStyle(0xb0483a).fillRect(is.x - 26, is.y - 130, 52, 24); g.fillRect(is.x - 26, is.y - 70, 52, 24);
-      g.fillStyle(0x2a2420).fillTriangle(is.x - 36, is.y - 170, is.x + 36, is.y - 170, is.x, is.y - 210);
-      g.lineStyle(3, 0x2a1a10).strokeRect(is.x - 26, is.y - 170, 52, 160);
-    } else { // reloj de arena
-      g.fillStyle(0xe8d9b0).fillTriangle(is.x - 50, is.y - 150, is.x + 50, is.y - 150, is.x, is.y - 80);
-      g.fillTriangle(is.x - 50, is.y - 10, is.x + 50, is.y - 10, is.x, is.y - 80);
-      g.lineStyle(4, 0x2a1a10).strokeTriangle(is.x - 50, is.y - 150, is.x + 50, is.y - 150, is.x, is.y - 80);
-      g.strokeTriangle(is.x - 50, is.y - 10, is.x + 50, is.y - 10, is.x, is.y - 80);
-    }
-    return g;
+    const clave = ['isla_cartel', 'isla_faro', 'isla_reloj'][i];
+    // Sombra y espuma alrededor de la base, y la isla encima
+    const [dy, w, h] = [[35, 450, 150], [45, 380, 125], [40, 340, 115]][i];
+    this.add.ellipse(is.x + 14, is.y + 85 - dy + 12, w, h, 0x0b2a3a, 0.35).setDepth(3);
+    const espuma = this.add.ellipse(is.x, is.y + 85 - dy, w, h).setStrokeStyle(6, 0xe8f2f2, 0.5).setDepth(3);
+    this.tweens.add({ targets: espuma, scaleX: 1.06, scaleY: 1.1, alpha: 0.4, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    return this.add.image(is.x, is.y + 85, clave).setOrigin(0.5, 1).setDepth(4);
   }
 
   visitar(i) {
@@ -426,6 +417,8 @@ class MarScene extends EscenaBase {
     const nx = Phaser.Math.Clamp(this.yo.x + this.vel.x * dt, 80, ANCHO_MAR - 80);
     const ny = Phaser.Math.Clamp(this.yo.y + this.vel.y * dt, 120, 2900);
     this.yo.setPosition(nx, ny);
+    const a = Phaser.Math.DegToRad(this.yo.angle);
+    this.farol.setPosition(nx - Math.sin(a) * 92 + Math.cos(a) * 14, ny + Math.cos(a) * 92 + Math.sin(a) * 14);
     if (this.vel.length() > 12) {
       const objetivo = Phaser.Math.RadToDeg(Math.atan2(this.vel.x, -this.vel.y));
       this.yo.setAngle(Phaser.Math.Angle.RotateTo(Phaser.Math.DegToRad(this.yo.angle), Phaser.Math.DegToRad(objetivo), 3 * dt) * 180 / Math.PI);
