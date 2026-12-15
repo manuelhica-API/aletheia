@@ -249,36 +249,36 @@ class EscenaBase extends Phaser.Scene {
   // ---------- Interfaz ----------
   crearInterfaz() {
     const D = 9000, sf = o => o.setScrollFactor(0).setDepth(D);
-    this.txtObjetivo = sf(this.add.text(24, 20, '', { fontFamily: FUENTE, fontSize: '20px', color: '#f3e6c8', backgroundColor: '#14110fcc', padding: { x: 14, y: 8 }, wordWrap: { width: 900 } })).setVisible(false);
-    this.caja = sf(this.add.rectangle(640, 616, 1200, 172, 0x1a1512, 0.94).setStrokeStyle(2, 0xa8977a)).setVisible(false);
-    this.txtNombre = sf(this.add.text(70, 542, '', { fontFamily: FUENTE, fontSize: '20px', fontStyle: 'bold', color: '#e8b04a' })).setDepth(D + 1).setVisible(false);
-    this.txtDialogo = sf(this.add.text(70, 572, '', { fontFamily: FUENTE, fontSize: '26px', color: '#f3e6c8', wordWrap: { width: 1140 }, lineSpacing: 6 })).setDepth(D + 1).setVisible(false);
+    this.txtObjetivo = sf(this.add.text(24, 20, '', { fontFamily: FUENTE, fontSize: TACTIL ? '26px' : '20px', color: '#f3e6c8', backgroundColor: '#14110fcc', padding: { x: 14, y: 8 }, wordWrap: { width: 900 } })).setVisible(false);
+    this.caja = sf(this.add.rectangle(640, TACTIL ? 610 : 616, 1200, TACTIL ? 200 : 172, 0x1a1512, 0.94).setStrokeStyle(2, 0xa8977a)).setVisible(false);
+    this.txtNombre = sf(this.add.text(70, TACTIL ? 520 : 542, '', { fontFamily: FUENTE, fontSize: TACTIL ? '25px' : '20px', fontStyle: 'bold', color: '#e8b04a' })).setDepth(D + 1).setVisible(false);
+    this.txtDialogo = sf(this.add.text(70, TACTIL ? 554 : 572, '', { fontFamily: FUENTE, fontSize: TACTIL ? '33px' : '26px', color: '#f3e6c8', wordWrap: { width: 1140 }, lineSpacing: TACTIL ? 5 : 6 })).setDepth(D + 1).setVisible(false);
     this.retrato = sf(this.add.image(190, 704, 'retrato_loco').setOrigin(0.5, 1).setScale(0.78)).setDepth(D + 2).setVisible(false);
-    this.txtSigue = sf(this.add.text(1214, 686, TACTIL ? '▸' : 'E ▸', { fontFamily: FUENTE, fontSize: '18px', color: '#a8977a' }).setOrigin(1, 0.5)).setDepth(D + 1).setVisible(false);
-    this.aviso = this.add.text(0, 0, '', { fontFamily: FUENTE, fontSize: '20px', color: '#e8b04a', backgroundColor: '#14110fcc', padding: { x: 10, y: 4 } })
+    this.txtSigue = sf(this.add.text(1214, 688, TACTIL ? '▸' : 'E ▸', { fontFamily: FUENTE, fontSize: TACTIL ? '26px' : '18px', color: '#a8977a' }).setOrigin(1, 0.5)).setDepth(D + 1).setVisible(false);
+    this.aviso = this.add.text(0, 0, '', { fontFamily: FUENTE, fontSize: TACTIL ? '28px' : '20px', color: '#e8b04a', backgroundColor: '#14110fcc', padding: TACTIL ? { x: 16, y: 8 } : { x: 10, y: 4 } })
       .setOrigin(0.5, 1).setDepth(8000).setVisible(false).setInteractive({ useHandCursor: true });
     this.aviso.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); if (this.puntoActivo && !this.hablando && !this.bloqueado) this.usarPunto(this.puntoActivo); });
 
     // Botón de la nota del profe (aparece en las frases que tienen explicación)
-    this.btnProfe = sf(this.add.text(1214, 520, TACTIL ? '? El profe' : '? El profe (Q)', { fontFamily: FUENTE, fontSize: '18px', fontStyle: 'bold', color: '#14110f', backgroundColor: '#e8b04a', padding: { x: 12, y: 6 } }).setOrigin(1, 1))
+    this.btnProfe = sf(this.add.text(1240, TACTIL ? 490 : 520, TACTIL ? '?  Nota del profe' : '? El profe (Q)', { fontFamily: FUENTE, fontSize: TACTIL ? '30px' : '18px', fontStyle: 'bold', color: '#14110f', backgroundColor: '#e8b04a', padding: TACTIL ? { x: 24, y: 16 } : { x: 12, y: 6 } }).setOrigin(1, 1))
       .setDepth(D + 3).setVisible(false).setInteractive({ useHandCursor: true });
     this.btnProfe.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); this.abrirNota(); });
     this.panelNota = this.add.container(0, 0).setScrollFactor(0).setDepth(D + 10).setVisible(false);
     const fondoNota = this.add.rectangle(0, 0, 1280, 720, 0x0d0b0a, 0.82).setOrigin(0).setInteractive();
     fondoNota.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); this.cerrarNota(); });
-    const marco = this.add.rectangle(640, 380, 1100, 330, 0x1f1914, 1).setStrokeStyle(2, 0xe8b04a);
-    this.retratoNota = this.add.image(250, 545, 'retrato_profe').setOrigin(0.5, 1).setScale(0.72);
-    const nombreNota = this.add.text(420, 250, NOMBRE_PROFE, { fontFamily: FUENTE, fontSize: '20px', fontStyle: 'bold', color: '#e8b04a' });
-    this.txtNota = this.add.text(420, 284, '', { fontFamily: FUENTE, fontSize: '23px', color: '#f3e6c8', wordWrap: { width: 780 }, lineSpacing: 7 });
-    const cerrar = this.add.text(1176, 528, TACTIL ? 'Toca para volver' : 'E · volver', { fontFamily: FUENTE, fontSize: '16px', color: '#a8977a' }).setOrigin(1, 1);
+    const marco = this.add.rectangle(640, 360, 1160, TACTIL ? 480 : 330, 0x1f1914, 1).setStrokeStyle(2, 0xe8b04a);
+    this.retratoNota = this.add.image(220, TACTIL ? 590 : 525, 'retrato_profe').setOrigin(0.5, 1).setScale(0.72);
+    const nombreNota = this.add.text(400, TACTIL ? 140 : 215, NOMBRE_PROFE, { fontFamily: FUENTE, fontSize: TACTIL ? '26px' : '20px', fontStyle: 'bold', color: '#e8b04a' });
+    this.txtNota = this.add.text(400, TACTIL ? 180 : 250, '', { fontFamily: FUENTE, fontSize: TACTIL ? '29px' : '23px', color: '#f3e6c8', wordWrap: { width: 790 }, lineSpacing: TACTIL ? 6 : 7 });
+    const cerrar = this.add.text(1200, TACTIL ? 590 : 515, TACTIL ? 'Toca para volver' : 'E · volver', { fontFamily: FUENTE, fontSize: TACTIL ? '22px' : '16px', color: '#a8977a' }).setOrigin(1, 1);
     this.panelNota.add([fondoNota, marco, this.retratoNota, nombreNota, this.txtNota, cerrar]);
     this.teclaQ = this.input.keyboard.addKey('Q');
 
     // Elecciones
-    this.cajaElegir = sf(this.add.rectangle(640, 360, 980, 10, 0x1a1512, 0.96).setStrokeStyle(2, 0xe8b04a)).setVisible(false);
-    this.txtPregunta = sf(this.add.text(640, 0, '', { fontFamily: FUENTE, fontSize: '24px', color: '#f3e6c8', align: 'center', wordWrap: { width: 900 } }).setOrigin(0.5, 0)).setDepth(D + 1).setVisible(false);
+    this.cajaElegir = sf(this.add.rectangle(640, 360, TACTIL ? 1060 : 980, 10, 0x1a1512, 0.96).setStrokeStyle(2, 0xe8b04a)).setVisible(false);
+    this.txtPregunta = sf(this.add.text(640, 0, '', { fontFamily: FUENTE, fontSize: TACTIL ? '30px' : '24px', color: '#f3e6c8', align: 'center', wordWrap: { width: 940 } }).setOrigin(0.5, 0)).setDepth(D + 1).setVisible(false);
     this.botones = [0, 1, 2, 3].map(i => {
-      const t = sf(this.add.text(640, 0, '', { fontFamily: FUENTE, fontSize: '22px', color: '#d6c3a0', align: 'center', wordWrap: { width: 880 } }).setOrigin(0.5, 0)).setDepth(D + 1).setVisible(false).setInteractive({ useHandCursor: true });
+      const t = sf(this.add.text(640, 0, '', { fontFamily: FUENTE, fontSize: TACTIL ? '28px' : '22px', color: '#d6c3a0', align: 'center', wordWrap: { width: 940 }, padding: TACTIL ? { y: 6 } : {} }).setOrigin(0.5, 0)).setDepth(D + 1).setVisible(false).setInteractive({ useHandCursor: true });
       t.on('pointerover', () => { if (this.eligiendo) { this.sel = i; this.pintarEleccion(); } });
       t.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); if (this.eligiendo) { this.sel = i; this.confirmarEleccion(); } });
       return t;
@@ -304,7 +304,14 @@ class EscenaBase extends Phaser.Scene {
     this.input.on('pointerdown', p => {
       if (this.notaAbierta) { this.cerrarNota(); return; }
       if (this.alTocar) { this.alTocar(); return; }
-      if (this.hablando) { this.siguienteLinea(); return; }
+      if (this.hablando) {
+        // Un toque cerca del botón del profe abre la nota (no pasa la línea por error)
+        if (this.btnProfe.visible && this.notaActual) {
+          const bb = this.btnProfe.getBounds();
+          if (p.x > bb.x - 70 && p.x < bb.right + 40 && p.y > bb.y - 50 && p.y < bb.bottom + 45) { this.abrirNota(); return; }
+        }
+        this.siguienteLinea(); return;
+      }
       if (this.eligiendo || this.bloqueado) return;
       this.toque = { x0: p.x, y0: p.y, arrastre: false };
     });
@@ -347,6 +354,7 @@ class EscenaBase extends Phaser.Scene {
     this.cola = [].concat(...lineas.map(l => this.trocear(l)));
     this.alFinal = alFinal || null;
     this.hablando = true;
+    this.notaActual = null;
     this.toque = null; this.joy = null;
     if (this.joyBase) { this.joyBase.setVisible(false); this.joyMando.setVisible(false); }
     this.pararYo();
@@ -361,9 +369,18 @@ class EscenaBase extends Phaser.Scene {
     const m = texto.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
     const habla = m && (m[1] in RETRATOS);
     const prefijo = habla ? m[1] + m[2] + ': ' : '', cuerpo = habla ? m[3] : texto;
-    const limite = habla ? 185 : 245;
+    const limite = TACTIL ? (habla ? 145 : 200) : (habla ? 185 : 245);
     if (cuerpo.length <= limite) return [l];
-    const frases = cuerpo.split(/(?<=[.!?…»)]) (?=[«¿¡(A-ZÁÉÍÓÚÑ0-9])|(?<=[;:]) /);
+    // Primero por frases; solo si una frase no cabe, se parte por «;», «:» o comas
+    const frases = [];
+    cuerpo.split(/(?<=[.!?…»)]) (?=[«¿¡(A-ZÁÉÍÓÚÑ0-9])/).forEach(f => {
+      if (f.length <= limite) { frases.push(f); return; }
+      let partes = f.split(/(?<=[;:]) /);
+      if (partes.some(p => p.length > limite)) partes = [].concat(...partes.map(p => p.length > limite ? p.split(/(?<=,) /) : [p]));
+      let actual = '';
+      partes.forEach(p => { if (actual && (actual + ' ' + p).length > limite) { frases.push(actual); actual = p; } else actual = actual ? actual + ' ' + p : p; });
+      if (actual) frases.push(actual);
+    });
     const trozos = [];
     frases.forEach(f => {
       const ult = trozos.length - 1;
@@ -379,7 +396,11 @@ class EscenaBase extends Phaser.Scene {
   siguienteLinea() {
     if (this.notaAbierta) return;
     while (this.cola.length && typeof this.cola[0] === 'function') this.cola.shift()();
+    // Si se pasa una frase con nota sin abrirla, la nota sigue disponible en la frase siguiente
+    const previa = this.notaActual && !this.notaVista && !this.notaArrastrada ? this.notaActual : null;
     this.notaActual = null;
+    this.notaVista = false;
+    this.notaArrastrada = false;
     this.btnProfe.setVisible(false);
     if (!this.cola.length) {
       this.hablando = false;
@@ -390,6 +411,7 @@ class EscenaBase extends Phaser.Scene {
     }
     let l = this.cola.shift();
     if (typeof l === 'object') { this.notaActual = l.nota; l = l.t; }
+    if (!this.notaActual && previa) { this.notaActual = previa; this.notaArrastrada = true; }
     let m = l.match(/^([A-ZÁÉÍÓÚÑ][^:!]{1,22})(!?): (.*)$/s);
     // Solo es un personaje si el nombre es de alguien (si no, es narración con dos puntos: «Así pues: ...»)
     if (m && !(m[1] in RETRATOS) && m[1] !== 'Cartel') m = null;
@@ -413,7 +435,8 @@ class EscenaBase extends Phaser.Scene {
     this.txtNombre.setText(m ? (m[1] === 'Manuel' ? NOMBRE_PROFE : m[1]) : '').setX(x0);
     this.txtDialogo.setText(m ? m[3] : l).setX(x0).setWordWrapWidth(1210 - x0).setColor(m ? '#f3e6c8' : '#cfc0a3').setFontStyle(m ? 'normal' : 'italic');
     [this.caja, this.txtNombre, this.txtDialogo, this.txtSigue].forEach(o => o.setVisible(true));
-    if (this.notaActual) {
+    if (this.notaActual && this.notaArrastrada) this.btnProfe.setVisible(true).setScale(1);
+    else if (this.notaActual) {
       this.btnProfe.setVisible(true).setScale(0.6);
       this.tweens.add({ targets: this.btnProfe, scale: 1, duration: 260, ease: 'Back.easeOut' });
       Sonido.tic();
@@ -424,6 +447,7 @@ class EscenaBase extends Phaser.Scene {
   abrirNota() {
     if (!this.notaActual || this.notaAbierta) return;
     this.notaAbierta = true;
+    this.notaVista = true;
     this.txtNota.setText(this.notaActual);
     this.panelNota.setVisible(true).setAlpha(0);
     this.tweens.add({ targets: this.panelNota, alpha: 1, duration: 200 });
@@ -452,8 +476,9 @@ class EscenaBase extends Phaser.Scene {
       if (i < opciones.length) { b.setText(opciones[i].texto); alto += b.height + 22; }
     });
     const y0 = 360 - alto / 2;
-    this.cajaElegir.setSize(980, alto + 30).setPosition(640, 360).setVisible(true);
-    this.cajaElegir.setDisplayOrigin(490, (alto + 30) / 2);
+    const anchoE = TACTIL ? 1060 : 980;
+    this.cajaElegir.setSize(anchoE, alto + 30).setPosition(640, 360).setVisible(true);
+    this.cajaElegir.setDisplayOrigin(anchoE / 2, (alto + 30) / 2);
     this.txtPregunta.setY(y0);
     let y = y0 + this.txtPregunta.height + 30;
     this.botones.forEach((b, i) => { if (i < opciones.length) { b.setY(y); y += b.height + 22; } });
