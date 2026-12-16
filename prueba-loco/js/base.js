@@ -1,3 +1,5 @@
+// Versión de las imágenes de retratos (para que el navegador no use las viejas)
+const VER_IMG = '2026121655';
 // «El loco» · Friedrich Nietzsche, La gaya ciencia, §125
 // Base común de todas las escenas: personajes, diálogo, notas del profe, movimiento y luz.
 // Traducción del pasaje: propia, a partir del original alemán (1882, dominio público).
@@ -41,14 +43,14 @@ class PortadaScene extends Phaser.Scene {
     ['caja', 'muelle', 'ruedas', 'pendulo', 'esfera', 'aguja_hora', 'aguja_min', 'campana', 'martillo', 'bailarina'].forEach(n => this.load.image('pz_' + n, 'assets/pz_' + n + '.png'));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
-      this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png');
-      this.load.image('retrato_' + n + '_grito', 'assets/retrato_' + n + '_grito.png');
+      this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG);
+      this.load.image('retrato_' + n + '_grito', 'assets/retrato_' + n + '_grito.png?v=' + VER_IMG);
     });
-    this.load.image('retrato_profe', 'assets/retrato_profe.png');
+    this.load.image('retrato_profe', 'assets/retrato_profe.png?v=' + VER_IMG);
     ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
-    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
-    this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png');
-    this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png');
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG));
+    this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png?v=' + VER_IMG);
+    this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png?v=' + VER_IMG);
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
   }
   create() {
