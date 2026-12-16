@@ -129,6 +129,15 @@ class EstufaScene extends EscenaBase {
       ...ESCONDITES.map(e => ({ x: e.x, y: e.y, r: 200, texto: e.texto, activo: () => this.fase === 'buscar' && !this.buscados.has(e.id), accion: () => this.buscar(e) }))
     ];
 
+    // En la mesa: se toca la pieza que haya bajo el dedo (o la más cercana)
+    this.input.on('pointerdown', p => this.clicMesa(p));
+    this.input.keyboard.on('keydown', e => {
+      if (!this.mesa || this.hablando || this.eligiendo) return;
+      if (!['e', 'E', ' ', 'Enter'].includes(e.key)) return;
+      if (this.modoMesa === 'examinar') { const n = Object.keys(this.imgs).find(n => !this.examinadas.has(n)); if (n) this.tocarPieza(n); }
+      if (this.modoMesa === 'poner') this.tocarPieza('bailarina');
+    });
+
     Sonido.iniciar();
     Sonido.callar(0.3);
     Sonido.ambiente('fuego', 0.32, 3);
@@ -239,11 +248,11 @@ class EstufaScene extends EscenaBase {
     this.capaEtiquetas = this.add.container(0, 0);
     m.add([this.capaPiezas, this.capaEtiquetas]);
     this.imgs = {};
+    this.marcasMesa = [];
     const presentes = INVENTARIO.filter(n => n !== 'bailarina' || this.bailarinaHallada);
     presentes.forEach(n => {
-      const im = this.add.image(0, 0, 'pz_' + n).setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 40 });
+      const im = this.add.image(0, 0, 'pz_' + n);
       im.clave = n;
-      im.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); this.tocarPieza(n); });
       this.imgs[n] = im;
       this.capaPiezas.add(im);
     });
@@ -324,7 +333,42 @@ class EstufaScene extends EscenaBase {
     this.colocarDespiece(lista, true, () => {
       [['mueve', 1110, 470], ['marca', 230, 400], ['suena', 560, 120], ['soporte', 1060, 80]].forEach(([g, x, y]) => this.etiqueta(x, y, GRUPOS_RELOJ[g], '#e8b04a', 18));
       this.modoMesa = 'examinar';
-      this.tituloMesa('Ahora cada parte es simple. Examínalas una a una (0/9).');
+      this.marcarPendientes();
+      this.tituloMesa('Ahora cada parte es simple. Toca cada pieza para examinarla (0/9).');
+    });
+  }
+  clicMesa(p) {
+    if (!this.mesa || this.hablando || this.eligiendo) return;
+    if (!['examinar', 'montar', 'poner'].includes(this.modoMesa)) return;
+    const x = p.x, y = p.y;
+    let mejor = null, area = Infinity;
+    Object.values(this.imgs).forEach(im => {
+      const b = im.getBounds();
+      if (!Phaser.Geom.Rectangle.Contains(b, x, y)) return;
+      // Solo cuenta si bajo el dedo hay pieza de verdad (no el hueco transparente)
+      const c = Math.cos(-im.rotation), sn = Math.sin(-im.rotation), dx = x - im.x, dy = y - im.y;
+      const lx = (dx * c - dy * sn) / im.scaleX + im.width / 2, ly = (dx * sn + dy * c) / im.scaleY + im.height / 2;
+      const a = this.textures.getPixelAlpha(Math.floor(lx), Math.floor(ly), im.texture.key);
+      const peso = (a > 40 ? 0 : 1e9) + b.width * b.height;
+      if (peso < area) { mejor = im; area = peso; }
+    });
+    if (!mejor) {
+      let d = 110;
+      Object.values(this.imgs).forEach(im => { const dd = Phaser.Math.Distance.Between(x, y, im.x, im.y); if (dd < d) { d = dd; mejor = im; } });
+    }
+    if (mejor) this.tocarPieza(mejor.clave);
+  }
+  marcarPendientes() {
+    (this.marcasMesa || []).forEach(m => m.destroy());
+    this.marcasMesa = [];
+    Object.keys(this.imgs).forEach(n => {
+      if (this.examinadas.has(n)) return;
+      const im = this.imgs[n];
+      const m = this.add.circle(im.x, im.y, 16, 0xe8b04a, 0.85).setStrokeStyle(3, 0x14110f);
+      const q = this.add.text(im.x, im.y, '?', { fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold', color: '#14110f' }).setOrigin(0.5);
+      this.tweens.add({ targets: [m, q], scale: 1.25, duration: 600, yoyo: true, repeat: -1 });
+      this.capaEtiquetas.add([m, q]);
+      this.marcasMesa.push(m, q);
     });
   }
   tocarPieza(n) {
@@ -339,6 +383,7 @@ class EstufaScene extends EscenaBase {
     Sonido.tic();
     const nueva = !this.examinadas.has(n);
     this.examinadas.add(n);
+    this.marcarPendientes();
     if (nueva) {
       const [x, y] = this.posDespiece(n);
       const averia = AVERIAS.includes(n);
@@ -346,7 +391,8 @@ class EstufaScene extends EscenaBase {
     }
     this.decir([ESTADO_PIEZA[n] + (AVERIAS.includes(n) ? ' Lo arreglas: ahora sí.' : '')], () => {
       if (AVERIAS.includes(n) && nueva) Sonido.alivio();
-      this.tituloMesa('Ahora cada parte es simple. Examínalas una a una (' + this.examinadas.size + '/9).');
+      this.marcarPendientes();
+      this.tituloMesa('Ahora cada parte es simple. Toca cada pieza para examinarla (' + this.examinadas.size + '/9).');
       if (this.examinadas.size === 9) this.trasAnalisis();
     });
   }
@@ -363,6 +409,7 @@ class EstufaScene extends EscenaBase {
 
   // Regla 3: montar en orden
   sintesis() {
+    this.marcasMesa = [];
     this.capaEtiquetas.removeAll(true);
     this.rotulo('Tercera regla · Síntesis', 40, '#e8b04a', 1400);
     this.decir([
