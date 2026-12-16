@@ -8,6 +8,8 @@ const TRAD_REP = 'Trad. de C. Eggers Lan';
 const TRAD_FEDON = 'Trad. de C. García Gual';
 const TRAD_DISCURSO = 'Trad. de G. Quintás Alonso';
 const TRAD_MEDITACIONES = 'Trad. de V. Peña';
+const TRAD_GAYA = 'Trad. de C. Crego y G. Groot';
+const TRAD_CREPUSCULO = 'Trad. de A. Sánchez Pascual';
 
 const TEXTOS = {
   rep_ideas: {
@@ -187,6 +189,245 @@ const TEXTOS = {
     claves: [
       ['Reminiscencia (anámnesis)', 'Aprender es recordar lo que el alma conoció antes de nacer.'],
       ['Ocasión para el recuerdo', 'Las cosas sensibles no dan el conocimiento, pero lo despiertan, porque imitan a las Ideas.']
+    ]
+  },
+  niet_110: {
+    titulo: "El origen del conocimiento", ref: "La gaya ciencia, §110", trad: TRAD_GAYA, autor: 'Nietzsche',
+    frases: [
+      "§110. El origen del conocimiento.",
+      "– Durante lapsos tremendos, el intelecto no producía más que errores; algunos de ellos resultaban útiles y beneficiosos para la conservación de la especie: quien los encontraba, o los heredaba, contaba con ventajas en su lucha por sí mismo y su prole.",
+      "Tales erróneos artículos de fe, que se transmitían de generación en generación y que finalmente llegaban a ser algo así como parte integrante del acervo humano, son por ejemplo los siguientes: que hay cosas perdurables, que hay cosas idénticas, que hay cosas, sustancias, cuerpos, que una cosa es tal como aparece, que nuestra voluntad es libre, que lo que para mí es bueno es bueno en sí.",
+      "Solo en una etapa muy tardía surgieron los que negaron y pusieron en duda tales proposiciones.",
+      "Solo muy tarde se presentó la verdad, como la forma más precaria del conocimiento.",
+      "Parecía que con ella no fuera posible vivir, nuestro organismo estaba ajustado a lo contrario de ella: todas sus funciones superiores, las percepciones sensibles y, en un plano general, todas las sensaciones, de cualquier tipo, funcionaban con arreglo a esos antiquísimos y asimilados errores fundamentales.",
+      "Aún más, esas proposiciones incluso dentro del conocimiento llegaron a ser las normas según las cuales se valoraba «verdadero» y «falso»",
+      "–extendiendo su imperio hasta las esferas más apartadas de la lógica pura.",
+      "Entonces: la fuerza de los conocimientos no reside en su grado de verdad, sino en su antigüedad, en su asimilación, en su carácter de condición vital.",
+      "Cuando parecía surgir un conflicto entre la vida y el conocimiento, nunca se luchaba seriamente: se consideraba una locura negar y dudar.",
+      "Los pensadores excepcionales tales como los eleáticos, que, no obstante, establecían y proclamaban las antítesis de los errores naturales, creían que era posible vivir esta antítesis; inventaban al sabio, como hombre de concepción inmutable, impersonal y universal, que era uno y todo a un tiempo, con una capacidad específica para ese conocimiento opuesto; opinaban que su conocimiento era al mismo tiempo principio de vida.",
+      "Mas para poder afirmar todo esto, tenían que engañarse sobre su propia situación: tenían que atribuirse impersonalidad y duración sin cambio, interpretar mal la esencia del cognoscente, negar la fuerza de los impulsos en el conocimiento y, en un plano general, concebir la razón como actividad completamente libre que tenía su raíz en sí misma.",
+      "Cerraban los ojos ante el hecho de que también ellos habían llegado a sus proposiciones contradiciéndolo imperante por el ansia de reposo o de posesión exclusiva o de dominio. […]"
+    ],
+    claves: [
+      ["Errores útiles", "Las primeras «verdades» fueron errores que ayudaban a sobrevivir: que hay cosas iguales, sustancias, cuerpos."],
+      ["Verdad y vida", "La fuerza de un conocimiento no está en su verdad, sino en su antigüedad y en que sirve para vivir."],
+      ["Los eleáticos", "Los filósofos del ser inmutable creyeron poder vivir contra esos errores, y tuvieron que engañarse."]
+    ]
+  },
+  niet_125: {
+    titulo: "El hombre loco", ref: "La gaya ciencia, §125", trad: TRAD_GAYA, autor: 'Nietzsche',
+    frases: [
+      "§125. El hombre loco. — “¿No habéis oído hablar de aquel hombre loco que en pleno día encendió una linterna, fue corriendo a la plaza y gritó sin cesar: «¡Busco a Dios! ¡Busco a Dios!?»",
+      "Como en aquellos momentos estaban allí reunidos muchos de los que no creían en Dios, provocó gran regocijo.",
+      "¿Es que se ha perdido?, dijo uno.",
+      "¿Es que se ha extraviado como un niño?, dijo otro. ¿O se está escondiendo? ¿Es que nos tiene miedo? ¿Se ha embarcado? ¿Emigrado?",
+      "— así gritaron y rieron a coro.",
+      "El hombre loco saltó hacia ellos y los fulminó con la mirada.",
+      "«¿Dónde se ha ido Dios?», gritó. «¡Os lo voy a decir!",
+      "¡Lo hemos matado, vosotros y yo!",
+      "¡Todos nosotros somos sus asesinos!",
+      "Pero, ¿cómo hemos hecho esto?",
+      "¿Cómo pudimos vaciar el mar?",
+      "¿Quién nos dio la esponja para borrar todo el horizonte?",
+      "¿Qué hicimos al desatar esta Tierra de su Sol?",
+      "¿Hacia dónde va ella ahora? ¿Adónde vamos?",
+      "¿Alejándonos de todos los soles?",
+      "¿No estamos cayendo continuamente?",
+      "¿Hacia atrás, hacia un lado, hacia delante, hacia todos los lados?",
+      "¿Existe todavía un arriba y un abajo?",
+      "¿No estamos vagando como a través de una nada infinita?",
+      "¿No nos roza el soplo del vacío?",
+      "¿No hace ahora más frío que antes?",
+      "¿No cae constantemente la noche, y cada vez más noche?",
+      "¿No es preciso, ahora, encender linternas en pleno día?",
+      "¿No oímos aún nada del ruido de los sepultureros que entierran a Dios?",
+      "¿No percibimos aún nada de la podredumbre divina?",
+      "— ¡también los dioses se pudren! ¡Dios ha muerto! ¡Dios sigue muerto!",
+      "¡Y nosotros lo hemos matado!",
+      "¿Cómo podemos consolarnos, asesinos de asesinos?",
+      "Lo más santo y poderoso que ha habido en el mundo se ha desangrado bajo nuestros cuchillos, — ¿quién nos limpia de esta sangre?",
+      "¿Con qué agua podríamos limpiarnos?",
+      "¿Qué fiestas expiatorias, qué juegos sagrados tendremos que inventar?",
+      "La grandeza de este acto, ¿no es demasiado grande para nosotros?",
+      "¿No hemos de convertirnos nosotros mismos en dioses para aparecer dignos de él?",
+      "¡Jamás ha habido acto más grande y todos los que nazcan después de nosotros pertenecerán por obra de este acto a una historia más grande que toda historia hasta ahora habida!»",
+      "Entonces se calló el hombre loco, mirando de nuevo a sus oyentes: también estos callaron, mirándolo extrañados.",
+      "Al fin él arrojó al suelo su linterna, así que se rompió en pedazos y se apagó.",
+      "«Llego demasiado pronto», dijo luego.",
+      "«Este acontecimiento tremendo está todavía en camino, — no ha llegado aún hasta los oídos de los hombres.",
+      "El rayo y el trueno requieren tiempo, la luz de los astros requiere tiempo, los actos requieren tiempo, aún después de cometidos, para ser vistos y oídos.",
+      "Este acto para ellos está todavía más lejos que los astros más lejanos — ¡y sin embargo, han sido ellos quienes lo cometieron!»",
+      "— Se cuenta que ese mismo día el hombre loco penetró en varias iglesias y en ellas entonó su requiem aeternam deo, y que cada vez que lo expulsaron y le pidieron cuentas se limitó a replicar: «¿qué entonces son aún estas iglesias sino las tumbas y monumentos fúnebres de Dios?»"
+    ],
+    claves: [
+      ["Dios ha muerto", "Se derrumba el fundamento de todos los valores de Occidente: Dios, el Bien, la verdad absoluta."],
+      ["La linterna", "En pleno día hace falta luz: sin Dios ya no hay sol que oriente."],
+      ["Llego demasiado pronto", "La gente aún no ha entendido lo que ha pasado: el nihilismo todavía está en camino."]
+    ]
+  },
+  niet_343: {
+    titulo: "Como está nuestra alegría", ref: "La gaya ciencia, §343", trad: TRAD_GAYA, autor: 'Nietzsche',
+    frases: [
+      "§ 343. Como está nuestra alegría.",
+      "El más grande de los acontecimientos recientes —que «Dios ha muerto», que la creencia en el Dios cristiano se ha desacreditado— empieza ya a proyectar sus primeras sombras sobre Europa.",
+      "A los pocos, por lo menos, cuya mirada, cuya suspicacia en la mirada, es lo suficientemente aguda y sutil para este espectáculo, les parece que se hubiera puesto algún sol, que alguna inveterada y profunda confianza se hubiera trocado en duda: nuestro viejo mundo se le aparece forzosamente cada día más vespertino, más receloso, más extraño, «más viejo».",
+      "Pero se puede decir en general: que el acontecimiento mismo es demasiado grande, demasiado remoto, demasiado apartado de la capacidad de comprensión de los muchos como para que pueda decirse que la noticia de ello ya ha llegado; y menos aún que muchos sepan lo que en efecto resultará de ello —y cuántas cosas, una vez socavada esa fe, tendrán que desmoronarse por estar fundamentadas sobre ella, adosadas a ella, trabadas con ella: por ejemplo, toda nuestra moral europea.",
+      "Esa larga plenitud y sucesión de demolición, destrucción, hundimiento y cambio que ahora se avecina: ¿quién lo adivina hoy por hoy suficientemente para tener que ser el predicador y pregonero de esta pavorosa lógica de terror, el profeta de un ensombrecimiento y eclipse tal como probablemente jamás lo ha presenciado la tierra?...",
+      "Hasta nosotros, descifradores natos, de enigmas que esperamos, por así decirlo, en las montañas colocados entre el hoy y el mañana y encajonados en la contradicción entre el hoy y el mañana, nosotros, primogénitos y prematuros del siglo futuro, que en rigor debiéramos ya percibir las sombras que no tardarán en volver a Europa: ¿cómo se explica que hasta nosotros aguardemos su advenimiento sin interés por este ensombrecimiento, sobre todo sin preocupación ni temor por nosotros mismos?",
+      "Será que nos hallamos todavía demasiado sujetos a las consecuencias inmediatas de este acontecimiento ─y estas consecuencias inmediatas, sus consecuencias para nosotros no son, contrariamente a lo que pudiera acaso suponerse, en manera alguna tristes y ensombrecedoras, sino muy al contrario como una especie nueva, difícil de definir, de luz, ventura, alivio, alegría, aliento, aurora...",
+      "En efecto, los filósofos y «espíritus libres», al enterarnos de que «ha muerto el viejo Dios», nos sentimos como iluminados por una aurora nueva; con el corazón henchido de gratitud, maravilla, presentimiento y expectación ─ por fin el horizonte se nos aparece otra vez libre, aunque no esté aclarado, por fin nuestras naves pueden otra vez zarpar, desafiando cualquier peligro, toda aventura del cognoscente está otra vez permitida, el mar, nuestro mar, está otra vez abierto, tal vez no haya habido jamás mar tan abierto."
+    ],
+    claves: [
+      ["Primeras sombras", "La muerte de Dios trae el nihilismo: caerá todo lo que se apoyaba en él, como la moral europea."],
+      ["Los muchos y los pocos", "La mayoría no entiende lo ocurrido; solo los espíritus libres lo ven."],
+      ["Mar abierto", "Para los espíritus libres es una aurora: se pueden crear valores nuevos."]
+    ]
+  },
+  niet_355: {
+    titulo: "Lo conocido", ref: "La gaya ciencia, §355", trad: TRAD_GAYA, autor: 'Nietzsche',
+    frases: [
+      "§ 355. El origen de nuestro concepto de «conocimiento».",
+      "— Tomo esta explicación de la calle; oí a alguien del pueblo decir que «él me ha conocido»—: entonces me pregunté: ¿qué entiende el pueblo, en definitiva, por conocimiento?",
+      "¿qué quiere cuando quiere «conocimiento»?",
+      "Nada más que esto: algo desconocido debe ser reducido a algo conocido.",
+      "Y los filósofos — ¿hemos entendido, en rigor, más por el conocimiento?",
+      "Lo conocido, quiere decir: aquello a que estamos acostumbrados, así que ya no nos sorprendemos de eso, nuestra rutina diaria, alguna regla a la que estamos atados, todo aquello con que nos sentimos familiarizados —¿cómo?, ¿no es nuestra necesidad de conocimiento precisamente esta necesidad de lo conocido, la voluntad de descubrir en medio de todo lo extraño, lo insólito y problemático algo que ya no nos inquiete?",
+      "¿No será el instinto del miedo lo que nos impulsa al conocimiento?",
+      "¿No será la exultación del cognoscente la exultación de la sensación de la seguridad recuperada?…",
+      "Tal filósofo creía «conocido» el mundo al haberlo reducido a la «idea»: ay, ¿no sería porque la «idea» le era tan conocida, tan familiar?, ¿porque la idea ya no le daba tanto miedo?",
+      "— ¡Qué contentadizos son los cognoscentes!",
+      "¡No hay más que ver sus principios y sus soluciones de los enigmas del mundo!",
+      "¡Cuán contentos se ponen no bien encuentran en las cosas, debajo de las cosas y detrás de las cosas algo que desgraciadamente nos es harto conocido, por ejemplo nuestro unoporuno o nuestra lógica o nuestra voluntad y deseo!",
+      "Pues «lo que es conocido es reconocido»: en eso están de acuerdo.",
+      "Hasta los más cautelosos de ellos opinan que lo conocido por lo menos es más fácilmente reconocible que lo ajeno; así, por ejemplo, se exige metódicamente partir del «mundo interior», de los hechos de la conciencia»",
+      "¡porque este sería el mundo que nos es más conocido! ¡Error de los errores!",
+      "Lo conocido es lo acostumbrado; y lo acostumbrado es lo más difícil de «reconocer», es decir, de verlo como problema, vale decir, como cosa ajena, lejana, «exterior a nosotros»…",
+      "La gran seguridad de las ciencias naturales, en comparación con la psicología y crítica de los elementos de conciencia —ciencias innaturales, casi pudiera decirse—, se basa precisamente en el hecho de que toman como objeto lo ajeno; mientras que es algo que casi incurre en lo contradictorio y en el absurdo el querer tomar lo no ajeno como objeto…"
+    ],
+    claves: [
+      ["Conocer", "Para el pueblo y los filósofos, conocer es reducir lo desconocido a algo conocido."],
+      ["El miedo", "Detrás de la necesidad de conocer está el miedo a lo extraño y el deseo de seguridad."],
+      ["Lo acostumbrado", "Lo conocido es lo habitual, y justo por eso es lo más difícil de ver como problema."]
+    ]
+  },
+  niet_razon1: {
+    titulo: "Momias conceptuales", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 1", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "¿Me pregunta usted qué cosas son idiosincrasia en los filósofos?",
+      "Por ejemplo, su falta de sentido histórico, su odio a la noción misma de devenir, su egipticismo.",
+      "Los filósofos creen otorgar un honor a una cosa cuando la deshistorizan, sub specie aeterni [desde la perspectiva de lo eterno], -cuando hacen de ella una momia.",
+      "Todo lo que los filósofos han venido manejando desde hace milenios fueron momias conceptuales; de sus manos no salió vivo nada real.",
+      "Matan, rellenan de paja, esos señores idólatras de los conceptos, cuando adoran, -se vuelven mortalmente peligrosos para todo, cuando adoran.",
+      "La muerte, el cambio, la vejez, así como la procreación y el crecimiento son para ellos objeciones, -incluso refutaciones.",
+      "Lo que es no deviene; lo que deviene no es…",
+      "Ahora bien, todos ellos creen, incluso con desesperación, en lo que es.",
+      "Mas como no pueden apoderarse de ello, buscan razones de por qué se les retiene.",
+      "“Tiene que haber una ilusión, un engaño en el hecho de que no percibamos lo que es: ¿dónde se esconde el engañador?",
+      "– Lo tenemos, gritan dichosos, ¡es la sensibilidad!",
+      "Estos sentidos, que también en otros aspectos son tan inmorales, nos engañan acerca del mundo verdadero.",
+      "Moraleja.: deshacerse del engaño de los sentidos, del devenir, de la historia [Historie], de la mentira, -la historia no es más que fe en los sentidos, fe en la mentira.",
+      "Moraleja: decir no a todo lo que otorga fe a los sentidos, a todo el resto de la humanidad: todo él es “pueblo”.",
+      "¡Ser filósofo, ser momia, representar el monótono-teísmo con una mínima de sepulturero!",
+      "- ¡Y, sobre todo, fuera el cuerpo, esa lamentable idée fixe [idea fija] de los sentidos!, ¡sujeto a todos los errores de la lógica que existen, refutado, incluso imposible, aun cuando es lo bastante insolente para comportarse como si fuera real!...”."
+    ],
+    claves: [
+      ["Egipticismo", "Los filósofos odian el devenir: convierten las cosas en momias eternas."],
+      ["Los sentidos, culpables", "Como el ser no se ve, culpan a los sentidos de engañarnos sobre el «mundo verdadero»."]
+    ]
+  },
+  niet_razon2: {
+    titulo: "Heráclito", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 2", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "Pongo a un lado, con gran reverencia, el nombre de Heráclito.",
+      "Mientras que el resto del pueblo de los filósofos rechazaba el testimonio de los sentidos porque éstos mostraban pluralidad y cambio, él rechazó su testimonio porque mostraban las cosas como si tuviesen duración y unidad.",
+      "También Heráclito fue injusto con los sentidos.",
+      "Éstos no mienten ni del modo como creen los eleatas ni del modo como creía él, -no mienten de ninguna manera.",
+      "Lo que nosotros hacemos de su testimonio, eso es lo que introduce la mentira, por ejemplo la mentira de la unidad, la mentira de la coseidad, de la substancia, de la duración…",
+      "La “razón” es la causa de que nosotros falseemos el testimonio de los sentidos.",
+      "Mostrando el devenir, el perecer, el cambio, los sentidos no mienten…",
+      "Pero Heráclito tendrá eternamente razón al decir que el ser es una ficción vacía.",
+      "El mundo “aparente” es el único: el “mundo verdadero” no es más que un añadido mentiroso…"
+    ],
+    claves: [
+      ["Los sentidos no mienten", "Muestran el devenir y el cambio. La mentira la pone la razón: unidad, sustancia, duración."],
+      ["Mundo aparente", "Es el único mundo. El «mundo verdadero» es un añadido mentiroso."]
+    ]
+  },
+  niet_razon3: {
+    titulo: "La nariz", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 3", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "-¡Y qué sutiles instrumentos de observación tenemos en nuestros sentidos!",
+      "Esa nariz, por ejemplo, de la que ningún filósofo ha hablado todavía con veneración y gratitud, es hasta este momento incluso el más delicado de los instrumentos que están a nuestra disposición: es capaz de registrar incluso diferencias mínimas de movimiento que ni siquiera el espectroscopio registra.",
+      "Hoy nosotros poseemos ciencia exactamente en la medida en que nos hemos decidido a aceptar el testimonio de los sentidos, -en que hemos aprendido a seguir aguzándolos, armándolos, pensándolos hasta el final.",
+      "El resto es un engendro y todavía-no-ciencia: quiero decir, metafísica, teología, psicología, teoría del conocimiento.",
+      "O ciencia formal, teoría de los signos: como la lógica, y esa lógica aplicada, la matemática.",
+      "En ellas la realidad no llega a aparecer, ni siquiera como problema; y tampoco como la cuestión de qué valor tienen en general ese convencionalismo de signos que es la lógica.-"
+    ],
+    claves: [
+      ["Ciencia", "Solo hay ciencia en la medida en que aceptamos el testimonio de los sentidos."],
+      ["No-ciencia", "Metafísica, teología, teoría del conocimiento: hablan de lo inventado por la razón."]
+    ]
+  },
+  niet_razon4: {
+    titulo: "Lo primero y lo último", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 4", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "La otra idiosincrasia de los filósofos no es menos peligrosa: consiste en confundir lo último y lo primero.",
+      "Ponen al comienzo, como comienzo, lo que viene al final -¡por desgracia!, ¡pues no debería siquiera venir!-, los “conceptos supremos”, es decir, los conceptos más generales, los más vacíos, el último humo de la realidad que se evapora.",
+      "Una vez más esto es sólo expresión de su modo de venerar: a lo superior no le es lícito provenir de lo inferior, no le es lícito provenir de nada…",
+      "Moraleja: todo lo que es de primer rango tiene que ser causa sui [causa de sí mismo].",
+      "El hecho de proceder de algo distinto es considerado como una objeción, como algo que pone en entredicho el valor.",
+      "Todos los valores supremos son de primer rango, ninguno de los conceptos supremos, lo existente, lo incondicionado, lo bueno, lo verdadero, lo perfecto -ninguno de ellos puede haber devenido, por consiguiente tiene que ser causa sui.",
+      "Mas ninguna de esas cosas puede ser tampoco desigual una de otra, no puede estar en contradicción consigo misma…",
+      "Con esto tienen los filósofos su estupendo concepto “Dios”…",
+      "Lo último, lo más tenue, lo más vacío es puesto como lo primero, como causa en sí, como ens realissimum [ente realísimo]…¡Que la humanidad haya tenido que tomar en serio las dolencias cerebrales de unos enfermos tejedores de telarañas! - ¡Y lo ha pagado caro!…"
+    ],
+    claves: [
+      ["Conceptos supremos", "Los filósofos ponen al principio los conceptos más vacíos: el ser, el bien, la verdad."],
+      ["Causa sui", "Lo supremo no puede haber devenido de otra cosa. Así nace el concepto de Dios."]
+    ]
+  },
+  niet_razon5: {
+    titulo: "La razón en el lenguaje", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 5", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "Contrapongamos a esto, por fin, el modo tan distinto como nosotros ( - digo nosotros por cortesía…) vemos el problema del error y de la apariencia.",
+      "En otro tiempo se tomaba la modificación, el cambio, el devenir en general como prueba de apariencia, como signo de que ahí tiene que haber algo que nos induce a error.",
+      "Hoy, a la inversa, en la exacta medida en que el prejuicio de la razón nos fuerza a asignar unidad, identidad, duración, substancia, causa, coseidad, ser, nos vemos en cierto modo cogidos en el error, necesitados al error, aun cuando, basándonos en una verificación rigurosa, dentro de nosotros estemos muy seguros de que es ahí donde está el error.",
+      "Ocurre con esto lo mismo que con los movimientos de una gran constelación: aquí el error tiene como abogado permanente a nuestro ojo; allí, a nuestro lenguaje.",
+      "Por su génesis el lenguaje pertenece a la época de la forma más rudimentaria de psicología: penetramos en un fetichismo grosero cuando cobramos consciencia de los presupuestos básicos de la metafísica del lenguaje, dicho con claridad: de la razón.",
+      "Ese fetichismo ve en todas partes agentes y acciones: cree que la voluntad es la causa en general; cree en el “yo”, cree que el yo es un ser, que el yo es una substancia, y proyecta sobre todas las cosas la creencia en la substancia-yo- así es como crea el concepto “cosa”…",
+      "El ser es añadido con el pensamiento, es introducido subrepticiamente en todas partes como causa; del concepto “yo” es del que se sigue, como derivado, el concepto “ser”…",
+      "Al comienzo está ese error grande y funesto de que la voluntad es algo que causa efectos, -de que la voluntad es una facultad…",
+      "Hoy sabemos que no es más que una palabra…",
+      "Mucho más tarde, en un mundo mil veces más ilustrado, llegó a la consciencia de los filósofos, para su sorpresa, la seguridad, la certeza subjetiva en el manejo de las categorías de la razón: ellos sacaron la conclusión de que esas categorías no podían proceder de la empiria, -la empiria entera, decían, está, en efecto, en contradicción con ellas.",
+      "¿De dónde proceden, pues?",
+      "-Y tanto en India como en Grecia se cometió el mismo error: “nosotros tenemos que haber habitado ya alguna vez en un mundo más alto (-en lugar de en un mundo mucho más bajo: ¡lo cual habría sido la verdad!), nosotros tenemos que haber sido divinos, ¡pues poseemos la razón!”.",
+      "De hecho, hasta ahora nada ha tenido 3 una fuerza persuasiva más ingenua que el error acerca del ser, tal como fue formulado, por ejemplo, por los eleatas: ¡ese error tiene en favor suyo, en efecto, cada palabra, cada frase que nosotros pronunciamos!",
+      "- También los adversarios de los eleatas sucumbieron a la seducción de su concepto de ser: entre otros Demócrito, cuando inventó su átomo…",
+      "La “razón” en el lenguaje: ¡oh, qué vieja hembra engañadora!",
+      "Temo que no vamos a desembarazarnos de Dios porque continuamos creyendo en la gramática…"
+    ],
+    claves: [
+      ["El error viene de la razón", "Unidad, identidad, sustancia, causa, ser: la razón las añade al testimonio de los sentidos."],
+      ["El «yo»", "El lenguaje cree que el yo es una sustancia, y de ahí saca los conceptos de «cosa» y de «ser»."],
+      ["La gramática", "Mientras creamos en la gramática, no nos libraremos de Dios."]
+    ]
+  },
+  niet_razon6: {
+    titulo: "Las cuatro tesis", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 6", trad: TRAD_CREPUSCULO, autor: 'Nietzsche',
+    frases: [
+      "Se me estará agradecido si condenso un conocimiento tan esencial, tan nuevo, en cuatro tesis: así facilito la comprensión, así provoco la contradicción. Primera tesis.",
+      "Las razones por las que “este” mundo ha sido calificado de aparente fundamentan, antes bien, su realidad, - otra especie distinta de realidad es absolutamente indemostrable. Segunda tesis.",
+      "Los signos distintivos que han sido asignados al “ser verdadero” de las cosas son los signos distintivos del no-ser, de la nada, -poniéndolo en contradicción con el mundo real es como se ha construido el “mundo verdadero”: un mundo aparente de hecho, en cuanto es meramente una ilusión óptico-moral. Tercera tesis.",
+      "Inventar fábulas acerca de “otro” mundo distinto de éste no tiene sentido, presuponiendo que en nosotros no domine un instinto de calumnia, de empequeñecimiento, de recelo frente a la vida: en este último caso tomamos venganza de la vida con la fantasmagoría de “otra” vida distinta de ésta, “mejor” que ésta. Cuarta tesis.",
+      "Dividir el mundo en un mundo “verdadero” y en un mundo “aparente”, ya sea al modo del cristianismo, ya sea al modo de Kant (en última instancia, un cristiano alevoso), es únicamente una sugestión de la décadence, - un síntoma de vida descendente…",
+      "El hecho de que el artista estime más la apariencia que la realidad no constituye una objeción contra esta tesis.",
+      "Pues “la apariencia” significa aquí la realidad una vez más, sólo que seleccionada, reforzada, corregida…",
+      "El artista trágico no es un pesimista, -dice precisamente sí incluso a todo lo problemático y terrible, es dionisíaco…"
+    ],
+    claves: [
+      ["Mundo verdadero", "Es indemostrable: está construido con los rasgos de la nada."],
+      ["Venganza contra la vida", "Inventar otro mundo «mejor» es un síntoma de vida descendente, de décadence."],
+      ["El artista trágico", "Dice sí incluso a lo problemático y terrible: es dionisíaco."]
     ]
   }
 };
