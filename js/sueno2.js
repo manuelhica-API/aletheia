@@ -620,7 +620,7 @@ class SuenoBScene extends SuenoPantallasScene {
   constructor() { super('suenoB'); }
 
   init(datos) {
-    this.despues = (datos && datos.despues) || { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 2', subtitulo: '', despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 3', subtitulo: 'Nietzsche: próximamente', despues: { escena: 'inicio' } } } } };
+    this.despues = (datos && datos.despues) || { escena: 'rotulo', datos: { titulo: 'Fin del capítulo 2', subtitulo: '', despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 3 · Los ídolos', subtitulo: 'Nietzsche', despues: { escena: 'mananaC3' } } } } };
     this.pantallas = SUENO_B;
   }
 

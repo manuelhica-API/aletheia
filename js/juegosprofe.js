@@ -5,8 +5,8 @@
 const JUEGOS_PROFE = [
   {
     id: 'fedon', titulo: 'Platón · Fedón: «Lo igual en sí»', escena: 'celda', capitulo: 1,
-    // Desde la primera noche (ese día Marín ha explicado la reminiscencia en el patio)
-    desde: ['noche', 'informe'], textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
+    // La noche del informe: ese mismo día Marín ha explicado la reminiscencia en el patio
+    desde: ['informe'], textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
     comentario: [
       'Alex: Lo igual en sí... Ningún palo es igual del todo a otro, y aun así sé lo que es «igual».',
       'Alex: Como lo del cuadrado de esta mañana en el patio. Marín diría que no lo aprendí: que lo recordé.'
@@ -37,6 +37,31 @@ const JUEGOS_PROFE = [
       'Alex: Un genio maligno que lo sabe todo y te engaña en todo... Me suena. ATLAS.',
       'Alex: Pero si me engaña, es que yo estoy aquí para ser engañado. Eso no me lo puede quitar.'
     ]
+  },
+  {
+    id: 'loco', titulo: 'Nietzsche · §125: «El loco»', escena: 'plaza', capitulo: 3,
+    desde: ['nocheC3'], textos: ['niet_125'], totalNotas: 11,
+    comentario: ['Alex: El loco con su linterna, y la plaza riéndose. Como esta mañana en clase.', 'Alex: «Llego demasiado pronto». Ya. Yo también.']
+  },
+  {
+    id: 'ocaso', titulo: 'Nietzsche · §343: «Nuestra alegría»', escena: 'ocaso', capitulo: 3,
+    desde: ['nocheC3'], textos: ['niet_343'], totalNotas: 9,
+    comentario: ['Alex: Para la mayoría, la muerte de Dios es una sombra. Para unos pocos, una aurora.', 'Alex: El mar abierto. Me gustaría verlo así.']
+  },
+  {
+    id: 'tribu', titulo: 'Nietzsche · §110: «Errores útiles»', escena: 'tribu', capitulo: 3,
+    desde: ['nocheC3'], textos: ['niet_110'], totalNotas: 7,
+    comentario: ['Alex: Creencias que sirven para vivir aunque sean falsas. ATLAS es muy útil.', 'Alex: ¿Hasta qué punto soporta la verdad ser incorporada? Buena pregunta para mañana.']
+  },
+  {
+    id: 'conocido', titulo: 'Nietzsche · §355: «Lo conocido»', escena: 'conocido', capitulo: 3,
+    desde: ['nocheC3'], textos: ['niet_355'], totalNotas: 7,
+    comentario: ['Alex: Lo conocido es lo acostumbrado. Y lo acostumbrado es lo más difícil de ver.', 'Alex: Mi propia cara, por ejemplo.']
+  },
+  {
+    id: 'crepusculo', titulo: 'Nietzsche · Crepúsculo de los ídolos', escena: 'taller', capitulo: 3,
+    desde: ['nocheC3'], textos: ['niet_razon1', 'niet_razon6'], totalNotas: 16,
+    comentario: ['Alex: Momias conceptuales. Como mi expediente: «perfil definitivo».', 'Alex: El mundo verdadero acaba siendo una fábula. ¿Y el yo verdadero?']
   }
 ];
 
@@ -67,16 +92,42 @@ const JuegosProfe = {
     JuegosProfe.menu(escena, principal);
   },
 
-  menu(escena, principal) {
+  menu(escena, principal, pagina = 0) {
     const r = escena.registry;
-    const opciones = [];
-    if (principal) opciones.push({ texto: principal.texto, accion: principal.accion });
-    JuegosProfe.disponibles(escena).forEach(j => opciones.push({
-      texto: (JuegosProfe.terminado(r, j.id) ? '✓ ' : '★ ') + j.titulo,
-      accion: () => JuegosProfe.jugar(escena, j)
+    const juegos = JuegosProfe.disponibles(escena);
+    const opcionJuego = j => ({ texto: (JuegosProfe.terminado(r, j.id) ? '✓ ' : '★ ') + j.titulo, accion: () => JuegosProfe.jugar(escena, j) });
+    // Caben 4 opciones: si no caben todos, los juegos van en una carpeta aparte con páginas
+    if ((principal ? 1 : 0) + juegos.length + 1 <= 4) {
+      const opciones = [];
+      if (principal) opciones.push({ texto: principal.texto, accion: principal.accion });
+      juegos.forEach(j => opciones.push(opcionJuego(j)));
+      opciones.push({ texto: 'Cerrar el portátil', accion: () => {} });
+      escena.elegir(principal ? '¿Qué haces en el portátil?' : 'Los juegos del profe (opcionales)', opciones);
+      return;
+    }
+    if (principal && pagina === 0) {
+      const pendientes = juegos.filter(j => !JuegosProfe.terminado(r, j.id)).length;
+      escena.elegir('¿Qué haces en el portátil?', [
+        { texto: principal.texto, accion: principal.accion },
+        { texto: 'Abrir «Los juegos del profe»' + (pendientes ? ' (' + pendientes + ' sin jugar)' : ''), accion: () => JuegosProfe.carpeta(escena, principal, 0) },
+        { texto: 'Cerrar el portátil', accion: () => {} }
+      ]);
+      return;
+    }
+    JuegosProfe.carpeta(escena, principal, 0);
+  },
+
+  // La carpeta de juegos, de dos en dos
+  carpeta(escena, principal, pagina) {
+    const r = escena.registry;
+    const juegos = JuegosProfe.disponibles(escena);
+    const porPagina = 2, paginas = Math.ceil(juegos.length / porPagina);
+    const opciones = juegos.slice(pagina * porPagina, pagina * porPagina + porPagina).map(j => ({
+      texto: (JuegosProfe.terminado(r, j.id) ? '✓ ' : '★ ') + j.titulo, accion: () => JuegosProfe.jugar(escena, j)
     }));
-    opciones.push({ texto: 'Cerrar el portátil', accion: () => {} });
-    escena.elegir(principal ? '¿Qué haces en el portátil?' : 'Los juegos del profe (opcionales)', opciones.slice(0, 4));
+    if (paginas > 1) opciones.push({ texto: 'Más juegos… (' + (pagina + 1) + '/' + paginas + ')', accion: () => JuegosProfe.carpeta(escena, principal, (pagina + 1) % paginas) });
+    opciones.push({ texto: principal ? 'Volver' : 'Cerrar el portátil', accion: () => { if (principal) JuegosProfe.menu(escena, principal); } });
+    escena.elegir('Los juegos del profe (opcionales)', opciones);
   },
 
   // Al volver del juego: Alex comenta algo y sigue donde estaba

@@ -21,7 +21,8 @@ const AMBIENTE_ESCENA = {
   vestibulo: 'oficina', sala: 'oficina', documentos: 'oficina',
   pasillo: 'pasillo', recreo: 'pasillo', salida: 'pasillo',
   aula: 'aula', caverna: 'aula', departamento: 'departamento',
-  patio: 'patio', azotea: 'azotea'
+  patio: 'patio', azotea: 'azotea',
+  mananaC3: 'piso', nocheC3: 'noche', aulaC3: 'aula', aulaFinC3: 'aula', departamentoC3: 'departamento', lengua: 'aula', archivo: 'departamento'
 };
 
 // Frases de los diálogos que llevan sonido
@@ -211,6 +212,16 @@ const Sonido = {
     puerta_cerrar(t, v) {
       this.ruido(t, 0.18, { frec: 180, vol: 0.25 * v, q: 1.5 });                    // golpe
       this.ruido(t + 0.02, 0.05, { filtro: 'highpass', frec: 2500, vol: 0.06 * v }); // pestillo
+    },
+    // El martillo de Nietzsche: lo hueco resuena largo y grave; lo lleno suena seco
+    martillo_hueco(t, v) {
+      this.ruido(t, 0.03, { filtro: 'highpass', frec: 2500, vol: 0.12 * v });
+      [180, 271, 397].forEach((f, i) => this.tono(t + 0.005, f, 1.6 - i * 0.3, { tipo: 'sine', vol: (0.09 - i * 0.02) * v, hasta: f * 0.97 }));
+      this.ruido(t, 0.9, { filtro: 'bandpass', frec: 260, q: 8, vol: 0.05 * v });
+    },
+    martillo_lleno(t, v) {
+      this.ruido(t, 0.05, { filtro: 'bandpass', frec: 900, q: 2, vol: 0.18 * v });
+      this.tono(t, 140, 0.12, { tipo: 'triangle', vol: 0.08 * v, hasta: 90 });
     },
     pomo(t, v) { for (let i = 0; i < 3; i++) this.ruido(t + i * 0.09, 0.04, { filtro: 'bandpass', frec: 1800, q: 3, vol: 0.12 * v }); },
     taquilla_abrir(t, v) {

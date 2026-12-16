@@ -145,6 +145,46 @@ const CONCEPTOS = {
   disertacion: {
     titulo: 'Cómo construir una disertación', grupo: 'Técnicas',
     texto: 'Plantea el problema y defiende una tesis; apóyala con argumentos; recoge una objeción y respóndela; termina con una conclusión que retome la tesis. Una disertación de unas 400 palabras sigue este esqueleto.'
+  },
+  muerte_dios: {
+    titulo: 'La muerte de Dios', grupo: 'Nietzsche',
+    texto: 'En La gaya ciencia (§125, el hombre loco) Nietzsche anuncia que «Dios ha muerto»: la fe en el Dios cristiano ya no se sostiene. Y con Dios cae todo lo que se apoyaba en él: el mundo suprasensible, la verdad absoluta y los valores de la moral occidental. «Dios» es el nombre de todos esos ídolos.'
+  },
+  nihilismo: {
+    titulo: 'Nihilismo', grupo: 'Nietzsche',
+    texto: 'Lo que viene tras la muerte de Dios: los valores supremos pierden su valor y parece que nada tiene sentido («¿No estamos vagando como a través de una nada infinita?»). El nihilismo pasivo se queda en la desesperación o busca nuevos dioses; el activo destruye los viejos valores para crear otros nuevos.'
+  },
+  verdad_vida: {
+    titulo: 'Verdad y vida (§110)', grupo: 'Nietzsche',
+    texto: 'Las primeras «verdades» fueron errores útiles para sobrevivir: que hay cosas iguales, sustancias, cuerpos, una voluntad libre. La verdad llegó muy tarde y es la forma más débil del conocimiento: la fuerza de una creencia está en su antigüedad y en que sirve para vivir, no en que sea verdadera.'
+  },
+  razon_lenguaje: {
+    titulo: 'La razón en el lenguaje', grupo: 'Nietzsche',
+    texto: 'La razón introduce en el mundo unidad, identidad, sustancia, causa y ser. Lo hace a través del lenguaje: la gramática ve en todas partes un sujeto que actúa y cree que el «yo» es una sustancia. «Temo que no vamos a desembarazarnos de Dios porque continuamos creyendo en la gramática.»'
+  },
+  egipticismo: {
+    titulo: 'Momias conceptuales', grupo: 'Nietzsche',
+    texto: 'Crepúsculo de los ídolos, «La razón en la filosofía»: los filósofos odian el devenir y momifican lo que tocan, lo sacan del tiempo para hacerlo eterno («egipticismo»). La muerte, el cambio y la vejez les parecen objeciones, y culpan a los sentidos de engañarnos sobre un «mundo verdadero».'
+  },
+  sentidos_nietzsche: {
+    titulo: 'Los sentidos no mienten', grupo: 'Nietzsche',
+    texto: 'Contra casi toda la filosofía (salvo Heráclito), Nietzsche defiende a los sentidos: muestran el devenir, el cambio, el perecer, y no mienten. La mentira la pone la razón al hablar de unidad, sustancia y duración. Solo hay ciencia en la medida en que aceptamos el testimonio de los sentidos.'
+  },
+  mundo_verdadero: {
+    titulo: 'Mundo verdadero y mundo aparente', grupo: 'Nietzsche',
+    texto: 'El «mundo aparente», el que muestran los sentidos, es el único. El «mundo verdadero» (las Ideas de Platón, el más allá cristiano, la cosa en sí de Kant) es un añadido mentiroso, indemostrable, construido con los rasgos de la nada. Inventarlo es una venganza contra la vida, un síntoma de décadence.'
+  },
+  lo_conocido: {
+    titulo: 'Lo conocido es lo acostumbrado (§355)', grupo: 'Nietzsche',
+    texto: 'Conocer, para el pueblo y para los filósofos, es reducir lo desconocido a algo conocido. Detrás está el miedo a lo extraño y la búsqueda de seguridad. Pero lo conocido es lo acostumbrado, y lo acostumbrado es lo más difícil de ver como problema.'
+  },
+  espiritus_libres: {
+    titulo: 'Espíritus libres (§343)', grupo: 'Nietzsche',
+    texto: 'La mayoría no ha entendido lo que significa la muerte de Dios. Los pocos «espíritus libres» la viven como una aurora: el horizonte vuelve a estar libre, «nuestras naves pueden otra vez zarpar», el mar está abierto. Es la hora de crear valores nuevos que digan sí a la vida.'
+  },
+  martillo: {
+    titulo: 'La filosofía del martillo', grupo: 'Nietzsche',
+    texto: 'Crepúsculo de los ídolos lleva por subtítulo «Cómo se filosofa con el martillo». Nietzsche golpea los conceptos e ídolos de la cultura occidental para mostrar que están huecos. Destruir es solo el primer paso: después hay que crear.'
   }
 };
 
@@ -164,6 +204,10 @@ const OBJETOS = {
   tarjeta_tomas: { nombre: 'Tarjeta de Tomás', texto: 'Abre la planta -1 de NEXUS. Tomás te la dio sin decir nada más.' },
   carta_trampa: { nombre: 'La carta trampa', texto: 'Una carta escrita a mano: «Ahora mismo estoy dudando». Ninguna duda la tumba. Nico dice que Marín la explica en la azotea.' },
   vidrio_cobalto: { nombre: 'Vidrio de cobalto', texto: 'Un cristal azul del laboratorio. Absorbe el amarillo del sodio y deja ver lo que había detrás.' },
+  martillo_reflejos: { nombre: 'Martillo de reflejos', texto: 'Estaba en la caja de Marín, con una etiqueta: «Ausculta los ídolos. Los huecos suenan».' },
+  nota_marin_c3: { nombre: 'Nota de Marín', texto: '«No te dejo respuestas. Te dejo preguntas. Cuando muere un dios, ¿qué hace la gente? Buscar otro.»' },
+  llave_archivo: { nombre: 'Llave del archivo', texto: 'La llave del sótano del instituto. Te la dio Lucía Ferrer, de parte de Marín.' },
+  expediente_eco: { nombre: 'Expediente de Eco', texto: '2.º B, hace dos años. La foto, arrancada. Las redacciones, firmadas «Eco», con una letra que conoces demasiado bien.' },
   libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
 };
 
@@ -176,7 +220,8 @@ const CONTACTOS = {
   marin: { nombre: 'Julián Marín', texto: 'Profesor de Historia de la Filosofía de 2.º B. Sabe de ti más de lo que debería.', rel: 'Marin' },
   carla: { nombre: 'Carla Méndez', texto: 'Delegada de 2.º B. Cree recordarte del año pasado.', rel: 'Carla' },
   elena: { nombre: 'Elena Robles', texto: 'Profesora de Física y Química. En su laboratorio no se le pregunta nada a ATLAS.', rel: 'Elena' },
-  dani: { nombre: 'Dani', texto: 'Compañero de 2.º B. Le encanta reírse de los demás.', rel: 'Dani' }
+  dani: { nombre: 'Dani', texto: 'Compañero de 2.º B. Le encanta reírse de los demás.', rel: 'Dani' },
+  lucia: { nombre: 'Lucía Ferrer', texto: 'Profesora de Lengua. Amiga de Marín. Cree que la gramática esconde más de lo que parece.', rel: 'Lucia' }
 };
 
 const ATRIBUTOS = [

@@ -429,12 +429,104 @@ const TEXTOS = {
       ["Venganza contra la vida", "Inventar otro mundo «mejor» es un síntoma de vida descendente, de décadence."],
       ["El artista trágico", "Dice sí incluso a lo problemático y terrible: es dionisíaco."]
     ]
+  },
+  niet_125_frag: {
+    titulo: "El hombre loco (fragmento)", ref: "La gaya ciencia, §125", trad: TRAD_GAYA, autor: 'Nietzsche', fragmento: true,
+    frases: [
+      "¿No habéis oído hablar de aquel hombre loco que en pleno día encendió una linterna, fue corriendo a la plaza y gritó sin cesar: «¡Busco a Dios! ¡Busco a Dios!»?",
+      "Como en aquellos momentos estaban allí reunidos muchos de los que no creían en Dios, provocó gran regocijo. ¿Es que se ha perdido?, dijo uno. ¿Es que se ha extraviado como un niño?, dijo otro.",
+      "[...]",
+      "«¿Dónde se ha ido Dios?», gritó. «¡Os lo voy a decir! ¡Lo hemos matado, vosotros y yo! ¡Todos nosotros somos sus asesinos!",
+      "¿Cómo pudimos vaciar el mar? ¿Quién nos dio la esponja para borrar todo el horizonte? ¿Qué hicimos al desatar esta Tierra de su Sol?",
+      "¿No estamos vagando como a través de una nada infinita? ¿No nos roza el soplo del vacío?",
+      "[...]",
+      "¡Dios ha muerto! ¡Dios sigue muerto! ¡Y nosotros lo hemos matado!",
+      "[...]",
+      "¿No hemos de convertirnos nosotros mismos en dioses para aparecer dignos de él?",
+      "[...]",
+      "«Llego demasiado pronto», dijo luego. «Este acontecimiento tremendo está todavía en camino, — no ha llegado aún hasta los oídos de los hombres.»"
+    ],
+    claves: []
+  },
+  niet_razon5_frag: {
+    titulo: "La razón en el lenguaje (fragmento)", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 5", trad: TRAD_CREPUSCULO, autor: 'Nietzsche', fragmento: true,
+    frases: [
+      "Hoy, a la inversa, en la exacta medida en que el prejuicio de la razón nos fuerza a asignar unidad, identidad, duración, substancia, causa, coseidad, ser, nos vemos en cierto modo cogidos en el error, necesitados al error […].",
+      "Por su génesis el lenguaje pertenece a la época de la forma más rudimentaria de psicología: penetramos en un fetichismo grosero cuando cobramos consciencia de los presupuestos básicos de la metafísica del lenguaje, dicho con claridad: de la razón.",
+      "Ese fetichismo ve en todas partes agentes y acciones: cree que la voluntad es la causa en general; cree en el “yo”, cree que el yo es un ser, que el yo es una substancia, y proyecta sobre todas las cosas la creencia en la substancia-yo- así es como crea el concepto “cosa”…",
+      "El ser es añadido con el pensamiento, es introducido subrepticiamente en todas partes como causa; del concepto “yo” es del que se sigue, como derivado, el concepto “ser”…",
+      "[...]",
+      "La “razón” en el lenguaje: ¡oh, qué vieja hembra engañadora! Temo que no vamos a desembarazarnos de Dios porque continuamos creyendo en la gramática…"
+    ],
+    claves: []
+  },
+  niet_razon1_frag: {
+    titulo: "Momias conceptuales (fragmento)", ref: "Crepúsculo de los ídolos, «La razón en la filosofía», 1", trad: TRAD_CREPUSCULO, autor: 'Nietzsche', fragmento: true,
+    frases: [
+      "¿Me pregunta usted qué cosas son idiosincrasia en los filósofos? Por ejemplo, su falta de sentido histórico, su odio a la noción misma de devenir, su egipticismo.",
+      "Los filósofos creen otorgar un honor a una cosa cuando la deshistorizan, sub specie aeterni [desde la perspectiva de lo eterno], -cuando hacen de ella una momia.",
+      "Todo lo que los filósofos han venido manejando desde hace milenios fueron momias conceptuales; de sus manos no salió vivo nada real.",
+      "[...]",
+      "La muerte, el cambio, la vejez, así como la procreación y el crecimiento son para ellos objeciones, -incluso refutaciones. Lo que es no deviene; lo que deviene no es…",
+      "[...]",
+      "“Tiene que haber una ilusión, un engaño en el hecho de que no percibamos lo que es: ¿dónde se esconde el engañador? – Lo tenemos, gritan dichosos, ¡es la sensibilidad!",
+      "Estos sentidos, que también en otros aspectos son tan inmorales, nos engañan acerca del mundo verdadero."
+    ],
+    claves: []
+  },
+  niet_343_frag: {
+    titulo: "Como está nuestra alegría (fragmento)", ref: "La gaya ciencia, §343", trad: TRAD_GAYA, autor: 'Nietzsche', fragmento: true,
+    frases: [
+      "El más grande de los acontecimientos recientes —que «Dios ha muerto», que la creencia en el Dios cristiano se ha desacreditado— empieza ya a proyectar sus primeras sombras sobre Europa.",
+      "[...]",
+      "Pero se puede decir en general: que el acontecimiento mismo es demasiado grande, demasiado remoto, demasiado apartado de la capacidad de comprensión de los muchos como para que pueda decirse que la noticia de ello ya ha llegado;",
+      "y menos aún que muchos sepan lo que en efecto resultará de ello —y cuántas cosas, una vez socavada esa fe, tendrán que desmoronarse por estar fundamentadas sobre ella, adosadas a ella, trabadas con ella: por ejemplo, toda nuestra moral europea.",
+      "[...]",
+      "En efecto, los filósofos y «espíritus libres», al enterarnos de que «ha muerto el viejo Dios», nos sentimos como iluminados por una aurora nueva;",
+      "por fin el horizonte se nos aparece otra vez libre, aunque no esté aclarado, por fin nuestras naves pueden otra vez zarpar, desafiando cualquier peligro, toda aventura del cognoscente está otra vez permitida, el mar, nuestro mar, está otra vez abierto, tal vez no haya habido jamás mar tan abierto."
+    ],
+    claves: []
   }
 };
 
 const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas', 'desc_med1', 'desc_med2'];
 
 // ---------- Preguntas de los puzles de subrayar ----------
+// ---------- Capítulo 3 · Nietzsche ----------
+const SUBRAYAR_125 = [
+  { p: '¿Cómo reacciona la gente de la plaza cuando el loco busca a Dios?', c: [1], pista: 'Se ríen: ¿se ha perdido?, ¿se ha extraviado como un niño?' },
+  { p: '¿Dónde dice el loco quién ha matado a Dios?', c: [3], pista: '«Vosotros y yo».' },
+  { p: 'Subraya las imágenes de lo que se pierde con Dios: el mar, el horizonte, el sol.', c: [4], pista: 'Una esponja para borrar el horizonte...' },
+  { p: '¿Qué frase dice que la noticia todavía no ha llegado a la gente?', c: [11], pista: 'El loco ha llegado antes de tiempo.' }
+];
+const SUBRAYAR_RAZON5 = [
+  { p: '¿Qué rasgos «asigna» la razón a las cosas?', c: [0], pista: 'Unidad, identidad, duración, sustancia...' },
+  { p: '¿Dónde dice que el lenguaje cree que el «yo» es una sustancia?', c: [2], pista: 'El fetichismo que ve en todas partes agentes y acciones.' },
+  { p: '¿De qué concepto se deriva el concepto de «ser»?', c: [3], pista: 'Del concepto «yo».' },
+  { p: 'Subraya la conclusión sobre Dios y la gramática.', c: [5], pista: 'La «vieja hembra engañadora».' }
+];
+const SUBRAYAR_RAZON1 = [
+  { p: '¿Qué defectos («idiosincrasia») atribuye a los filósofos?', c: [0], pista: 'Falta de sentido histórico, odio al devenir...' },
+  { p: '¿Qué hacen los filósofos con todo lo que tocan?', c: [1, 2], pista: 'Lo convierten en algo embalsamado.' },
+  { p: '¿Qué cosas de la vida les parecen una objeción?', c: [4], pista: 'La muerte, el cambio, la vejez...' },
+  { p: '¿A quién culpan de que no percibamos «lo que es»?', c: [6, 7], pista: '«Lo tenemos, gritan dichosos».' }
+];
+const SUBRAYAR_343 = [
+  { p: '¿Qué empieza a proyectar la muerte de Dios sobre Europa?', c: [0], pista: 'Sus primeras...' },
+  { p: '¿Por qué los muchos no se han enterado todavía?', c: [2], pista: 'El acontecimiento es demasiado grande y remoto.' },
+  { p: '¿Qué tendrá que desmoronarse con esa fe?', c: [3], pista: 'Por ejemplo, toda nuestra moral...' },
+  { p: '¿Cómo lo viven los espíritus libres?', c: [5, 6], pista: 'Una aurora nueva, un mar abierto.' }
+];
+
+// El esquema roto de Marín sobre el §110
+const ARGUMENTO_110 = [
+  { paso: 'Al principio', texto: 'Durante muchísimo tiempo, el intelecto solo produjo errores.' },
+  { paso: 'Errores útiles', texto: 'Algunos ayudaban a sobrevivir: que hay cosas iguales, sustancias, cuerpos, una voluntad libre.' },
+  { paso: 'Herencia', texto: 'Se transmitieron de generación en generación hasta ser parte de lo humano.' },
+  { paso: 'La verdad, tarde', texto: 'Muy tarde apareció la verdad, como la forma más débil del conocimiento.' },
+  { paso: 'Conclusión', texto: 'La fuerza de un conocimiento no está en su verdad, sino en su antigüedad y en que sirve para vivir.' }
+];
+
 const SUBRAYAR_MED1 = [
   { p: 'Subraya el primer motivo de duda: los sentidos.', c: [0], pista: 'Es la frase de quienes «nos han engañado una vez».' },
   { p: '¿Dónde concluye que no puede distinguir el sueño de la vigilia?', c: [4], pista: 'Habla de «indicios concluyentes» y de quedarse atónito.' },

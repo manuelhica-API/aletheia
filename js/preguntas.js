@@ -116,6 +116,46 @@ const PREGUNTAS_NOTAS = {
     { p: 'En el comentario de la PAU, ¿qué pide la cuestión 1?', ops: ['Las ideas y el problema del texto', 'Comparar con otra época', 'Tu opinión personal sobre el tema'] },
     { p: 'En el comentario de la PAU, ¿qué pide la cuestión 3?', ops: ['Comparar con un autor de otra época', 'Resumir el texto entero con tus palabras', 'Explicar la vida y la obra del autor'] }
   ],
+  muerte_dios: [
+    { p: '¿Qué significa «Dios ha muerto» para Nietzsche?', ops: ['Que la fe que sostenía los valores ya no se sostiene', 'Que el cristianismo ha prohibido hablar de Dios', 'Que la ciencia ha demostrado que Dios no existe'] },
+    { p: '¿Qué hace la gente de la plaza cuando el loco busca a Dios?', ops: ['Se ríe de él', 'Le ayuda a buscar', 'Llama a los sacerdotes'] }
+  ],
+  nihilismo: [
+    { p: '¿Qué es el nihilismo?', ops: ['La pérdida de valor de los valores supremos', 'Una religión nueva que sustituye a Dios', 'La confianza total en la ciencia'] },
+    { p: '¿Qué hace el nihilismo activo?', ops: ['Destruye los viejos valores para crear otros', 'Se queda en la desesperación', 'Busca enseguida un dios nuevo'] }
+  ],
+  verdad_vida: [
+    { p: 'Según el §110, ¿dónde está la fuerza de un conocimiento?', ops: ['En su antigüedad y en que sirve para vivir', 'En su grado de verdad', 'En que lo enseñen los sabios'] },
+    { p: '¿Qué fueron las primeras «verdades» según Nietzsche?', ops: ['Errores útiles para sobrevivir', 'Ideas eternas que recordamos', 'Descubrimientos de los eleáticos'] }
+  ],
+  razon_lenguaje: [
+    { p: '¿Por qué, según Nietzsche, no nos libramos de Dios?', ops: ['Porque seguimos creyendo en la gramática', 'Porque los sentidos nos engañan', 'Porque la ciencia aún no lo ha refutado'] },
+    { p: '¿Qué cree el lenguaje sobre el «yo»?', ops: ['Que es una sustancia', 'Que es una metáfora', 'Que no existe'] }
+  ],
+  egipticismo: [
+    { p: '¿Qué es el «egipticismo» de los filósofos?', ops: ['Momificar las cosas, sacarlas del devenir', 'Estudiar la filosofía del antiguo Egipto', 'Confiar en los sentidos por encima de todo'] },
+    { p: 'Para los filósofos que critica Nietzsche, ¿qué es una objeción?', ops: ['El cambio, la vejez, la muerte', 'Los conceptos eternos', 'La lógica y las matemáticas'] }
+  ],
+  sentidos_nietzsche: [
+    { p: 'Según Nietzsche, ¿qué pone la mentira en lo que muestran los sentidos?', ops: ['La razón', 'La sensibilidad', 'El cuerpo'] },
+    { p: '¿A qué filósofo salva Nietzsche, aunque también fue injusto con los sentidos?', ops: ['Heráclito', 'Parménides', 'Platón'] }
+  ],
+  mundo_verdadero: [
+    { p: 'Para Nietzsche, ¿cuál es el único mundo?', ops: ['El aparente, el de los sentidos', 'El verdadero, el de las Ideas', 'Ninguno de los dos'] },
+    { p: '¿De qué es síntoma dividir el mundo en «verdadero» y «aparente»?', ops: ['De vida descendente (décadence)', 'De un pensamiento científico riguroso', 'De amor por la vida'] }
+  ],
+  lo_conocido: [
+    { p: 'Según el §355, ¿qué hay detrás de nuestra necesidad de conocer?', ops: ['El miedo a lo extraño', 'El amor a la verdad', 'La curiosidad desinteresada'] },
+    { p: '¿Por qué lo acostumbrado es lo más difícil de conocer?', ops: ['Porque no lo vemos como problema', 'Porque está muy lejos de nosotros', 'Porque cambia constantemente'] }
+  ],
+  espiritus_libres: [
+    { p: '¿Cómo viven los espíritus libres la muerte de Dios?', ops: ['Como una aurora: el mar vuelve a estar abierto', 'Como una tragedia sin remedio', 'Como algo que no les afecta'] },
+    { p: 'Según el §343, ¿qué se desmoronará al caer la fe en Dios?', ops: ['Toda la moral europea', 'Solo las iglesias', 'La ciencia moderna'] }
+  ],
+  martillo: [
+    { p: '¿Qué hace la «filosofía del martillo»?', ops: ['Golpea los ídolos para ver que están huecos', 'Construye un sistema sólido y definitivo', 'Defiende los valores tradicionales'] },
+    { p: 'Para Nietzsche, ¿qué viene después de destruir?', ops: ['Crear valores nuevos', 'Volver a los antiguos', 'No hacer nada'] }
+  ],
   perspectivismo: [
     { p: 'Según Nietzsche, ¿qué es todo conocimiento?', ops: ['Una interpretación', 'Una copia exacta del mundo', 'Un recuerdo de las Ideas'] },
     { p: '¿Qué idea resume el perspectivismo?', ops: ['No hay hechos, solo interpretaciones', 'Todo lo que existe es materia en movimiento', 'La verdad es la misma para cualquiera'] }
