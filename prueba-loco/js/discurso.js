@@ -62,13 +62,13 @@ const PIEZAS = {
   caja:       { n: 'La caja',        g: 'soporte', ex: [1265, 805], ar: [640, 300, 0.38], d: 1 },
   muelle:     { n: 'El muelle real', g: 'mueve',   ex: [1250, 1450], ar: [612, 330, 0.17], d: 2 },
   ruedas:     { n: 'Las ruedas',     g: 'mueve',   ex: [885, 1050], ar: [608, 300, 0.21], d: 3 },
-  pendulo:    { n: 'El péndulo',     g: 'mueve',   ex: [1000, 1450], ar: [606, 400, 0.2], d: 4 },
+  pendulo:    { n: 'El péndulo',     g: 'mueve',   ex: [1000, 1450], ar: [604, 345, 0.2], d: 4 },
   esfera:     { n: 'La esfera',      g: 'marca',   ex: [460, 1255], ar: [598, 285, 0.2], d: 5 },
   aguja_hora: { n: 'La aguja corta', g: 'marca',   ex: [235, 1607], ar: [596, 283, 0.17], d: 7 },
   aguja_min:  { n: 'La aguja larga', g: 'marca',   ex: [175, 1315], ar: [596, 283, 0.2], d: 7 },
   campana:    { n: 'La campana',     g: 'suena',   ex: [887, 585], ar: [668, 108, 0.3], d: 6 },
   martillo:   { n: 'El martillo',    g: 'suena',   ex: [700, 697], ar: [620, 122, 0.27], d: 6 },
-  bailarina:  { n: 'La bailarina',   g: 'suena',   ex: [790, 1532], ar: [560, 62, 0.36], d: 8 }
+  bailarina:  { n: 'La bailarina',   g: 'suena',   ex: [790, 1532], ar: [568, 113, 0.34], d: 8 }
 };
 const GRUPOS_RELOJ = { mueve: 'Lo que lo mueve', marca: 'Lo que marca la hora', suena: 'Lo que suena', soporte: 'Lo que lo sostiene' };
 const ESTADO_PIEZA = {
