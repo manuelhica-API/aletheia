@@ -556,23 +556,35 @@ class ServidoresScene extends EscenaJugable {
 class NocheC2Scene extends PisoScene {
   constructor() { super('nocheC2'); }
 
-  create() {
+  create(datos) {
     this.montarPiso();
     this.add.rectangle(0, 0, 2560, 1440, 0x0a0c24, 0.55).setOrigin(0).setDepth(1500);
     const acostarse = () => this.acostarse();
     this.anadirPunto(1950, 960, 120, 'acostarse', acostarse);
     this.anadirPunto(1765, 680, 110, 'acostarse', acostarse);
-    this.anadirPunto(670, 820, 120, 'mirar el portátil', () => this.decir([
-      'Alex busca «Eco» en el portátil. Nada. Busca su nombre real y «2.º B». Nada.',
-      'Alex: Como si no hubiera existido. Pero yo dudo de eso. Y si dudo...'
-    ]));
+    this.anadirPunto(670, 820, 120, 'usar el portátil', () => JuegosProfe.portatil(this, { texto: 'Buscar «Eco» en internet', accion: () => this.buscarEco() }));
+    if (datos && datos.tras === 'juegoProfe') {
+      this.crearAlex(670, 830, 'arriba');
+      this.dibujarAyuda();
+      JuegosProfe.alVolver(this, datos, () => this.ponerObjetivo('Acuéstate.'));
+      return;
+    }
     this.crearAlex(545, 960, 'derecha');
     this.dibujarAyuda();
-    this.decir([
+    const lineas = [
       'Medianoche. El piso a oscuras.',
       'Alex: ATLAS sabe lo que voy a responder. Me borraron dos años. Mi jefa quiere que convenza a mi clase de que deje de pensar.',
       'Alex: ¿De qué puedo estar seguro ya?'
-    ], () => this.ponerObjetivo('Acuéstate.'));
+    ];
+    if (this.registry.get('vioReelProfe')) lineas.push('Alex: En el portátil están los juegos del profe. Igual tiene alguno de Descartes.');
+    this.decir(lineas, () => this.ponerObjetivo('Acuéstate.'));
+  }
+
+  buscarEco() {
+    this.decir([
+      'Alex busca «Eco» en el portátil. Nada. Busca su nombre real y «2.º B». Nada.',
+      'Alex: Como si no hubiera existido. Pero yo dudo de eso. Y si dudo...'
+    ]);
   }
 
   acostarse() {

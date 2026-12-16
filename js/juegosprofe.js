@@ -20,6 +20,23 @@ const JUEGOS_PROFE = [
       'Alex: Conjetura, creencia, pensamiento discursivo, inteligencia. Ahora la línea me cabe en la cabeza.',
       'Alex: Y el sol... Si el Bien es como el sol, la caverna es lo que pasa cuando no hay sol.'
     ]
+  },
+  {
+    id: 'discurso', titulo: 'Descartes · Discurso: «La habitación de la estufa»', escena: 'estufa', capitulo: 2,
+    // La noche del capítulo 2: Alex ya no sabe de qué fiarse
+    desde: ['nocheC2'], textos: ['desc_reglas'], totalNotas: 8,
+    comentario: [
+      'Alex: Evidencia, análisis, síntesis, enumeración. Cuatro reglas y ni una sola excepción.',
+      'Alex: Si las aplico a lo de hoy, lo único evidente es que no sé nada. Bueno. Algo es algo.'
+    ]
+  },
+  {
+    id: 'meditaciones', titulo: 'Descartes · Meditaciones: «Junto al fuego»', escena: 'meditaciones', capitulo: 2,
+    desde: ['nocheC2'], textos: ['desc_med1', 'desc_med2'], totalNotas: 12,
+    comentario: [
+      'Alex: Un genio maligno que lo sabe todo y te engaña en todo... Me suena. ATLAS.',
+      'Alex: Pero si me engaña, es que yo estoy aquí para ser engañado. Eso no me lo puede quitar.'
+    ]
   }
 ];
 

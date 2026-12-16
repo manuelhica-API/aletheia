@@ -241,7 +241,8 @@ const Sonido = {
   voz(quien) {
     const alturas = { loco: [130, 0.15], vecina: [260, 0.1], tendero: [115, 0.12], caballero: [175, 0.1], profe: [150, 0.11], narrador: [0, 0],
       tribu_hombre: [105, 0.12], tribu_mujer: [230, 0.1], pensador: [95, 0.12], embalsamador: [140, 0.1], heraclito: [110, 0.12], platon: [125, 0.11],
-      socrates: [118, 0.12], simmias: [165, 0.1], cebes: [150, 0.1], glaucon: [175, 0.1], carcelero: [100, 0.12], geometra: [135, 0.1] };
+      socrates: [118, 0.12], simmias: [165, 0.1], cebes: [150, 0.1], glaucon: [175, 0.1], carcelero: [100, 0.12], geometra: [135, 0.1],
+      descartes_joven: [150, 0.1], descartes: [128, 0.11], genio: [72, 0.15] };
     const [f0, v] = alturas[quien] || [180, 0.09];
     if (!f0) return;
     const n = 3 + Math.floor(Math.random() * 3);

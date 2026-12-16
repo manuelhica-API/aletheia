@@ -13,7 +13,8 @@ const HOJAS = {
   tendero: [179, 262], vecina: [142, 259], caballero: [115, 254],
   tribu_hombre: [155, 247], tribu_mujer: [149, 248], pensador: [173, 244],
   embalsamador: [122, 259], heraclito: [154, 252], platon: [143, 248],
-  socrates: [172, 252], simmias: [143, 243], cebes: [135, 249], glaucon: [130, 248], carcelero: [162, 256], geometra: [149, 246]
+  socrates: [172, 252], simmias: [143, 243], cebes: [135, 249], glaucon: [130, 248], carcelero: [162, 256], geometra: [149, 246],
+  descartes_joven: [160, 255], descartes: [141, 236]
 };
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
 const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
@@ -24,7 +25,8 @@ const EMBEBIDO = PARAMS.get('embebido') === '1';
 // Retrato de cada nombre en los diálogos («Nombre!:» en el guion = gritando)
 const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe',
   Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon',
-  'Sócrates': 'socrates', Simmias: 'simmias', Cebes: 'cebes', 'Glaucón': 'glaucon', Carcelero: 'carcelero', 'Geómetra': 'geometra' };
+  'Sócrates': 'socrates', Simmias: 'simmias', Cebes: 'cebes', 'Glaucón': 'glaucon', Carcelero: 'carcelero', 'Geómetra': 'geometra',
+  Descartes: 'descartes', Genio: 'genio' };
 const NOMBRE_PROFE = 'Manuel, el profe';
 // Capas recortadas con su silueta (farolas, árboles...) para pasar por detrás: { escena: [{ n, x, y, base }] } en píxeles del fondo
 const CAPAS = {};
@@ -35,7 +37,8 @@ class PortadaScene extends Phaser.Scene {
   // Al volver de un juego, la escena se reinicia: hay que soltar los cerrojos de la vez anterior
   init() { this.yendo = false; this.jugando = false; }
   preload() {
-    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
+    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas', 'estufa', 'estudio', 'dormitorio'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
+    ['caja', 'muelle', 'ruedas', 'pendulo', 'esfera', 'aguja_hora', 'aguja_min', 'campana', 'martillo', 'bailarina'].forEach(n => this.load.image('pz_' + n, 'assets/pz_' + n + '.png'));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
       this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png');
@@ -43,7 +46,7 @@ class PortadaScene extends Phaser.Scene {
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png');
     ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
-    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png'));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png');
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png');
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
@@ -160,7 +163,10 @@ const AUTORES = [
     { titulo: 'Fedón · Lo igual en sí', sub: 'La cárcel de Sócrates · conocer es recordar', escena: 'celda' },
     { titulo: 'República VI · El sol y la línea', sub: 'La Idea de Bien y los grados del conocimiento', escena: 'jardin' }
   ] },
-  { nombre: 'Descartes', sub: 'Discurso del método · Meditaciones', juegos: [] },
+  { nombre: 'Descartes', sub: 'Discurso del método · Meditaciones', juegos: [
+    { titulo: 'Discurso del método · La habitación de la estufa', sub: 'Un reloj estropeado y las cuatro reglas del método', escena: 'estufa' },
+    { titulo: 'Meditaciones · Junto al fuego', sub: 'Los sentidos, el sueño, el genio maligno y el «soy, existo»', escena: 'meditaciones' }
+  ] },
   { nombre: 'Nietzsche', sub: 'La gaya ciencia · Crepúsculo de los ídolos', juegos: JUEGOS },
   { nombre: 'Ortega', sub: 'El tema de nuestro tiempo', juegos: [] }
 ];
