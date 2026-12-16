@@ -1,5 +1,5 @@
 // Versión de las imágenes de retratos (para que el navegador no use las viejas)
-const VER_IMG = '2026121655';
+const VER_IMG = '2026121660';
 // «El loco» · Friedrich Nietzsche, La gaya ciencia, §125
 // Base común de todas las escenas: personajes, diálogo, notas del profe, movimiento y luz.
 // Traducción del pasaje: propia, a partir del original alemán (1882, dominio público).
@@ -40,7 +40,7 @@ class PortadaScene extends Phaser.Scene {
   init() { this.yendo = false; this.jugando = false; }
   preload() {
     ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas', 'estufa', 'estudio', 'dormitorio'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
-    ['caja', 'muelle', 'ruedas', 'pendulo', 'esfera', 'aguja_hora', 'aguja_min', 'campana', 'martillo', 'bailarina'].forEach(n => this.load.image('pz_' + n, 'assets/pz_' + n + '.png'));
+    ['caja', 'muelle', 'ruedas', 'pendulo', 'esfera', 'aguja_hora', 'aguja_min', 'campana', 'martillo', 'bailarina'].forEach(n => this.load.image('pz_' + n, 'assets/pz_' + n + '.png?v=' + VER_IMG));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
       this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG);

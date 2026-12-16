@@ -136,6 +136,7 @@ class EstufaScene extends EscenaBase {
       if (!['e', 'E', ' ', 'Enter'].includes(e.key)) return;
       if (this.modoMesa === 'examinar') { const n = Object.keys(this.imgs).find(n => !this.examinadas.has(n)); if (n) this.tocarPieza(n); }
       if (this.modoMesa === 'poner') this.tocarPieza('bailarina');
+      if (this.modoMesa === 'lista' && this.lista) { const t = this.lista.list.find(t => t.clave && !this.revisadas.has(t.clave)); if (t) this.revisar(t.clave, t); }
     });
 
     Sonido.iniciar();
@@ -339,8 +340,14 @@ class EstufaScene extends EscenaBase {
   }
   clicMesa(p) {
     if (!this.mesa || this.hablando || this.eligiendo) return;
-    if (!['examinar', 'montar', 'poner'].includes(this.modoMesa)) return;
     const x = p.x, y = p.y;
+    if (this.modoMesa === 'lista' && this.lista) {
+      // Toda la fila cuenta, no solo las letras
+      const fila = this.lista.list.find(t => t.clave && y > t.y - 6 && y < t.y + t.height + 6 && x > 740 && x < 1210);
+      if (fila) this.revisar(fila.clave, fila);
+      return;
+    }
+    if (!['examinar', 'montar', 'poner'].includes(this.modoMesa)) return;
     let mejor = null, area = Infinity;
     Object.values(this.imgs).forEach(im => {
       const b = im.getBounds();
@@ -488,8 +495,8 @@ class EstufaScene extends EscenaBase {
     this.revisadas = new Set();
     INVENTARIO.forEach((n, i) => {
       const y = 145 + i * alto;
-      const t = this.add.text(770, y, '☐  ' + PIEZAS[n].n, { fontFamily: FUENTE, fontSize: TACTIL ? '26px' : '21px', color: '#3a2a1e' }).setInteractive({ useHandCursor: true });
-      t.on('pointerdown', (p, lx, ly, ev) => { ev.stopPropagation(); this.revisar(n, t); });
+      const t = this.add.text(770, y, '☐  ' + PIEZAS[n].n, { fontFamily: FUENTE, fontSize: TACTIL ? '26px' : '21px', color: '#3a2a1e' });
+      t.clave = n;
       this.lista.add(t);
     });
     this.tituloMesa('Repasa el plano pieza a pieza: toca cada línea para comprobar que está en el reloj.');
