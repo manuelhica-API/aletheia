@@ -81,7 +81,7 @@ class MeditacionesScene extends EscenaBase {
     this.luces = [];
     this.lucesEstudio();
     this.descartes = this.npc('descartes', ...P(700, 640), 'abajo');
-    this.genio = this.add.image(...P(1180, 690), 'genio_cuerpo').setOrigin(0.5, 1).setDepth(690 * K).setVisible(false).setScale(1.05);
+    this.genio = this.add.image(...P(1180, 690), 'genio_0').setOrigin(0.5, 1).setDepth(690 * K).setVisible(false).setScale(0.68);
 
     this.crearCreencias();
 
@@ -162,6 +162,14 @@ class MeditacionesScene extends EscenaBase {
     };
     dibujar('genio_cuerpo', 230, 360, [115, 78, 34, 44], false);
     dibujar('retrato_genio', 330, 460, [165, 170, 82, 104], true);
+  }
+
+  // Poses del genio: 0 quieto, 1 riéndose, 2 brazos abiertos con los hilos
+  poseGenio(i, ms) {
+    if (!this.textures.exists('genio_' + i)) return;
+    this.genio.setTexture('genio_' + i);
+    if (this.genioVuelta) this.genioVuelta.remove();
+    this.genioVuelta = ms ? this.time.delayedCall(ms, () => this.genio.setTexture('genio_0')) : null;
   }
 
   // ---------- Lo que sé con certeza ----------
@@ -404,8 +412,9 @@ class MeditacionesScene extends EscenaBase {
     this.tweens.add({ targets: this.genio, alpha: 0.95, duration: 900 });
     this.tweens.add({ targets: this.panelPiz, alpha: 0.85, duration: 300 });
     this.time.delayedCall(700, () => this.decir([
+      () => this.poseGenio(1, 2500),
       'Genio!: Ja, ja, ja. ¿Cinco? ¿Estás seguro?',
-      () => { this.tizar(this.txtRes, '6'); this.txtRes.setColor('#c9a0ff'); },
+      () => { this.poseGenio(2); this.tizar(this.txtRes, '6'); this.txtRes.setColor('#c9a0ff'); },
       () => { let k = 0; this.time.addEvent({ delay: 110, repeat: 4, callback: () => { k++; this.dibujarFigura(5, k / 5); } }); this.tizar(this.txtLados, '5 lados'); this.txtLados.setColor('#c9a0ff'); },
       'Genio: Ahora suman seis. Y el cuadrado tiene cinco lados. Siempre los tuvo: era yo quien te hacía contar cuatro.',
       { t: 'Descartes: ' + TM.genio, nota: NOTAS_M.genio },
@@ -456,6 +465,7 @@ class MeditacionesScene extends EscenaBase {
     this.fase = 'cogito';
     this.objetivo('');
     this.decir([
+      () => this.poseGenio(2),
       'Genio: Te engaño en todo. En lo que ves, en lo que sumas, en lo que tocas. No te queda nada.'
     ], () => this.elegir('¿Qué le contestas?', Phaser.Utils.Array.Shuffle([
       { texto: 'Tienes razón: no hay nada cierto', accion: () => this.decir(['Genio: Eso es. Ríndete. ... Aunque, un momento: ¿quién se rinde, si no hay nadie?'], () => this.cogito2()) },
@@ -467,6 +477,7 @@ class MeditacionesScene extends EscenaBase {
     this.elegir('¿Qué le contestas?', [{ texto: 'Si me engañas, yo tengo que existir', accion: () => this.existo() }]);
   }
   existo() {
+    this.poseGenio(0);
     this.giro = 0;
     this.mareo = 0;
     this.cameras.main.setRotation(0);
@@ -513,6 +524,7 @@ class MeditacionesScene extends EscenaBase {
     const o = t.o;
     if (!o.piensa) {
       Sonido.cristal();
+      this.poseGenio(1, 1800);
       this.tweens.add({ targets: t, alpha: 0, scale: 1.6, duration: 400, onComplete: () => t.destroy() });
       this.decir(['Genio!: ¿' + o.p.charAt(0).toUpperCase() + o.p.slice(1) + '? Eso es del cuerpo. Eso te lo puedo falsear cuando quiera.']);
       return;

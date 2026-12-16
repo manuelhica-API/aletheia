@@ -1,5 +1,5 @@
 // Versión de las imágenes de retratos (para que el navegador no use las viejas)
-const VER_IMG = '2026121660';
+const VER_IMG = '2026121670';
 // «El loco» · Friedrich Nietzsche, La gaya ciencia, §125
 // Base común de todas las escenas: personajes, diálogo, notas del profe, movimiento y luz.
 // Traducción del pasaje: propia, a partir del original alemán (1882, dominio público).
@@ -48,7 +48,9 @@ class PortadaScene extends Phaser.Scene {
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png?v=' + VER_IMG);
     ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
-    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG));
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes', 'genio'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG));
+    this.load.image('retrato_genio_grito', 'assets/retrato_genio_grito.png?v=' + VER_IMG);
+    [0, 1, 2].forEach(i => this.load.image('genio_' + i, 'assets/genio_' + i + '.png?v=' + VER_IMG));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png?v=' + VER_IMG);
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png?v=' + VER_IMG);
     Object.values(CAPAS).forEach(l => l.forEach(c => this.load.image('capa_' + c.n, 'assets/capa_' + c.n + '.png')));
