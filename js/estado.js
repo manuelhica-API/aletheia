@@ -185,6 +185,23 @@ const CONCEPTOS = {
   martillo: {
     titulo: 'La filosofía del martillo', grupo: 'Nietzsche',
     texto: 'Crepúsculo de los ídolos lleva por subtítulo «Cómo se filosofa con el martillo». Nietzsche golpea los conceptos e ídolos de la cultura occidental para mostrar que están huecos. Destruir es solo el primer paso: después hay que crear.'
+  },
+  // ---------- Ortega ----------
+  perspectiva_ortega: {
+    titulo: 'La doctrina del punto de vista', grupo: 'Ortega',
+    texto: 'Toda realidad se ve desde una perspectiva, y la perspectiva no la deforma: la organiza. Dos personas que miran el mismo paisaje desde sitios distintos ven cosas distintas, y las dos ven algo real. La verdad integral se consigue juntando las perspectivas.'
+  },
+  racionalismo_relativismo: {
+    titulo: 'Ni racionalismo ni relativismo', grupo: 'Ortega',
+    texto: 'El racionalismo, para salvar la verdad, renuncia a la vida: inventa un sujeto puro, igual en todas las épocas. El relativismo, para salvar la vida, renuncia a la verdad: cada uno tendría la suya. Ortega rechaza los dos.'
+  },
+  realidad_radical: {
+    titulo: 'La vida, realidad radical', grupo: 'Ortega',
+    texto: 'Para el realismo lo primero son las cosas; para el idealismo de Descartes, el yo que piensa. Para Ortega, lo primero es la vida de cada uno, que incluye al yo y al mundo a la vez. Frente al «pienso, luego existo»: «vivo, luego existo».'
+  },
+  circunstancia: {
+    titulo: 'Yo soy yo y mi circunstancia', grupo: 'Ortega',
+    texto: 'La circunstancia es el mundo en cuanto me afecta: lo que me ha tocado vivir, aquí y ahora, y que no elijo. Pero dentro de ella siempre hay un margen para decidir. «Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo».'
   }
 };
 
@@ -208,6 +225,8 @@ const OBJETOS = {
   nota_marin_c3: { nombre: 'Nota de Marín', texto: '«No te dejo respuestas. Te dejo preguntas. Cuando muere un dios, ¿qué hace la gente? Buscar otro.»' },
   llave_archivo: { nombre: 'Llave del archivo', texto: 'La llave del sótano del instituto. Te la dio Lucía Ferrer, de parte de Marín.' },
   expediente_eco: { nombre: 'Expediente de Eco', texto: '2.º B, hace dos años. La foto, arrancada. Las redacciones, firmadas «Eco», con una letra que conoces demasiado bien.' },
+  autorizacion_excursion: { nombre: 'Autorización de la excursión', texto: 'Salida de Historia a la sierra con Inés Navarro. «Traed agua, gorra y los ojos abiertos».' },
+  tarjeta_cafe: { nombre: 'Tarjeta del café', texto: 'Una tarjeta de un café-librería del centro. Por detrás, a lápiz: «Esta tarde, a las seis. Ven solo». —J. M.' },
   libreta: { nombre: 'Libreta negra', texto: 'Tiene las iniciales I. S. en la tapa. En la primera página, una sola palabra subrayada: «Eco».' }
 };
 
@@ -221,7 +240,8 @@ const CONTACTOS = {
   carla: { nombre: 'Carla Méndez', texto: 'Delegada de 2.º B. Cree recordarte del año pasado.', rel: 'Carla' },
   elena: { nombre: 'Elena Robles', texto: 'Profesora de Física y Química. En su laboratorio no se le pregunta nada a ATLAS.', rel: 'Elena' },
   dani: { nombre: 'Dani', texto: 'Compañero de 2.º B. Le encanta reírse de los demás.', rel: 'Dani' },
-  lucia: { nombre: 'Lucía Ferrer', texto: 'Profesora de Lengua. Amiga de Marín. Cree que la gramática esconde más de lo que parece.', rel: 'Lucia' }
+  lucia: { nombre: 'Lucía Ferrer', texto: 'Profesora de Lengua. Amiga de Marín. Cree que la gramática esconde más de lo que parece.', rel: 'Lucia' },
+  ines: { nombre: 'Inés Navarro', texto: 'Profesora de Historia. Sostiene que un paisaje es un libro de historia que se lee con los pies.', rel: 'Ines' }
 };
 
 const ATRIBUTOS = [

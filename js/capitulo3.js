@@ -739,6 +739,7 @@ class AulaFinC3Scene extends EscenaJugable {
     this.crearAlex(790, 950, 'derecha');
     this.dibujarAyuda();
     if (tras === 'final343') { this.final(); return; }
+    if (r.get('c3_hecho')) { this.irA('rotulo', { titulo: 'Capítulo 4 · La circunstancia', subtitulo: 'Ortega y Gasset', despues: { escena: 'mananaC4' } }); return; }
     if (r.get('c3_pizarra')) { this.tiza.setText('¿Y tú qué piensas?'); this.ponerObjetivo('Habla con tus compañeros. (' + Estado.lista(r, 'c3_compis').length + '/4)'); return; }
     this.decir([
       'Primera hora. La pantalla azul ya está encendida cuando Alex entra.',
@@ -819,8 +820,8 @@ class AulaFinC3Scene extends EscenaJugable {
     else lineas.push('El móvil de empresa vibra: «Irene: ¿Y bien?». Alex escribe: «Todavía lo estoy pensando. Es lo que hacemos aquí».');
     lineas.push('En el móvil personal, un mensaje de un número desconocido: «Bien hecho, Eco. Ahora te toca salvar tu circunstancia. —J. M.».');
     this.decir(lineas, () => this.irA('rotulo', {
-      titulo: 'Fin del capítulo 3', subtitulo: 'Capítulo 4 · Ortega y Gasset: próximamente',
-      despues: { escena: 'inicio' }
+      titulo: 'Fin del capítulo 3', subtitulo: 'Los ídolos',
+      despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 4 · La circunstancia', subtitulo: 'Ortega y Gasset', despues: { escena: 'mananaC4' } } }
     }));
   }
 }

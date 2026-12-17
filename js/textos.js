@@ -486,10 +486,95 @@ const TEXTOS = {
       "por fin el horizonte se nos aparece otra vez libre, aunque no esté aclarado, por fin nuestras naves pueden otra vez zarpar, desafiando cualquier peligro, toda aventura del cognoscente está otra vez permitida, el mar, nuestro mar, está otra vez abierto, tal vez no haya habido jamás mar tan abierto."
     ],
     claves: []
+  },
+  // ---------- Ortega y Gasset (textos del cuadernillo PAU) ----------
+  orte_punto_vista: {
+    titulo: "La doctrina del punto de vista", ref: "El tema de nuestro tiempo, cap. X", autor: 'Ortega',
+    frases: [
+      "Desde distintos puntos de vista, dos hombres miran el mismo paisaje. Sin embargo, no ven lo mismo. La distinta situación hace que el paisaje se organice ante ambos de distinta manera.",
+      "Lo que para uno ocupa el primer término y acusa con vigor todos sus detalles, para el otro se halla en el último, y queda oscuro y borroso. Además, como las cosas puestas unas detrás se ocultan en todo o en parte, cada uno de ellos percibirá porciones del paisaje que al otro no llegan.",
+      "¿Tendría sentido que cada cual declarase falso el paisaje ajeno? Evidentemente, no; tan real es el uno como el otro. Pero tampoco tendría sentido que, puestos de acuerdo, en vista de no coincidir sus paisajes, los juzgasen ilusorios. Esto supondría que hay un tercer paisaje auténtico, el cual no se halla sometido a las mismas condiciones que los otros dos.",
+      "Ahora bien, ese paisaje arquetipo no existe ni puede existir. La realidad cósmica es tal, que sólo puede ser vista bajo una determinada perspectiva. La perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización. Una realidad que vista desde cualquier punto resultase siempre idéntica es un concepto absurdo.",
+      "Lo que acontece con la visión corpórea se cumple igualmente en todo lo demás. Todo conocimiento es desde un punto de vista determinado. La species aeternitatis, de Spinoza, el punto de vista ubicuo, absoluto, no existe propiamente: es un punto de vista ficticio y abstracto.",
+      "Cada vida es un punto de vista sobre el universo. En rigor, lo que ella ve no lo puede ver otra. Cada individuo, persona, pueblo, época es un órgano insustituible para la conquista de la verdad.",
+      "La sola perspectiva falsa es esa que pretende ser la única. Dicho de otra manera: lo falso es la utopía, la verdad no localizada, vista desde «lugar ninguno». El utopista —y esto ha sido en esencia el racionalismo— es el que más yerra, porque es el hombre que no se conserva fiel a su punto de vista, que deserta de su puesto.",
+      "[...]",
+      "De esta manera, la peculiaridad de cada ser, su diferencia individual, lejos de estorbarle para captar la verdad, es precisamente el órgano por el cual puede ver la porción de realidad que le corresponde. La verdad integral sólo se obtiene articulando lo que el prójimo ve con lo que yo veo, y así sucesivamente. Cada individuo es un punto de vista esencial."
+    ],
+    claves: [
+      ["La perspectiva", "No deforma la realidad: la organiza. Es uno de sus componentes."],
+      ["Ni racionalismo ni relativismo", "No hay un «tercer paisaje» desde ningún sitio, pero el paisaje ajeno tampoco es falso."],
+      ["La verdad integral", "Se teje articulando lo que yo veo con lo que ve el prójimo."]
+    ]
+  },
+  orte_paisaje_frag: {
+    titulo: "Dos hombres miran el mismo paisaje", ref: "El tema de nuestro tiempo, cap. X", autor: 'Ortega', fragmento: true,
+    frases: [
+      "Desde distintos puntos de vista, dos hombres miran el mismo paisaje. Sin embargo, no ven lo mismo.",
+      "La distinta situación hace que el paisaje se organice ante ambos de distinta manera.",
+      "Además, como las cosas puestas unas detrás se ocultan en todo o en parte, cada uno de ellos percibirá porciones del paisaje que al otro no llegan.",
+      "¿Tendría sentido que cada cual declarase falso el paisaje ajeno? Evidentemente, no; tan real es el uno como el otro.",
+      "Pero tampoco tendría sentido que, puestos de acuerdo, en vista de no coincidir sus paisajes, los juzgasen ilusorios. Esto supondría que hay un tercer paisaje auténtico, el cual no se halla sometido a las mismas condiciones que los otros dos.",
+      "Ahora bien, ese paisaje arquetipo no existe ni puede existir. La realidad cósmica es tal, que sólo puede ser vista bajo una determinada perspectiva.",
+      "La perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización.",
+      "Una realidad que vista desde cualquier punto resultase siempre idéntica es un concepto absurdo."
+    ],
+    claves: []
+  },
+  orte_relativismo: {
+    titulo: "Relativismo y racionalismo", ref: "El tema de nuestro tiempo, cap. III", autor: 'Ortega',
+    frases: [
+      "Late bajo todo lo dicho la suposición de que existe una íntima afinidad entre los sistemas científicos y las generaciones o épocas. ¿Quiere esto decir que la ciencia, y especialmente la filosofía, sea un conjunto de convicciones que sólo valen como verdad para un determinado tiempo? Si aceptamos de esta suerte el carácter transitorio de toda verdad, quedaremos enrolados en las huestes de la doctrina «relativista», que es una de las más típicas emanaciones del siglo XIX.",
+      "Bajo el nombre «verdad» se oculta un problema sumamente dramático. La verdad, el reflejar adecuadamente lo que las cosas son, se obliga a ser una e invariable. Mas la vida humana, en su multiforme desarrollo, es decir, en la historia, ha cambiado constantemente de opinión, consagrando como «verdad» la que adoptaba en cada caso. ¿Cómo compaginar lo uno con lo otro?",
+      "Cada individuo posee sus propias convicciones, más o menos duraderas, que son «para» él la verdad. En ellas enciende su hogar íntimo, que le mantiene cálido sobre el haz de la existencia. «La» verdad, pues, no existe: no hay más que verdades «relativas» a la condición de cada sujeto. Tal es la doctrina «relativista».",
+      "Pero esta renuncia a la verdad, tan gentilmente hecha por el relativismo, es más difícil de lo que parece a primera vista. En primer lugar, si no existe la verdad, no puede el relativismo tomarse a sí mismo en serio. En segundo lugar, la fe en la verdad es un hecho radical de la vida humana: si la amputamos queda ésta convertida en algo ilusorio y absurdo. El relativismo es, a la postre, escepticismo, y el escepticismo, justificado como objeción a toda teoría, es una teoría suicida.",
+      "Más hondamente fluye desde el Renacimiento por los senos del alma europea la tendencia antagónica: el racionalismo. Siguiendo un procedimiento inverso, el racionalismo, para salvar la verdad, renuncia a la vida.",
+      "Siendo la verdad una, absoluta e invariable, no puede ser atribuida a nuestras personas individuales, corruptibles y mudadizas. Habrá que suponer, más allá de las diferencias que entre los hombres existen, una especie de sujeto abstracto, común al europeo y al chino, al contemporáneo de Pericles y al caballero de Luis XIV. Descartes llamó a ese nuestro fondo común, exento de variaciones y peculiaridades individuales, «la razón», y Kant, «el ente racional».",
+      "Nótese bien la escisión ejecutada en nuestra persona. De un lado queda todo lo que vital y concretamente somos, nuestra realidad palpitante e histórica. De otro, ese núcleo racional que nos capacita para alcanzar la verdad, pero que, en cambio, no vive, espectro irreal que se desliza inmutable al través del tiempo.",
+      "[...]",
+      "Desde el punto de vista del racionalismo, la historia, con sus incesantes peripecias, carece de sentido, y es propiamente la historia de los estorbos puestos a la razón para manifestarse. El racionalismo es antihistórico. [...] La historia sería sustancialmente la historia de los errores humanos. No cabe actitud más antihistórica, más antivital."
+    ],
+    claves: [
+      ["Relativismo", "Para salvar la vida, renuncia a la verdad. Acaba en escepticismo: una «teoría suicida»."],
+      ["Racionalismo", "Para salvar la verdad, renuncia a la vida: inventa un sujeto abstracto, sin historia."],
+      ["El tema de nuestro tiempo", "Ni una cosa ni la otra: convertir la razón pura en razón vital."]
+    ]
+  },
+  orte_ser: {
+    titulo: "Sobre la historia del ser", ref: "Apuntes para un comentario al «Banquete» de Platón", autor: 'Ortega',
+    frases: [
+      "Para el hombre existir es encontrarse teniendo que ser aquí y ahora. Aquí y ahora, a su vez, son meras abreviaturas simbólicas que designan el mundo en que vivimos, el cual no es cualquiera, no nos es dado elegirlo, sino que es precisamente este de aquí y de ahora.",
+      "Este mundo no se compone de cuerpos físicos. La física es una ciencia maravillosa, pero no es más que una ciencia. El mundo se compone de todo y solo lo que nos afecta o importa positiva o negativamente. [...] El sentido primordial de ser es ser-nos.",
+      "No se trata, como creía el idealismo subjetivista, de que esta flor nos es porque la vemos ahora o porque ayer pensamos en ella. En tal caso no sería flor, sino «visión-de-flor», «pensamiento-de-flor». Mas la verdad es lo contrario: percibir la flor o pensar en ella es estarnos siendo esta flor efectivamente esta flor.",
+      "El mundo nos es y nosotros somos al mundo —queramos o no.",
+      "Este carácter en que, por lo pronto, consiste el mundo —su ser-me— me llevó, hace más de treinta años, a buscar otro término con que designarlo, ya que el vocablo «mundo» había significado siempre en filosofía «lo que no consiste en referencia a mí». Le llamé circunstancia.",
+      "El conjunto de lo que nos está afectando y nos está importando —positiva o negativamente— y en afrontar lo cual consiste nuestra vida de cada instante, es lo que el hombre cualquiera llama «las circunstancias» o «la circunstancia».",
+      "Antes las circunstancias parecían darse en el mundo («se da la circunstancia...»); ahora es el mundo quien se da en la circunstancia, quien consiste en circunstancias. Ello nos obliga a prescindir del término «cosas», que, más que ningún otro, intercepta nuestra visión de la realidad."
+    ],
+    claves: [
+      ["Ser-nos", "Ser es, ante todo, lo que nos afecta e importa: el mundo vivido, no el de la física."],
+      ["Ni idealismo ni realismo", "Ni la flor es solo mi pensamiento, ni es una cosa ajena a mí: el mundo nos es y somos al mundo."],
+      ["Circunstancia", "El mundo en cuanto referido a mí: lo que me afecta y en afrontar lo cual consiste mi vida."]
+    ]
+  },
+  orte_ser_frag: {
+    titulo: "Sobre la historia del ser (fragmento)", ref: "Apuntes para un comentario al «Banquete» de Platón", autor: 'Ortega', fragmento: true,
+    frases: [
+      "Para el hombre existir es encontrarse teniendo que ser aquí y ahora.",
+      "Aquí y ahora [...] designan el mundo en que vivimos, el cual no es cualquiera, no nos es dado elegirlo, sino que es precisamente este de aquí y de ahora.",
+      "Este mundo no se compone de cuerpos físicos. La física es una ciencia maravillosa, pero no es más que una ciencia.",
+      "El mundo se compone de todo y solo lo que nos afecta o importa positiva o negativamente.",
+      "No se trata, como creía el idealismo subjetivista, de que esta flor nos es porque la vemos ahora o porque ayer pensamos en ella. En tal caso no sería flor, sino «visión-de-flor».",
+      "El mundo nos es y nosotros somos al mundo —queramos o no.",
+      "[...]",
+      "Le llamé circunstancia."
+    ],
+    claves: []
   }
+
 };
 
-const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas', 'desc_med1', 'desc_med2'];
+const ORDEN_TEXTOS = ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica', 'fedon_igual', 'fedon_recordar', 'desc_reglas', 'desc_med1', 'desc_med2', 'niet_110', 'niet_125', 'niet_343', 'niet_355', 'niet_razon1', 'niet_razon2', 'niet_razon3', 'niet_razon4', 'niet_razon5', 'niet_razon6', 'orte_punto_vista', 'orte_ser', 'orte_relativismo'];
 
 // ---------- Preguntas de los puzles de subrayar ----------
 // ---------- Capítulo 3 · Nietzsche ----------
@@ -516,6 +601,23 @@ const SUBRAYAR_343 = [
   { p: '¿Por qué los muchos no se han enterado todavía?', c: [2], pista: 'El acontecimiento es demasiado grande y remoto.' },
   { p: '¿Qué tendrá que desmoronarse con esa fe?', c: [3], pista: 'Por ejemplo, toda nuestra moral...' },
   { p: '¿Cómo lo viven los espíritus libres?', c: [5, 6], pista: 'Una aurora nueva, un mar abierto.' }
+];
+
+// ---------- Capítulo 4 · Ortega ----------
+const SUBRAYAR_PAISAJE = [
+  { p: '¿Qué les pasa a los dos hombres que miran el mismo paisaje?', c: [0], pista: 'Miran lo mismo, pero...' },
+  { p: '¿Por qué cada uno ve partes que el otro no ve?', c: [2], pista: 'Unas cosas tapan a otras.' },
+  { p: '¿Qué error sería el del relativista: declarar falso el paisaje del otro?', c: [3], pista: 'Tan real es el uno como el otro.' },
+  { p: '¿Y el del racionalista: suponer un «tercer paisaje» verdadero?', c: [4], pista: 'Un paisaje sin condiciones, visto desde ningún sitio.' },
+  { p: '¿Cuál es la idea principal del texto?', c: [6], pista: 'La perspectiva no deforma la realidad: la...' }
+];
+
+const SUBRAYAR_SER = [
+  { p: '¿Qué es existir, para el hombre?', c: [0], pista: 'Encontrarse teniendo que ser...' },
+  { p: '¿De qué se compone el mundo en que vivimos?', c: [3], pista: 'No de cuerpos físicos, sino de lo que nos afecta.' },
+  { p: '¿Dónde critica Ortega al idealismo?', c: [4], pista: 'La flor no es solo «visión-de-flor».' },
+  { p: '¿Qué frase resume la relación entre el yo y el mundo?', c: [5], pista: 'Nos es, y somos a él.' },
+  { p: '¿Qué nombre le da Ortega a ese mundo referido a mí?', c: [7], pista: 'Una palabra que usamos todos los días.' }
 ];
 
 // El esquema roto de Marín sobre el §110

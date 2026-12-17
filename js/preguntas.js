@@ -156,6 +156,22 @@ const PREGUNTAS_NOTAS = {
     { p: '¿Qué hace la «filosofía del martillo»?', ops: ['Golpea los ídolos para ver que están huecos', 'Construye un sistema sólido y definitivo', 'Defiende los valores tradicionales'] },
     { p: 'Para Nietzsche, ¿qué viene después de destruir?', ops: ['Crear valores nuevos', 'Volver a los antiguos', 'No hacer nada'] }
   ],
+  perspectiva_ortega: [
+    { p: 'Para Ortega, ¿qué hace la perspectiva con la realidad?', ops: ['La organiza', 'La deforma', 'La copia sin cambiar nada'] },
+    { p: '¿Cómo se alcanza la verdad integral?', ops: ['Juntando lo que ven distintas perspectivas', 'Eligiendo la perspectiva de la mayoría', 'Mirando desde ningún sitio'] }
+  ],
+  racionalismo_relativismo: [
+    { p: 'Según Ortega, ¿qué hace el relativismo?', ops: ['Renuncia a la verdad para salvar la vida', 'Renuncia a la vida para salvar la verdad', 'Une vida y verdad'] },
+    { p: '¿Qué sujeto inventa el racionalismo?', ops: ['Un sujeto puro, igual en todas las épocas', 'Un sujeto distinto en cada época', 'Ninguno: no le hace falta'] }
+  ],
+  realidad_radical: [
+    { p: 'Para Ortega, ¿cuál es la realidad radical?', ops: ['La vida de cada uno', 'El yo que piensa', 'Las cosas del mundo'] },
+    { p: '¿Qué contesta Ortega al «pienso, luego existo»?', ops: ['Vivo, luego existo', 'Dudo, luego existo', 'Siento, luego existo'] }
+  ],
+  circunstancia: [
+    { p: '¿Qué es la circunstancia?', ops: ['El mundo en cuanto me afecta', 'Una cosa que existe sin mí', 'Lo que yo imagino'] },
+    { p: 'Dentro de la circunstancia, ¿hay libertad?', ops: ['Sí: un margen para decidir', 'No: todo está decidido', 'Solo si la elegimos nosotros'] }
+  ],
   perspectivismo: [
     { p: 'Según Nietzsche, ¿qué es todo conocimiento?', ops: ['Una interpretación', 'Una copia exacta del mundo', 'Un recuerdo de las Ideas'] },
     { p: '¿Qué idea resume el perspectivismo?', ops: ['No hay hechos, solo interpretaciones', 'Todo lo que existe es materia en movimiento', 'La verdad es la misma para cualquiera'] }

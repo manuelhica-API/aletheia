@@ -583,7 +583,7 @@ const APUNTES = [
       },
       {
         id: 'ort_2', titulo: 'Ni realismo ni idealismo',
-        requisito: r => !!r.get('c4_inicio'), cuando: 'Capítulo 4',
+        requisito: r => !!r.get('c4_cafe'), cuando: 'Tras el café',
         paginas: [
           { titulo: 'La vida no es una cosa',
             texto: 'La razón físico-matemática sirve para los astros, pero se detiene ante la vida humana. El ser humano no es una cosa: «el hombre no tiene naturaleza, sino que tiene historia».\n\nHacen falta categorías nuevas para pensar la vida.' },
@@ -600,7 +600,7 @@ const APUNTES = [
       },
       {
         id: 'ort_3', titulo: 'La realidad radical',
-        requisito: r => !!r.get('c4_inicio'), cuando: 'Capítulo 4',
+        requisito: r => !!r.get('c4_cafe'), cuando: 'Tras el café',
         paginas: [
           { titulo: 'La realidad radical',
             texto: 'La filosofía es «el conocimiento del universo o cuanto hay». Lo primero que no admite duda no es el cogito, sino la vida, que «incluye, además del sujeto, el mundo».\n\nLa realidad radical es mi vida, la de cada uno. En ella radican el yo y las cosas.' },
@@ -617,7 +617,7 @@ const APUNTES = [
       },
       {
         id: 'ort_4', titulo: 'Raciovitalismo',
-        requisito: r => !!r.get('c4_inicio'), cuando: 'Capítulo 4',
+        requisito: r => !!r.get('c4_mirador'), cuando: 'Tras el mirador',
         paginas: [
           { titulo: 'Razón pura y razón vital',
             texto: 'Desde Grecia, la razón busca lo inmutable. Sirve para la naturaleza, pero no para la vida, que es cambiante y temporal.\n\n«Mi ideología no va contra la razón, va solo contra el racionalismo». El tema de nuestro tiempo: convertir la razón pura en razón vital.' },
@@ -634,7 +634,7 @@ const APUNTES = [
       },
       {
         id: 'ort_5', titulo: 'Ideas y creencias',
-        requisito: r => !!r.get('c4_inicio'), cuando: 'Capítulo 4',
+        requisito: r => !!r.get('c4_historia'), cuando: 'Tras la clase de Historia',
         paginas: [
           { titulo: 'La razón histórica',
             texto: 'Como el ser humano tiene historia y no naturaleza, la razón vital es razón histórica: comprende cada hecho en su contexto, en su devenir. Es una razón narrativa.\n\n«Vivir es no tener más remedio que razonar ante la inexorable circunstancia».' },
