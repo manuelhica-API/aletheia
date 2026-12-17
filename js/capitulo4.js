@@ -80,8 +80,8 @@ class MiradorScene extends EscenaJugable {
   constructor() { super('mirador'); }
 
   preload() {
-    this.load.image('mirador', 'assets/mirador.png');
-    this.load.image('mirador_vista', 'assets/mirador_vista.png');
+    this.load.image('mirador', 'assets/mirador.jpg');
+    this.load.image('mirador_vista', 'assets/mirador_vista.jpg');
     this.cargarAlex();
     ['ines', 'carla', 'dani', 'alumno', 'alumna'].forEach(n => this.cargarPersonaje(n, n + '.png'));
   }
@@ -321,7 +321,7 @@ class CafeC4Scene extends EscenaJugable {
   constructor() { super('cafeC4'); }
 
   preload() {
-    this.load.image('cafe_libreria', 'assets/cafe_libreria.png');
+    this.load.image('cafe_libreria', 'assets/cafe_libreria.jpg');
     this.cargarAlex();
     this.cargarPersonaje('marin', 'marin.png');
   }
