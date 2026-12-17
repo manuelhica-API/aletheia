@@ -463,9 +463,6 @@ class CafeC4Scene extends EscenaJugable {
 
   salir() {
     if (!this.registry.get('c4_cafe')) { this.decir(['Alex: No he venido hasta aquí para irme sin hablar con él.']); return; }
-    this.irA('rotulo', {
-      titulo: 'Capítulo 4 · continuará', subtitulo: 'Próximamente: la clase de Historia, NEXUS y el sueño',
-      despues: { escena: 'inicio' }
-    });
+    this.irA('rotulo', { titulo: 'El lunes', subtitulo: 'Clase de Historia', despues: { escena: 'historiaC4' } });
   }
 }
