@@ -289,9 +289,385 @@ const APUNTES = [
       ]
     }
   },
-  { id: 'descartes', titulo: 'Descartes', cerrado: 'Más adelante' },
-  { id: 'nietzsche', titulo: 'Nietzsche', cerrado: 'Más adelante' },
-  { id: 'ortega', titulo: 'Ortega y Gasset', cerrado: 'Más adelante' }
+  {
+    id: 'descartes',
+    titulo: 'Descartes',
+    subtitulo: '¿Hay algo de lo que no se pueda dudar?',
+    atributo: 'teoria',
+    tope: 1.5,
+    cerrado: 'Capítulo 2',
+    abierto: r => !!r.get('c2_despierto'),
+    lecciones: [
+      {
+        id: 'des_1', titulo: 'La modernidad',
+        requisito: r => !!r.get('c2_despierto'), cuando: 'Capítulo 2',
+        paginas: [
+          { titulo: 'El Renacimiento',
+            texto: 'El pensamiento moderno nace enfrentándose a la cultura medieval. El Renacimiento es un periodo de transición: vuelve a los clásicos griegos, pero ya no los lee al servicio de la fe.\n\nEmpieza un largo proceso de secularización: la filosofía se separa de la teología, la razón de la fe.' },
+          { titulo: 'La Reforma',
+            texto: 'En 1517 Lutero clava sus 95 tesis en Wittenberg: comienza la Reforma protestante y el cristianismo occidental se rompe.\n\nEn los países protestantes la Iglesia queda subordinada al Estado. La Reforma será uno de los desencadenantes del absolutismo.' },
+          { titulo: 'La Revolución científica',
+            texto: 'Copérnico propone el heliocentrismo y la imagen del mundo cambia: del cosmos finito y cerrado del Medievo al universo infinito y abierto de la modernidad.\n\nGalileo, Kepler y Newton traen una ciencia nueva, basada en las matemáticas y la experimentación.' },
+          { titulo: 'Sin suelo firme',
+            texto: 'La Escolástica se apoyaba en dos autoridades, Aristóteles y Tomás de Aquino, aceptadas por tradición. Al derrumbarse, la filosofía pierde su punto de apoyo.\n\nYa no basta con descubrimientos sueltos: hace falta un nuevo criterio de verdad. Ese será el problema de Descartes.' }
+        ],
+        test: [
+          { p: '¿Qué hecho suele considerarse el inicio de la Reforma protestante?', o: ['La caída de Constantinopla en manos turcas', 'Las 95 tesis de Lutero', 'El juicio de la Inquisición a Galileo'], c: 1 },
+          { p: '¿Qué cambio trae el heliocentrismo?', o: ['Del cosmos cerrado al universo abierto', 'Del universo infinito a un cosmos finito y ordenado', 'Ninguno: confirma a Ptolomeo'], c: 0 },
+          { p: '¿Qué necesita la filosofía cuando cae la Escolástica?', o: ['Volver a leer a Aristóteles con más cuidado', 'Más autoridades religiosas que la respalden', 'Un nuevo criterio de verdad'], c: 2 }
+        ]
+      },
+      {
+        id: 'des_2', titulo: 'El racionalismo',
+        requisito: r => !!r.get('c2_despierto'), cuando: 'Capítulo 2',
+        paginas: [
+          { titulo: 'Vida',
+            texto: 'Nació en 1596 y estudió en el colegio jesuita de La Flèche, según los principios de la Escolástica.\n\nDe 1628 a 1649 vivió en Holanda, el país más tolerante de la época. Murió en Estocolmo en 1650, siendo profesor de la reina Cristina de Suecia.' },
+          { titulo: 'La filosofía moderna',
+            texto: 'Con el Discurso del método (1637) empieza la filosofía moderna. Su rasgo principal es la autonomía de la razón: no la limita ninguna instancia exterior (tradición, autoridad, fe), y es el tribunal supremo de lo verdadero y de lo justo.\n\nAdemás, está muy unida al triunfo de la ciencia moderna.' },
+          { titulo: 'Racionalismo y empirismo',
+            texto: 'Descartes inaugura el racionalismo (Spinoza, Leibniz, Malebranche), frente al empirismo inglés.\n\nLa diferencia está en el origen del conocimiento: para el empirismo, todo procede de los sentidos; para el racionalismo, el conocimiento válido procede de la razón misma.' }
+        ],
+        test: [
+          { p: '¿Qué obra marca el inicio de la filosofía moderna?', o: ['Las Meditaciones metafísicas', 'Los Principios de la filosofía', 'El Discurso del método'], c: 2 },
+          { p: 'Para el racionalismo, el conocimiento válido procede…', o: ['De la razón misma', 'De los sentidos', 'De la tradición y la autoridad'], c: 0 },
+          { p: '¿Qué significa la autonomía de la razón?', o: ['Que la razón debe obedecer a la fe', 'Que ninguna autoridad externa la limita', 'Que la razón no sirve para la moral ni la política'], c: 1 }
+        ]
+      },
+      {
+        id: 'des_3', titulo: 'El método',
+        requisito: r => (r.get('c2_lab') || 0) >= 6, cuando: 'Tras el laboratorio',
+        paginas: [
+          { titulo: 'Una sola razón',
+            texto: 'Para Descartes, todas las ciencias son una sola sabiduría, porque la razón es una sola. La filosofía es como un árbol: las raíces son la metafísica, el tronco la física y las ramas las demás ciencias (medicina, mecánica y moral).\n\nSi la razón es única, también puede serlo el método.' },
+          { titulo: 'Intuición y deducción',
+            texto: 'Hay dos modos de conocer. La intuición capta de golpe, sin error posible, las naturalezas simples: «un concepto no dudoso de la mente pura y atenta».\n\nLa deducción recorre las conexiones entre intuiciones: no es más que una cadena de intuiciones.' },
+          { titulo: 'Las cuatro reglas',
+            texto: 'Evidencia: no admitir nada que no sea claro y distinto, evitando la precipitación y la prevención.\nAnálisis: dividir cada dificultad en partes simples.\nSíntesis: ascender en orden de lo simple a lo complejo.\nEnumeración: revisar todo para no omitir nada.' },
+          { titulo: 'Un modelo matemático',
+            texto: 'Análisis y síntesis reproducen el movimiento del conocimiento: bajar hasta lo simple y reconstruir desde ahí lo complejo.\n\nHasta entonces la razón solo se había usado así en matemáticas, con resultados admirables. Descartes quiere aplicar ese método a todo el saber.' }
+        ],
+        test: [
+          { p: '¿Qué capta la intuición?', o: ['Las naturalezas simples', 'Las largas cadenas de razonamientos', 'Los datos que nos llegan por los sentidos'], c: 0 },
+          { p: '¿Qué regla pide no omitir nada?', o: ['La evidencia', 'La síntesis, de lo simple a lo complejo', 'La enumeración'], c: 2 },
+          { p: 'Precipitación y prevención son errores contra la regla de…', o: ['La síntesis, que ordena de lo simple a lo complejo', 'La evidencia', 'El análisis, que divide cada dificultad'], c: 1 }
+        ]
+      },
+      {
+        id: 'des_4', titulo: 'La duda y el cogito',
+        requisito: r => (r.get('c2_biblio') || 0) >= 4, cuando: 'Tras la biblioteca',
+        paginas: [
+          { titulo: 'La duda metódica',
+            texto: 'Para construir el edificio del saber hace falta un cimiento absolutamente cierto. Por eso Descartes elimina todo aquello de lo que se pueda dudar.\n\nNo es escepticismo: duda para encontrar la verdad. Es la labor de «desescombro» del análisis.' },
+          { titulo: 'Tres niveles de duda',
+            texto: 'Los sentidos: a veces nos engañan, y no conviene fiarse de quien nos ha engañado una vez.\nEl sueño: no hay señales seguras para distinguir el sueño de la vigilia.\nEl genio maligno: un ser poderoso podría engañarme incluso en las matemáticas.\n\nCada nivel es más radical que el anterior.' },
+          { titulo: 'Pienso, luego existo',
+            texto: 'Llegado a la duda universal, Descartes encuentra una verdad inmune a toda duda: si dudo, si me engañan, es que existo. «Cogito, ergo sum».\n\nPuedo dudar de todo, menos de que dudo. Y soy una cosa que piensa: que duda, entiende, afirma, niega, quiere, imagina y siente.' },
+          { titulo: 'El criterio de verdad',
+            texto: 'El cogito no es solo la primera verdad: es el modelo de toda verdad. ¿Por qué es indudable? Porque lo percibo con toda claridad y distinción.\n\nDe ahí el criterio: será verdadero todo lo que perciba con igual claridad y distinción.' }
+        ],
+        test: [
+          { p: '¿Para qué duda Descartes?', o: ['Para demostrar que nada es cierto', 'Para encontrar una verdad indudable', 'Para criticar a la Iglesia'], c: 1 },
+          { p: '¿Qué nivel de duda alcanza incluso a las matemáticas?', o: ['El genio maligno', 'Los sentidos', 'El argumento del sueño'], c: 0 },
+          { p: '¿Cuál es el criterio de verdad cartesiano?', o: ['La utilidad para la vida práctica', 'El acuerdo de todos los sabios', 'La claridad y la distinción de las ideas'], c: 2 }
+        ]
+      },
+      {
+        id: 'des_5', titulo: 'Las tres sustancias',
+        requisito: r => !!r.get('c2_servidores'), cuando: 'Tras NEXUS',
+        paginas: [
+          { titulo: 'El problema',
+            texto: 'Tengo una verdad: existo como cosa que piensa. Pero ¿existe algo fuera de mi pensamiento? Descartes tiene que deducir la realidad a partir del pensamiento.\n\nSolo cuenta con dos elementos: el pensar y las ideas que piensa. Desde Descartes la filosofía es idealista: pensamos ideas, no cosas.' },
+          { titulo: 'Tres tipos de ideas',
+            texto: 'Adventicias: parecen venir de fuera (caballo, árbol).\nFacticias: las construye la mente (caballo alado).\nInnatas: las posee el pensamiento por sí mismo (pensamiento, existencia).\n\nEntre las innatas está la idea de infinito, que Descartes identifica con Dios.' },
+          { titulo: 'Dios',
+            texto: 'Tres argumentos: la idea de infinito necesita una causa infinita; yo, imperfecto, no puedo ser causa de mí mismo; y el argumento ontológico: un ser perfecto no puede carecer de existencia, igual que un triángulo no puede carecer de tres lados.' },
+          { titulo: 'El mundo',
+            texto: 'Dios es bueno y veraz: no permitiría que me engañe al creer que el mundo existe. Luego el mundo existe.\n\nPero solo garantiza las cualidades primarias, extensión y movimiento. Colores, sabores y sonidos (cualidades secundarias) no están en las cosas.' }
+        ],
+        test: [
+          { p: '¿Qué tipo de idea es la de un caballo alado?', o: ['Innata, porque la mente la posee sola', 'Facticia', 'Adventicia, porque viene de fuera'], c: 1 },
+          { p: '¿Qué garantiza que el mundo existe?', o: ['La veracidad de Dios', 'Los sentidos', 'Las leyes de la nueva ciencia de Galileo'], c: 0 },
+          { p: 'Según Descartes, ¿qué hay realmente en los cuerpos?', o: ['Colores, sabores y sonidos', 'Formas sustanciales, como decía Aristóteles', 'Extensión, figura y movimiento'], c: 2 }
+        ]
+      },
+      {
+        id: 'des_6', titulo: 'Dualismo y balance',
+        requisito: r => !!r.get('c2_hecho'), cuando: 'Fin del cap. 2',
+        paginas: [
+          { titulo: 'Sustancias y atributos',
+            texto: 'Sustancia es lo que existe sin necesitar de otra cosa. Hay tres: Dios o sustancia infinita (atributo: infinitud), el yo o sustancia pensante (pensamiento) y los cuerpos o sustancia extensa (extensión).\n\nLos modos son sus modificaciones: dudar, imaginar, sentir… o la anchura y el volumen.' },
+          { titulo: 'Dualismo antropológico',
+            texto: 'Alma y cuerpo son dos sustancias independientes: un dualismo más radical que el de Platón.\n\n¿Por qué? La ciencia moderna ve el mundo material como una máquina determinista. Para salvar la libertad, Descartes pone el alma fuera de la materia.' },
+          { titulo: 'Todo gracias a Dios',
+            texto: 'Descartes consigue su propósito a medias: desde el yo, lo más simple, deduce el mundo, lo más complejo.\n\nPero necesita un intermediario, Dios, como garantía. Al final no está claro si todo se deduce del yo o de Dios: en la filosofía cartesiana, todo acaba siendo «gracias a Dios».' }
+        ],
+        test: [
+          { p: '¿Cuál es el atributo de la sustancia pensante?', o: ['La extensión', 'El pensamiento', 'La infinitud'], c: 1 },
+          { p: '¿Por qué separa Descartes alma y cuerpo?', o: ['Para salvar la libertad', 'Porque así lo enseña la Biblia', 'Para explicar cómo se mueven los órganos'], c: 0 },
+          { p: '¿Por qué consigue su propósito solo a medias?', o: ['Porque no llega a encontrar ninguna verdad', 'Porque al final rechaza su propio método', 'Porque necesita a Dios como garantía'], c: 2 }
+        ]
+      }
+    ],
+    modelo: {
+      titulo: 'Comentario resuelto',
+      pregunta: 'Meditaciones, II. Cuestión 1: identifique y explique las ideas y el problema filosófico del texto.',
+      intro: 'La primera cuestión del comentario, resuelta con el texto de la Meditación segunda.\n\nFíjate en el orden: el problema, las ideas secundarias (los niveles de duda) y la idea principal, siempre con su línea.',
+      partes: [
+        { etiqueta: 'El texto', nota: 'Meditaciones metafísicas, II (fragmento).',
+          texto: '¿Acaso no soy yo el mismo que duda casi de todo, que entiende, sin embargo, ciertas cosas […]? ¿Hay algo de esto que no sea tan verdadero como es cierto que soy, que existo, aun en el caso de que estuviera siempre dormido, y de que quien me ha dado el ser empleara todas sus fuerzas en burlarme? […] Se me dirá, empero, que esas apariencias son falsas, y que estoy durmiendo. Concedo que así sea: de todas formas, es al menos muy cierto que me parece ver, oír, sentir calor, y eso es propiamente lo que en mí se llama sentir, y, así precisamente considerado, no es otra cosa que «pensar».' },
+        { etiqueta: 'El problema', nota: 'Nombra el problema y cómo lo aborda.',
+          texto: 'En este fragmento de la meditación segunda, Descartes aborda el problema filosófico del conocimiento a través de su célebre duda metódica, tal y como podemos ver en la línea 9 del texto donde dice «aunque pueda ocurrir (como he supuesto más arriba) que las cosas que imagino no sean verdaderas».' },
+        { etiqueta: 'Ideas secundarias', nota: 'Los tres niveles de duda, localizados.',
+          texto: 'En el texto podemos encontrar tres ideas secundarias, que se corresponden con los tres niveles de la duda metódica: la falacia de los sentidos (línea 13, «se me dirá, empero, que esas apariencias son falsas»), el argumento del sueño (línea 6, «aun en el caso de que estuviera siempre dormido») y el genio maligno (línea 7, «quien me ha dado el ser empleara todas sus fuerzas en burlarme»).' },
+        { etiqueta: 'La idea principal', nota: 'La salida de la duda: el cogito.',
+          texto: 'Y así llegamos a la idea principal del texto, la salida cartesiana a la duda metódica: el cogito ergo sum, la demostración de su existencia como cosa que piensa. Aunque un genio maligno me engañara en todo, como dice en la línea 17, «es al menos muy cierto que me parece ver, oír, sentir calor»: aunque no sea cierto lo que pienso, es indudable que yo lo pienso.' }
+      ]
+    }
+  },
+  {
+    id: 'nietzsche',
+    titulo: 'Nietzsche',
+    subtitulo: '¿Qué pasa cuando muere Dios?',
+    atributo: 'teoria',
+    tope: 1.5,
+    cerrado: 'Capítulo 3',
+    abierto: r => !!r.get('c3_manana'),
+    lecciones: [
+      {
+        id: 'nie_1', titulo: 'Vida y contexto',
+        requisito: r => !!r.get('c3_manana'), cuando: 'Capítulo 3',
+        paginas: [
+          { titulo: 'El filósofo del martillo',
+            texto: 'Nietzsche (1844-1900) hizo la crítica más radical de la cultura occidental: filosofía, religión, moral, ciencia.\n\nNo es irracional, sino a-racional: va contra la razón que deja fuera la vida. Con Marx y Freud forma parte de los «filósofos de la sospecha».' },
+          { titulo: 'Una vida a contracorriente',
+            texto: 'Hijo y nieto de pastores protestantes, acabó siendo ateo. Estudió Teología y Filología clásica y fue catedrático en Basilea muy joven.\n\nAmigo y después enemigo de Wagner. Enfermo desde joven, vivió como un nómada. En 1889 se hundió en la locura y murió en 1900.' },
+          { titulo: 'Las obras',
+            texto: 'El nacimiento de la tragedia, Humano, demasiado humano, La gaya ciencia (la muerte de Dios), Así habló Zaratustra, Más allá del bien y del mal, La genealogía de la moral y El crepúsculo de los ídolos, subtitulado «Cómo se filosofa con el martillo».' }
+        ],
+        test: [
+          { p: '¿Por qué se dice que Nietzsche es a-racional y no irracional?', o: ['Porque nunca escribió sobre la razón', 'Porque critica la razón que olvida la vida', 'Porque era un científico'], c: 1 },
+          { p: '¿Con quiénes forma el grupo de los «filósofos de la sospecha»?', o: ['Marx y Freud', 'Kant y Hegel, los grandes idealistas', 'Platón y Descartes, los padres del dualismo'], c: 0 },
+          { p: '¿Qué obra lleva el subtítulo «Cómo se filosofa con el martillo»?', o: ['La gaya ciencia', 'Así habló Zaratustra', 'El crepúsculo de los ídolos'], c: 2 }
+        ]
+      },
+      {
+        id: 'nie_2', titulo: 'Voluntad de poder',
+        requisito: r => !!r.get('c3_aula'), cuando: 'Tras el aula',
+        paginas: [
+          { titulo: 'Apolo y Dioniso',
+            texto: 'En El nacimiento de la tragedia, la cultura griega nace de dos fuerzas: lo apolíneo (orden, medida, límite) y lo dionisíaco (el flujo de la vida que rompe todos los límites).\n\nCon Sócrates llega la decadencia: el predominio del hombre teórico, incapaz de captar la vida.' },
+          { titulo: 'La vida',
+            texto: 'La vida no es solo biología: es devenir, instinto, fuerza creadora, riesgo, lucha y superación.\n\nSu esencia es la voluntad de poder: el impulso que empuja a todo lo vivo a crecer y a superarse, creando formas nuevas a partir de la destrucción de las viejas.' },
+          { titulo: 'Verdad y error',
+            texto: 'Lo importante no es si un juicio es verdadero, sino si favorece la vida. «La verdad es aquella clase de error sin la cual una determinada especie de seres vivos no podría vivir».\n\nEl ser humano es un animal de sentido: la vida no tiene finalidad en sí, y él le añade el sentido.' }
+        ],
+        test: [
+          { p: '¿Qué representa lo dionisíaco?', o: ['El orden, la luz y la medida', 'La vida que rompe los límites', 'La razón teórica'], c: 1 },
+          { p: '¿Qué es la voluntad de poder?', o: ['El impulso de la vida a superarse', 'El deseo de mandar sobre otros en política', 'La obediencia a la moral'], c: 0 },
+          { p: 'Para Nietzsche, el valor de un juicio depende de…', o: ['Que sea lógicamente correcto', 'Lo antiguo y respetado que sea', 'Que favorezca o no la vida'], c: 2 }
+        ]
+      },
+      {
+        id: 'nie_3', titulo: 'Contra la filosofía',
+        requisito: r => !!r.get('c3_lengua'), cuando: 'Tras Lengua',
+        paginas: [
+          { titulo: 'Sócrates y Platón',
+            texto: 'La ecuación socrática «razón = virtud = felicidad» le parece contraria a la vida.\n\nPlatón inaugura una interpretación moral del ser, con el Bien en la cima. El error más grave de la filosofía: despreciar el devenir e inventar un «mundo verdadero».' },
+          { titulo: 'La inversión',
+            texto: 'No hay Ideas eternas (Platón), ni sustancias (Aristóteles, Descartes). Solo existe el mundo espacio-temporal, cambiante, que muestran los sentidos.\n\nLo que se llamaba apariencia es lo real; y lo que se llamaba verdadero ser (lo eterno, Dios) es una invención.' },
+          { titulo: 'Lenguaje y verdad',
+            texto: 'Los conceptos se forman igualando lo que no es igual. La verdad es «un ejército móvil de metáforas»: ilusiones que hemos olvidado que lo son, monedas gastadas.\n\nY la gramática nos hace creer en un sujeto detrás de cada acción, en un «yo» sustancia.' }
+        ],
+        test: [
+          { p: '¿Cuál es, para Nietzsche, el error más grave de la filosofía?', o: ['Despreciar el devenir e inventar un mundo verdadero', 'Confiar demasiado en lo que dicen los sentidos', 'Olvidar a Dios y quedarse solo con la razón'], c: 0 },
+          { p: 'Para Nietzsche, lo real es…', o: ['El mundo eterno de las Ideas de Platón', 'La sustancia pensante', 'El mundo cambiante de los sentidos'], c: 2 },
+          { p: 'Según Nietzsche, las verdades son…', o: ['Descubrimientos eternos e iguales para todos', 'Metáforas que olvidamos que lo son', 'Datos puros de la experiencia sensible'], c: 1 }
+        ]
+      },
+      {
+        id: 'nie_4', titulo: 'Religión y moral',
+        requisito: r => !!r.get('c3_archivo'), cuando: 'Tras el archivo',
+        paginas: [
+          { titulo: 'Platonismo para el pueblo',
+            texto: 'El cristianismo repite el esquema platónico: la vida verdadera es la del «más allá», y la de aquí es un valle de lágrimas.\n\nConvierte el sufrimiento en castigo de una culpa y pide renunciar a los sentidos, al cuerpo y a los instintos: renunciar a la vida.' },
+          { titulo: 'El ideal ascético',
+            texto: 'Platonismo, cristianismo, las utopías políticas y la fe ciega en la ciencia comparten un núcleo: inventar otro mundo para negar este. Es el «ideal ascético».\n\nEl ser humano «prefiere querer la nada a no querer».' },
+          { titulo: 'Señores y esclavos',
+            texto: 'Con el método genealógico, Nietzsche busca el origen de los valores. Hay dos morales:\n\nLa de señores dice sí a la vida: riesgo, pasión, creación.\nLa de esclavos nace del resentimiento y dice no: humildad, resignación, quietud.\n\nNo son clases sociales: son formas de vivir.' }
+        ],
+        test: [
+          { p: '¿Por qué llama al cristianismo «platonismo para el pueblo»?', o: ['Porque repite el esquema de los dos mundos', 'Porque Platón era cristiano', 'Porque es una filosofía difícil'], c: 0 },
+          { p: '¿De dónde nace la moral de esclavos?', o: ['De una voluntad de poder sana y creadora', 'Del resentimiento ante los fuertes', 'Del sentido trágico de los griegos'], c: 1 },
+          { p: '«Señor» y «esclavo» son para Nietzsche…', o: ['Clases sociales en lucha por el poder', 'Razas y pueblos distintos', 'Formas de vivir: afirmar o negar'], c: 2 }
+        ]
+      },
+      {
+        id: 'nie_5', titulo: 'La muerte de Dios',
+        requisito: r => !!r.get('c3_sueno'), cuando: 'Tras el sueño',
+        paginas: [
+          { titulo: 'Dios ha muerto',
+            texto: 'La fe en el Dios cristiano ha dejado de ser creíble. Y «Dios» nombra todo el mundo suprasensible: las Ideas, los ideales, el más allá.\n\nCon él cae todo lo que se apoyaba en él: por ejemplo, toda la moral europea.' },
+          { titulo: 'Nihilismo',
+            texto: 'Sin Dios, los valores supremos pierden su valor. Para el hombre del rebaño, la vida parece vacía y sin sentido.\n\nPero el germen del nihilismo estaba antes: en la metafísica y en la moral que negaban la vida.' },
+          { titulo: 'Pasivo y activo',
+            texto: 'El nihilismo pasivo niega la vida: busca narcóticos o pone nuevos ídolos en el lugar de Dios (como la diosa Razón de la Ilustración). Su figura es el «último hombre».\n\nEl nihilismo activo destruye para crear: destruir es solo el primer momento, el del martillo.' }
+        ],
+        test: [
+          { p: 'En Nietzsche, «Dios» designa también…', o: ['La naturaleza', 'El mundo suprasensible', 'El Estado y sus leyes'], c: 1 },
+          { p: '¿Qué hace el nihilismo pasivo?', o: ['Busca ídolos nuevos o narcóticos', 'Crea valores nuevos', 'Afirma el devenir y quiere el eterno retorno'], c: 0 },
+          { p: 'Para Nietzsche, destruir es…', o: ['El final de todo sentido posible', 'Algo que siempre hay que evitar', 'El primer paso, necesario, para crear'], c: 2 }
+        ]
+      },
+      {
+        id: 'nie_6', titulo: 'El superhombre',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Fin del cap. 3',
+        paginas: [
+          { titulo: 'Dos transvaloraciones',
+            texto: 'La primera, la judeocristiana, invirtió los valores desde el resentimiento: la debilidad pasó a llamarse mérito, la impotencia bondad, la sumisión obediencia.\n\nLa segunda la hará el superhombre: devolver la afirmación de la vida al centro de los valores.' },
+          { titulo: 'El superhombre',
+            texto: 'Übermensch: «por encima de lo humano», no un ser con poderes. Es el creador de valores nuevos, la mejor posibilidad del ser humano.\n\nTres transformaciones del espíritu: el camello (carga con el «tú debes»), el león (dice «yo quiero») y el niño (juega, crea, dice sí).' },
+          { titulo: 'El eterno retorno',
+            texto: 'La prueba más radical: ¿querrías vivir tu vida otra vez, infinitas veces, con cada alegría y cada dolor?\n\nQuien puede responder que sí ama su destino (amor fati): afirma la vida entera, sin buscar compensación en un «más allá».' }
+        ],
+        test: [
+          { p: '¿Quién realizará la segunda transvaloración?', o: ['El último hombre, heredero del asesino de Dios', 'El superhombre', 'La casta sacerdotal, con su juicio final'], c: 1 },
+          { p: 'En las tres transformaciones, ¿qué representa el niño?', o: ['La creación y el sí a la vida', 'La obediencia al «tú debes»', 'La rebeldía que solo sabe decir no'], c: 0 },
+          { p: '¿Qué expresa el eterno retorno?', o: ['Que el tiempo no existe y todo es eterno', 'Un castigo por los pecados de esta vida', 'La afirmación total de la vida'], c: 2 }
+        ]
+      }
+    ],
+    modelo: {
+      titulo: 'Comentario resuelto',
+      pregunta: 'La gaya ciencia, §343. Cuestión 1: identifique y explique las ideas y el problema filosófico del texto.',
+      intro: 'La primera cuestión del comentario, resuelta con el §343.\n\nFíjate en cómo cada idea va unida a su línea del texto y a un concepto de Nietzsche: nihilismo, espíritus libres, nueva aurora.',
+      partes: [
+        { etiqueta: 'El texto', nota: 'La gaya ciencia, §343 (fragmento).',
+          texto: 'El más grande de los acontecimientos recientes -que «Dios ha muerto», que la creencia en el Dios cristiano se ha desacreditado- empieza ya a proyectar sus primeras sombras sobre Europa. A los pocos, por lo menos, cuya mirada, cuya suspicacia en la mirada, es lo suficientemente aguda y sutil para este espectáculo, les parece que se hubiera puesto algún sol […]. En efecto, los filósofos y «espíritus libres», al enterarnos de que «ha muerto el viejo Dios», nos sentimos como iluminados por una nueva aurora […] el mar, nuestro mar, está otra vez abierto, tal vez no haya habido jamás mar tan abierto.' },
+        { etiqueta: 'Problema e idea principal', nota: 'Empieza por aquí, con la línea.',
+          texto: 'En este parágrafo de La gaya ciencia, Nietzsche aborda el problema filosófico de la metafísica, siendo la idea principal del texto su célebre frase «Dios ha muerto», que encontramos en las líneas 1 y 17, y que consiste en que el ser humano ha dejado de creer en el Dios judeocristiano.' },
+        { etiqueta: 'Los pocos', nota: 'Quién entiende el acontecimiento.',
+          texto: 'Este acontecimiento solo será comprendido por unos pocos, los espíritus libres con «suspicacia en la mirada» (línea 4). A ellos les parecerá como si «se hubiera puesto algún sol» (línea 5), en clara referencia a la Idea de Bien platónica, frente a «la nueva aurora» (línea 18) que nos espera si aceptamos el reto nietzscheano.' },
+        { etiqueta: 'El nihilismo', nota: 'La consecuencia: las sombras.',
+          texto: '«Las sombras sobre Europa» (línea 3) aluden a la principal consecuencia de la muerte de Dios, el nihilismo: la pérdida de validez de los valores absolutos de Occidente. Por eso caerá todo lo que se apoyaba en Dios, por ejemplo «toda nuestra moral europea» (línea 12). El nihilismo pasivo no sabrá qué hacer; el activo verá en ello una aurora.' },
+        { etiqueta: 'El mar abierto', nota: 'El final: crear valores nuevos.',
+          texto: 'En las últimas líneas, Nietzsche describe esa nueva aurora: la posibilidad de construir un mundo nuevo tras liberarnos del Dios judeocristiano. De ahí que «no haya habido jamás mar tan abierto» (última línea): el ser humano por fin podrá crear sus propios valores, valores que digan sí a la vida.' }
+      ]
+    }
+  },
+  {
+    id: 'ortega',
+    titulo: 'Ortega y Gasset',
+    subtitulo: 'Yo soy yo y mi circunstancia',
+    atributo: 'teoria',
+    tope: 1.5,
+    cerrado: 'Tras el capítulo 3',
+    abierto: r => !!r.get('c3_hecho'),
+    lecciones: [
+      {
+        id: 'ort_1', titulo: 'Contexto',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Tras el capítulo 3',
+        paginas: [
+          { titulo: 'La crisis de España',
+            texto: 'La filosofía de Ortega se forma frente a la crisis de la generación del 98: la pérdida de las últimas colonias (Cuba, Puerto Rico y Filipinas) y una modernización que no llega.\n\nSu motivación: renovar España y ponerla a la altura de Europa.' },
+          { titulo: 'Frente a Unamuno',
+            texto: 'En sus raíces están Maeztu, Azorín, Baroja y sobre todo Unamuno.\n\nAl pesimismo trágico de Unamuno, Ortega responde con el carácter deportivo y festivo de la existencia: la «voluntad de aventura».' },
+          { titulo: 'La crisis de Occidente',
+            texto: 'Para Ortega, la cultura occidental está en crisis porque la modernidad separó cultura y vida: la vida queda desorientada y la razón, sin alma.\n\nSu propuesta: una «cultura para la vida».' }
+        ],
+        test: [
+          { p: '¿Qué crisis marca el contexto español de Ortega?', o: ['La pérdida de las últimas colonias', 'La Guerra de la Independencia', 'La expulsión de los moriscos'], c: 0 },
+          { p: '¿Qué opone Ortega al pesimismo trágico de Unamuno?', o: ['La resignación', 'La voluntad de aventura', 'La fe religiosa como único consuelo'], c: 1 },
+          { p: 'Para Ortega, la crisis de Occidente nace de…', o: ['Un exceso de vida sin ningún control', 'La falta de ciencia y de técnica en Europa', 'Haber separado la cultura de la vida'], c: 2 }
+        ]
+      },
+      {
+        id: 'ort_2', titulo: 'Ni realismo ni idealismo',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Tras el capítulo 3',
+        paginas: [
+          { titulo: 'La vida no es una cosa',
+            texto: 'La razón físico-matemática sirve para los astros, pero se detiene ante la vida humana. El ser humano no es una cosa: «el hombre no tiene naturaleza, sino que tiene historia».\n\nHacen falta categorías nuevas para pensar la vida.' },
+          { titulo: 'Dos errores',
+            texto: 'El realismo pone como realidad radical el mundo, las cosas, y olvida al sujeto.\n\nEl idealismo pone como realidad radical el yo. Pero el yo no es una sustancia, y no solo piensa. Descartes se equivocó al ver el yo como «cosa que piensa», separada del mundo.' },
+          { titulo: 'Vivo, luego existo',
+            texto: 'Frente al «pienso, luego existo», Ortega dice «vivo, luego existo». «Yo soy para el mundo y el mundo es para mí».\n\nY su frase más célebre: «Yo soy yo y mi circunstancia». Así supera a la vez el realismo y el idealismo: es el vitalismo.' }
+        ],
+        test: [
+          { p: '«El hombre no tiene naturaleza, sino que tiene…»', o: ['Alma', 'Una historia', 'Razón'], c: 1 },
+          { p: '¿Qué critica Ortega del idealismo de Descartes?', o: ['Que separa el yo del mundo', 'Que confía demasiado en los sentidos', 'Que niega a Dios'], c: 0 },
+          { p: '¿Qué frase resume la superación de realismo e idealismo?', o: ['Pienso, luego existo', 'Dios ha muerto', 'Yo soy yo y mi circunstancia'], c: 2 }
+        ]
+      },
+      {
+        id: 'ort_3', titulo: 'La realidad radical',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Tras el capítulo 3',
+        paginas: [
+          { titulo: 'La realidad radical',
+            texto: 'La filosofía es «el conocimiento del universo o cuanto hay». Lo primero que no admite duda no es el cogito, sino la vida, que «incluye, además del sujeto, el mundo».\n\nLa realidad radical es mi vida, la de cada uno. En ella radican el yo y las cosas.' },
+          { titulo: 'Perspectiva y circunstancia',
+            texto: 'Cada vida está situada: tiene un punto de vista (perspectiva) y un contexto concreto (circunstancia).\n\nVivir es encontrarse en el mundo, saberse viviendo y ocuparse de las cosas.' },
+          { titulo: 'Un quehacer',
+            texto: 'La vida no me es dada hecha: tengo que decidir continuamente entre posibilidades limitadas. Es libertad dentro de una circunstancia.\n\nLa vida no es una sustancia fija, sino un quehacer histórico y temporal, siempre por realizar: un proyecto.' }
+        ],
+        test: [
+          { p: 'Para Ortega, la realidad radical es…', o: ['El cogito', 'El mundo', 'La vida de cada uno'], c: 2 },
+          { p: '¿Qué es la circunstancia?', o: ['El contexto en que vive cada uno', 'Una sustancia que existe por sí misma', 'Lo que no nos afecta'], c: 0 },
+          { p: 'Para Ortega, la vida es…', o: ['Una sustancia fija y dada desde el principio', 'Un quehacer, siempre por hacer', 'Un error de la razón que hay que corregir'], c: 1 }
+        ]
+      },
+      {
+        id: 'ort_4', titulo: 'Raciovitalismo',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Tras el capítulo 3',
+        paginas: [
+          { titulo: 'Razón pura y razón vital',
+            texto: 'Desde Grecia, la razón busca lo inmutable. Sirve para la naturaleza, pero no para la vida, que es cambiante y temporal.\n\n«Mi ideología no va contra la razón, va solo contra el racionalismo». El tema de nuestro tiempo: convertir la razón pura en razón vital.' },
+          { titulo: 'Ni racionalismo ni relativismo',
+            texto: 'El racionalismo, para salvar la verdad, renuncia a la vida: un sujeto universal, fuera de la historia.\n\nEl relativismo, para salvar la vida, renuncia a la verdad: cada punto de vista deforma.' },
+          { titulo: 'El perspectivismo',
+            texto: 'La realidad solo puede verse desde una perspectiva, y la perspectiva no la deforma: la organiza.\n\nLas perspectivas se complementan. La verdad integral es la suma de perspectivas. Así Ortega conserva a la vez la verdad y la vida.' }
+        ],
+        test: [
+          { p: '¿Contra qué va el raciovitalismo?', o: ['Contra la razón', 'Contra el racionalismo', 'Contra la ciencia'], c: 1 },
+          { p: 'Según Ortega, el relativismo…', o: ['Renuncia a la verdad', 'Renuncia a la vida para salvar la verdad', 'Une vida y verdad'], c: 0 },
+          { p: 'Para el perspectivismo, la perspectiva…', o: ['Deforma siempre la realidad que vemos', 'Es una ilusión de la que hay que salir', 'Es lo que organiza la realidad'], c: 2 }
+        ]
+      },
+      {
+        id: 'ort_5', titulo: 'Ideas y creencias',
+        requisito: r => !!r.get('c3_hecho'), cuando: 'Tras el capítulo 3',
+        paginas: [
+          { titulo: 'La razón histórica',
+            texto: 'Como el ser humano tiene historia y no naturaleza, la razón vital es razón histórica: comprende cada hecho en su contexto, en su devenir. Es una razón narrativa.\n\n«Vivir es no tener más remedio que razonar ante la inexorable circunstancia».' },
+          { titulo: 'Las generaciones',
+            texto: 'La historia avanza por generaciones: personas de un mismo momento que comparten una sensibilidad.\n\nCada generación tiene una vanguardia, que capta primero los cambios, y una masa que la sigue o se le opone. Y cada una tiene una misión: el tema de su tiempo.' },
+          { titulo: 'Ideas y creencias',
+            texto: 'Las ideas las tenemos: se nos ocurren y las discutimos. En las creencias estamos: las somos, y ni nos damos cuenta de ellas.\n\n«Dominamos nuestras ideas, pero somos dominados por nuestras creencias». Cuando una creencia cae, se abre un abismo que hay que llenar.' }
+        ],
+        test: [
+          { p: '¿Por qué la razón vital es razón histórica?', o: ['Porque el ser humano tiene historia, no naturaleza', 'Porque solo se ocupa de estudiar el pasado', 'Porque es la misma razón dialéctica de Hegel'], c: 0 },
+          { p: '¿Qué comparte una generación?', o: ['Una misma ideología política y un partido', 'Una misma sensibilidad ante el mundo', 'Exactamente el mismo año de nacimiento'], c: 1 },
+          { p: 'Según Ortega, las creencias…', o: ['Las tenemos, se nos ocurren y las discutimos', 'Son siempre falsas y hay que abandonarlas', 'En ellas estamos sin darnos cuenta'], c: 2 }
+        ]
+      }
+    ],
+    modelo: {
+      titulo: 'Comentario resuelto',
+      pregunta: 'El tema de nuestro tiempo. Cuestión 1: identifique y explique las ideas y el problema filosófico del texto.',
+      intro: 'La primera cuestión del comentario, resuelta con el texto del paisaje.\n\nFíjate en cómo la idea principal se apoya en dos ideas secundarias: la crítica al racionalismo y la crítica al relativismo.',
+      partes: [
+        { etiqueta: 'El texto', nota: 'El tema de nuestro tiempo (fragmento).',
+          texto: 'Desde distintos puntos de vista, dos hombres miran el mismo paisaje. Sin embargo, no ven lo mismo. […] ¿Tendría sentido que cada cual declarase falso el paisaje ajeno? Evidentemente, no; tan real es el uno como el otro. Pero tampoco tendría sentido que, puestos de acuerdo, en vista de no coincidir sus paisajes, los juzgasen ilusorios. Esto supondría que hay un tercer paisaje auténtico […]. Ahora bien, ese paisaje arquetipo no existe ni puede existir. La realidad cósmica es tal, que sólo puede ser vista bajo una determinada perspectiva. La perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización. Una realidad que vista desde cualquier punto resultase siempre idéntica es un concepto absurdo.' },
+        { etiqueta: 'Problema e idea principal', nota: 'Con su línea, casi al final.',
+          texto: 'En este párrafo de El tema de nuestro tiempo Ortega y Gasset aborda el problema filosófico de la verdad y el conocimiento, encontrando la idea principal en la línea 10, cuando dice que «la perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización».' },
+        { etiqueta: 'Ideas secundarias', nota: 'Las dos críticas, localizadas.',
+          texto: 'En las líneas 5 y 11 encontramos dos ideas secundarias: la crítica al racionalismo («Una realidad que vista desde cualquier punto resultase siempre idéntica es un concepto absurdo», línea 11) y la crítica al relativismo («¿Tendría sentido que cada cual declarase falso el paisaje ajeno? Evidentemente, no», línea 5).' },
+        { etiqueta: 'Racionalismo y relativismo', nota: 'Explica por qué se opone a ambos.',
+          texto: 'Ortega se opone al racionalismo porque afirma un conocimiento verdadero propio de un sujeto universal, ajeno a toda circunstancia (el alma platónica, el cogito cartesiano, la razón pura kantiana): para salvar la verdad, renuncia a la vida. Y se opone al relativismo porque, al afirmar que todo conocimiento es de un sujeto individual e histórico, hace imposible la verdad: para salvar la vida, renuncia a la verdad.' },
+        { etiqueta: 'El perspectivismo', nota: 'Su propuesta, con el ejemplo del texto.',
+          texto: 'Frente a ambas, Ortega defiende que la verdad se ofrece a través de perspectivas individuales que se complementan: la verdad integral es la integración de perspectivas. Lo explica con el paisaje: dos personas en lugares distintos no ven lo mismo, y eso no hace falsa a ninguna de las dos (contra el relativismo) ni a ambas frente a un paisaje utópico (contra el racionalismo).' }
+      ]
+    }
+  }
 ];
 
 const Estudio = {
