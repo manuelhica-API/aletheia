@@ -6,7 +6,7 @@ const JUEGOS_PROFE = [
   {
     id: 'fedon', titulo: 'Platón · Fedón: «Lo igual en sí»', escena: 'celda', capitulo: 1,
     // La noche del informe: ese mismo día Marín ha explicado la reminiscencia en el patio
-    desde: ['informe'], textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
+    desde: ['informe'], requisito: r => (r.get('c1_paso') || 0) >= 12, textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
     comentario: [
       'Alex: Lo igual en sí... Ningún palo es igual del todo a otro, y aun así sé lo que es «igual».',
       'Alex: Como lo del cuadrado de esta mañana en el patio. Marín diría que no lo aprendí: que lo recordé.'
@@ -83,7 +83,9 @@ const JUEGOS_PROFE = [
 const JuegosProfe = {
   // Juegos que se pueden jugar en esta escena
   disponibles(escena) {
-    return JUEGOS_PROFE.filter(j => j.desde.includes(escena.scene.key));
+    const r = escena.registry;
+    // El Fedón comenta lo del cuadrado del patio: solo cuando ya se ha pasado por el patio
+    return JUEGOS_PROFE.filter(j => j.desde.includes(escena.scene.key) && (!j.requisito || j.requisito(r)));
   },
 
   terminado(registro, id) { return Estado.lista(registro, 'juegosProfe').includes(id); },

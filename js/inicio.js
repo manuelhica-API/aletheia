@@ -18,6 +18,8 @@ class InicioScene extends Phaser.Scene {
     this.teclaEsc = this.input.keyboard.addKey('ESC');
     this.empezado = false;
     this.grupo = [];
+    // Versión visible, para comprobar que no se está jugando una copia antigua guardada en caché
+    this.add.text(1270, 712, 'versión 19-12-2026', { fontFamily: FUENTE, fontSize: '13px', color: '#4b5563' }).setOrigin(1, 1).setDepth(50);
     this.partida = Estado.cargar();
     this.hayPartida = !!(this.partida && this.partida.escena);
     this.mostrarMenu();
