@@ -62,6 +62,21 @@ const JUEGOS_PROFE = [
     id: 'crepusculo', titulo: 'Nietzsche · Crepúsculo de los ídolos', escena: 'taller', capitulo: 3,
     desde: ['nocheC3'], textos: ['niet_razon1', 'niet_razon6'], totalNotas: 16,
     comentario: ['Alex: Momias conceptuales. Como mi expediente: «perfil definitivo».', 'Alex: El mundo verdadero acaba siendo una fábula. ¿Y el yo verdadero?']
+  },
+  {
+    id: 'sierra', titulo: 'Ortega · La doctrina del punto de vista', escena: 'sierra', capitulo: 4,
+    desde: ['nocheC4'], textos: ['orte_punto_vista'], totalNotas: 6,
+    comentario: ['Alex: La pintora y el pastor. Carla y yo en el mirador. El mismo valle, dos trozos.', 'Alex: La perspectiva no deforma: organiza. ATLAS, en cambio, te encierra en una.']
+  },
+  {
+    id: 'feria', titulo: 'Ortega · Relativismo y racionalismo', escena: 'feria', capitulo: 4,
+    desde: ['nocheC4'], textos: ['orte_relativismo'], totalNotas: 6,
+    comentario: ['Alex: Un espejo para cada cliente y una torre que lo ve todo desde ninguna parte.', 'Alex: ATLAS hace las dos cosas a la vez. Por eso cuesta tanto verlo.']
+  },
+  {
+    id: 'casa', titulo: 'Ortega · Sobre la historia del ser', escena: 'casa', capitulo: 4,
+    desde: ['nocheC4'], textos: ['orte_ser'], totalNotas: 5,
+    comentario: ['Alex: Descartes encerrado con su vela. Abrir la puerta era lo primero.', 'Alex: El mundo me es, y yo soy al mundo. Mi circunstancia, para bien y para mal.']
   }
 ];
 

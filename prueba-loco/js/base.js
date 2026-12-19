@@ -1,5 +1,5 @@
 // Versión de las imágenes de retratos (para que el navegador no use las viejas)
-const VER_IMG = '2026121670';
+const VER_IMG = '2026121900';
 // «El loco» · Friedrich Nietzsche, La gaya ciencia, §125
 // Base común de todas las escenas: personajes, diálogo, notas del profe, movimiento y luz.
 // Traducción del pasaje: propia, a partir del original alemán (1882, dominio público).
@@ -16,7 +16,8 @@ const HOJAS = {
   tribu_hombre: [155, 247], tribu_mujer: [149, 248], pensador: [173, 244],
   embalsamador: [122, 259], heraclito: [154, 252], platon: [143, 248],
   socrates: [172, 252], simmias: [143, 243], cebes: [135, 249], glaucon: [130, 248], carcelero: [162, 256], geometra: [149, 246],
-  descartes_joven: [160, 255], descartes: [141, 236]
+  descartes_joven: [160, 255], descartes: [141, 236],
+  ortega: [120, 251], pintora: [155, 251], pastor: [155, 251], vendedor: [142, 251], astronomo: [124, 251]
 };
 const FILA = { abajo: 0, izquierda: 1, derecha: 2, arriba: 3 };
 const TACTIL = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /[?&]tactil=1/.test(location.search);
@@ -28,7 +29,7 @@ const EMBEBIDO = PARAMS.get('embebido') === '1';
 const RETRATOS = { Loco: 'loco', Vecina: 'vecina', Caballero: 'caballero', Tendero: 'tendero', Manuel: 'profe',
   Cazador: 'tribu_hombre', Recolectora: 'tribu_mujer', Pensador: 'pensador', Embalsamador: 'embalsamador', 'Heráclito': 'heraclito', 'Platón': 'platon',
   'Sócrates': 'socrates', Simmias: 'simmias', Cebes: 'cebes', 'Glaucón': 'glaucon', Carcelero: 'carcelero', 'Geómetra': 'geometra',
-  Descartes: 'descartes', Genio: 'genio' };
+  Descartes: 'descartes', Genio: 'genio', Ortega: 'ortega', Pintora: 'pintora', Pastor: 'pastor', Vendedor: 'vendedor', 'Astrónomo': 'astronomo' };
 const NOMBRE_PROFE = 'Manuel, el profe';
 // Capas recortadas con su silueta (farolas, árboles...) para pasar por detrás: { escena: [{ n, x, y, base }] } en píxeles del fondo
 const CAPAS = {};
@@ -39,7 +40,7 @@ class PortadaScene extends Phaser.Scene {
   // Al volver de un juego, la escena se reinicia: hay que soltar los cerrojos de la vez anterior
   init() { this.yendo = false; this.jugando = false; }
   preload() {
-    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas', 'estufa', 'estudio', 'dormitorio'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
+    ['plaza', 'calle', 'plazuela', 'iglesia', 'campamento', 'puerto', 'habitacion', 'taller', 'camino', 'celda', 'ideas', 'jardin', 'terrazas', 'estufa', 'estudio', 'dormitorio', 'sierra', 'feria', 'casa_jardin'].forEach(n => this.load.image(n, 'assets/' + n + '.jpg'));
     ['caja', 'muelle', 'ruedas', 'pendulo', 'esfera', 'aguja_hora', 'aguja_min', 'campana', 'martillo', 'bailarina'].forEach(n => this.load.image('pz_' + n, 'assets/pz_' + n + '.png?v=' + VER_IMG));
     Object.entries(HOJAS).forEach(([n, [w, h]]) => this.load.spritesheet(n, 'assets/' + n + '.png', { frameWidth: w, frameHeight: h }));
     ['loco', 'vecina', 'caballero', 'tendero'].forEach(n => {
@@ -48,8 +49,8 @@ class PortadaScene extends Phaser.Scene {
     });
     this.load.image('retrato_profe', 'assets/retrato_profe.png?v=' + VER_IMG);
     ['barca', 'isla_cartel', 'isla_faro', 'isla_reloj', 'barca_amarrada_0', 'barca_amarrada_1', 'barca_amarrada_2'].forEach(n => this.load.image(n, 'assets/' + n + '.png'));
-    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes', 'genio'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG));
-    this.load.image('retrato_genio_grito', 'assets/retrato_genio_grito.png?v=' + VER_IMG);
+    ['tribu_hombre', 'tribu_mujer', 'pensador', 'embalsamador', 'heraclito', 'platon', 'socrates', 'simmias', 'cebes', 'glaucon', 'carcelero', 'geometra', 'descartes_joven', 'descartes', 'genio', 'ortega', 'pintora', 'pastor', 'vendedor', 'astronomo'].forEach(n => this.load.image('retrato_' + n, 'assets/retrato_' + n + '.png?v=' + VER_IMG));
+    ['genio', 'vendedor', 'astronomo'].forEach(n => this.load.image('retrato_' + n + '_grito', 'assets/retrato_' + n + '_grito.png?v=' + VER_IMG));
     [0, 1, 2].forEach(i => this.load.image('genio_' + i, 'assets/genio_' + i + '.png?v=' + VER_IMG));
     this.load.image('retrato_loco_apagado', 'assets/retrato_loco_apagado.png?v=' + VER_IMG);
     this.load.image('retrato_loco_apagado_grito', 'assets/retrato_loco_apagado_grito.png?v=' + VER_IMG);
@@ -172,7 +173,11 @@ const AUTORES = [
     { titulo: 'Meditaciones · Junto al fuego', sub: 'Los sentidos, el sueño, el genio maligno y el «soy, existo»', escena: 'meditaciones' }
   ] },
   { nombre: 'Nietzsche', sub: 'La gaya ciencia · Crepúsculo de los ídolos', juegos: JUEGOS },
-  { nombre: 'Ortega', sub: 'El tema de nuestro tiempo', juegos: [] }
+  { nombre: 'Ortega', sub: 'El tema de nuestro tiempo · Sobre la historia del ser', juegos: [
+    { titulo: 'La doctrina del punto de vista', sub: 'Dos miradas al mismo valle · el perspectivismo', escena: 'sierra' },
+    { titulo: 'Relativismo y racionalismo', sub: 'La feria de las verdades y la torre de cristal', escena: 'feria' },
+    { titulo: 'Sobre la historia del ser', sub: 'De «pienso» a «vivo»: la circunstancia', escena: 'casa' }
+  ] }
 ];
 
 // =====================================================================
