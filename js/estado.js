@@ -295,7 +295,15 @@ const Estado = {
   sinLeer(registro, app) {
     if (app === 'notas') return Notas.nuevas(registro).length;   // hasta que se archivan y se responde la pregunta
     if (app === 'apuntes') return Estudio.pendientes(registro);   // lecciones por hacer
-    return Estado.lista(registro, 'nuevo_' + app).length;
+    // Solo cuenta lo que de verdad se ve en la app: un objeto que ya no está en la mochila
+    // (o un texto que no sale en la lista) no debe dejar una burbuja que no se puede quitar
+    const nuevos = Estado.lista(registro, 'nuevo_' + app);
+    const visibles = {
+      mochila: id => Estado.lista(registro, 'objetos').includes(id) && typeof OBJETOS !== 'undefined' && OBJETOS[id],
+      textos: id => Estado.lista(registro, 'textos').includes(id) && typeof ORDEN_TEXTOS !== 'undefined' && ORDEN_TEXTOS.includes(id),
+      contactos: id => Estado.lista(registro, 'contactos').includes(id)
+    }[app];
+    return visibles ? nuevos.filter(visibles).length : nuevos.length;
   },
   totalSinLeer(registro) {
     return ['notas', 'textos', 'mochila', 'contactos', 'apuntes'].reduce((n, app) => n + Estado.sinLeer(registro, app), 0);
