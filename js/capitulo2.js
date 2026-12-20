@@ -69,6 +69,7 @@ class CalleScene extends EscenaJugable {
 
   preload() {
     this.load.image('calle', 'assets/calle.png');
+    this.load.image('calle_delante', 'assets/calle_delante.png');
     this.cargarAlex();
     ['carla', 'dani'].forEach(n => this.cargarPersonaje(n, n + '.png'));
   }

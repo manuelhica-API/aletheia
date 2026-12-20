@@ -32,6 +32,7 @@ class EscenaJugable extends Phaser.Scene {
 
   // ---------- Montaje de la escena ----------
   prepararEscena(fondo, ancho, alto) {
+    this.capasDelante = [];
     this.add.image(0, 0, fondo).setOrigin(0);
     this.claveFondo = fondo;
     this.muebles = {};
@@ -256,8 +257,29 @@ class EscenaJugable extends Phaser.Scene {
 
   // Recorta un trozo del fondo y lo pone por delante de quien pase por detrás (marquesinas, árboles, farolas...)
   // baseY: la línea del suelo del objeto; quien tenga los pies por encima queda tapado
+  // Un trozo del fondo que tapa a Alex cuando pasa por detrás.
+  // Si lo tapa, se vuelve medio transparente para que Alex no desaparezca.
   capaDelante(x, y, w, h, baseY) {
-    return this.add.image(0, 0, this.claveFondo).setOrigin(0).setCrop(x, y, w, h).setDepth(baseY);
+    // Si hay un recorte limpio del fondo (solo el objeto, sin el suelo de alrededor), se usa ese
+    const clave = this.textures.exists(this.claveFondo + '_delante') ? this.claveFondo + '_delante' : this.claveFondo;
+    const capa = this.add.image(0, 0, clave).setOrigin(0).setCrop(x, y, w, h).setDepth(baseY);
+    capa.zona = new Phaser.Geom.Rectangle(x, y, w, h);
+    capa.alfaBase = 1;
+    const setAlpha = capa.setAlpha.bind(capa);
+    capa.setAlpha = a => { capa.alfaBase = a; return setAlpha(a); };
+    (this.capasDelante = this.capasDelante || []).push(capa);
+    return capa;
+  }
+
+  transparentarCapas() {
+    if (!this.capasDelante || !this.alex) return;
+    const a = this.alex, ancho = 40, alto = 150;
+    const cuerpo = new Phaser.Geom.Rectangle(a.x - ancho / 2, a.y - alto, ancho, alto);
+    this.capasDelante.forEach(c => {
+      const tapa = a.y < c.depth && Phaser.Geom.Intersects.RectangleToRectangle(cuerpo, c.zona);
+      const objetivo = tapa ? Math.min(c.alfaBase, 0.45) : c.alfaBase;
+      if (Math.abs(c.alpha - objetivo) > 0.01) Phaser.GameObjects.Image.prototype.setAlpha.call(c, c.alpha + (objetivo - c.alpha) * 0.25);
+    });
   }
 
   anadirNPC(clave, x, y, dir = 'abajo') {
@@ -494,6 +516,7 @@ class EscenaJugable extends Phaser.Scene {
 
     // Quien está más abajo se dibuja delante
     this.alex.setDepth(this.alex.y);
+    this.transparentarCapas();
 
     // Punto de interacción más cercano
     let cerca = null, mejor = Infinity;
