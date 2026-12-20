@@ -67,7 +67,7 @@ function texturaLuzSuave(escena) {
 
 const SUENO_A = [
   { id: 'viento', clave: 'sueno_viento', archivo: 'viento.jpg', tramos: [[0, 2180], [370, 2180], [370, 2180], [370, 2576]], suelo: 594, escala: 0.45 },
-  { id: 'chispas', clave: 'sueno_chispas', archivo: 'chispas.jpg', tramos: [[0, 2576]], suelo: 652, escala: 0.75 },
+  { id: 'chispas', clave: 'sueno_chispas', archivo: 'chispas.jpg', tramos: [[0, 2576]], suelo: 652, escala: 1.1 },
   { id: 'biblioteca', clave: 'sueno_biblioteca', archivo: 'biblioteca_sueno.jpg', tramos: [[0, 2576]], suelo: 615, escala: 0.92, lado: 200 }
 ];
 
