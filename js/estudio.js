@@ -668,6 +668,120 @@ const APUNTES = [
       ]
     }
   }
+  ,
+  {
+    id: 'repaso',
+    titulo: 'Repaso final',
+    subtitulo: 'Lo esencial de los cuatro autores',
+    atributo: 'memoria',
+    tope: 1,
+    cerrado: 'Capítulo 5',
+    abierto: r => !!r.get('c4_hecho'),
+    lecciones: [
+      {
+        id: 'rep_1', titulo: 'Platón en tres claves',
+        requisito: r => !!r.get('c4_hecho'), cuando: 'Capítulo 5',
+        paginas: [
+          { titulo: 'Dos mundos',
+            texto: 'Problema de la realidad. El mundo sensible es cambiante, aparente y se capta con los sentidos. El mundo inteligible, el de las Ideas, es eterno, inmutable y plenamente real, y solo lo capta la razón.\n\nLas cosas imitan las Ideas y participan de ellas. En la cima, la Idea de Bien.' },
+          { titulo: 'Conocer es recordar',
+            texto: 'Problema del conocimiento. El alma contempló las Ideas antes de unirse al cuerpo: conocer es recordar (reminiscencia).\n\nLa línea ordena los grados: opinión (imaginación y creencia) y ciencia (pensamiento discursivo y dialéctica). La caverna lo cuenta como un camino de liberación.' },
+          { titulo: 'Alma y ciudad',
+            texto: 'El alma tiene tres partes: racional, irascible y concupiscible. Es justa cuando cada una hace lo suyo bajo el gobierno de la razón.\n\nLa ciudad justa repite ese orden: gobiernan los filósofos, defienden los guardianes y producen los artesanos.' }
+        ],
+        test: [
+          { p: '¿Cómo es el mundo de las Ideas?', o: ['Cambiante y aparente', 'Eterno y plenamente real', 'Una invención de los sofistas'], c: 1 },
+          { p: '¿Qué es la reminiscencia?', o: ['Recordar lo que el alma contempló', 'Aprender observando las cosas una a una', 'Olvidar las opiniones de la mayoría'], c: 0 },
+          { p: 'En la ciudad justa, ¿quién produce los bienes?', o: ['Los guardianes', 'Los filósofos', 'Los artesanos'], c: 2 }
+        ]
+      },
+      {
+        id: 'rep_2', titulo: 'Descartes en tres claves',
+        requisito: r => !!r.get('c4_hecho'), cuando: 'Capítulo 5',
+        paginas: [
+          { titulo: 'El método',
+            texto: 'Para encontrar verdades tan seguras como las matemáticas, Descartes propone cuatro reglas: evidencia, análisis, síntesis y enumeración.\n\nSolo se acepta lo claro y distinto.' },
+          { titulo: 'La duda y el cogito',
+            texto: 'Duda metódica: de los sentidos, de la distinción entre sueño y vigilia y, con el genio maligno, hasta de las matemáticas.\n\nLo que resiste a la duda: «pienso, luego existo». Soy una cosa que piensa (res cogitans).' },
+          { titulo: 'Tres sustancias',
+            texto: 'Desde el cogito, Descartes demuestra que Dios existe (res infinita) y que, por ser bueno, no me engaña: garantiza lo claro y distinto.\n\nAsí recupera el mundo, la res extensa. Alma y cuerpo son dos sustancias distintas: dualismo.' }
+        ],
+        test: [
+          { p: '¿Qué hipótesis lleva la duda hasta las matemáticas?', o: ['La del sueño', 'La de los sentidos', 'La del genio maligno'], c: 2 },
+          { p: '¿Cuál es la primera regla del método?', o: ['La evidencia', 'La enumeración completa de todos los pasos', 'El análisis de cada dificultad'], c: 0 },
+          { p: '¿Qué garantiza que lo claro y distinto sea verdad?', o: ['La costumbre', 'Dios, que no engaña', 'El acuerdo de los sabios de su tiempo'], c: 1 }
+        ]
+      },
+      {
+        id: 'rep_3', titulo: 'Nietzsche en tres claves',
+        requisito: r => !!r.get('c4_hecho'), cuando: 'Capítulo 5',
+        paginas: [
+          { titulo: 'La crítica',
+            texto: 'Nietzsche critica la metafísica (el «mundo verdadero» de Platón), la moral cristiana (moral de esclavos, que niega la vida) y la razón que inventa conceptos fijos para una realidad que cambia.\n\nTodo conocimiento es interpretación: perspectivismo.' },
+          { titulo: 'La muerte de Dios',
+            texto: '«Dios ha muerto»: han caído los valores que daban sentido a Occidente. Lo hemos matado nosotros.\n\nLa consecuencia es el nihilismo: el vacío de sentido. Pasivo, si nos hundimos en él; activo, si lo usamos para crear valores nuevos.' },
+          { titulo: 'El superhombre',
+            texto: 'El superhombre crea sus propios valores y dice sí a la vida.\n\nLa voluntad de poder es el impulso de la vida a crecer. El eterno retorno pregunta: ¿querrías vivir tu vida otra vez, igual, infinitas veces?' }
+        ],
+        test: [
+          { p: '¿Qué significa «Dios ha muerto»?', o: ['Que han caído los valores supremos', 'Que la ciencia ha demostrado que no existe', 'Que hay que volver a la fe'], c: 0 },
+          { p: '¿Qué es el nihilismo activo?', o: ['Rendirse ante el vacío', 'Obedecer a un dios nuevo', 'Usar el vacío para crear valores'], c: 2 },
+          { p: 'Para Nietzsche, todo conocimiento es…', o: ['Recuerdo del alma', 'Interpretación desde una perspectiva', 'Copia fiel de la realidad'], c: 1 }
+        ]
+      },
+      {
+        id: 'rep_4', titulo: 'Ortega en tres claves',
+        requisito: r => !!r.get('c4_hecho'), cuando: 'Capítulo 5',
+        paginas: [
+          { titulo: 'Raciovitalismo',
+            texto: 'Ni racionalismo (razón sin vida) ni vitalismo irracional (vida sin razón): razón vital.\n\nLa realidad radical es mi vida: «Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo».' },
+          { titulo: 'Perspectivismo',
+            texto: 'Todo conocimiento se hace desde un punto de vista. La perspectiva no deforma la realidad: la organiza.\n\nContra el racionalismo, no hay un punto de vista de ninguna parte. Contra el relativismo, las perspectivas se suman: la verdad integral es su articulación.' },
+          { titulo: 'Historia y sociedad',
+            texto: 'El hombre no tiene naturaleza, sino historia: razón histórica. La vida es un quehacer.\n\nEn «La rebelión de las masas», el hombre masa no se exige nada y se cree con todos los derechos. Las ideas se tienen; en las creencias se está.' }
+        ],
+        test: [
+          { p: '¿Qué es la realidad radical para Ortega?', o: ['El yo que piensa', 'Las cosas del mundo', 'La vida de cada uno'], c: 2 },
+          { p: 'Contra el relativismo, Ortega sostiene que…', o: ['las perspectivas se suman', 'solo hay una perspectiva verdadera', 'no hay verdad posible para nadie'], c: 0 },
+          { p: '«El hombre no tiene naturaleza, sino…»', o: ['alma', 'historia', 'instinto'], c: 1 }
+        ]
+      },
+      {
+        id: 'rep_5', titulo: 'La cuestión 3',
+        requisito: r => !!r.get('c4_hecho'), cuando: 'Capítulo 5',
+        paginas: [
+          { titulo: 'Qué se pide',
+            texto: 'Comparar el problema del texto con una corriente de otra época y confrontarlo con un autor de esa época.\n\nNo es contar otra vez al autor del texto: es ponerlo a dialogar con alguien que pensó lo mismo de otra manera.' },
+          { titulo: 'Cómo se hace',
+            texto: '1. Nombra el problema común (la verdad, el conocimiento, la moral…).\n2. Presenta la corriente y el autor de la otra época.\n3. Señala en qué coinciden.\n4. Señala en qué se diferencian, y por qué.\n5. Cierra con una valoración breve.' },
+          { titulo: 'Parejas que funcionan',
+            texto: 'Platón y Descartes: ideas innatas, desconfianza de los sentidos.\nDescartes y Ortega: el yo que piensa frente a la vida.\nNietzsche y Platón: el «mundo verdadero» como invento.\nOrtega y Nietzsche: perspectivismo, con o sin verdad.' }
+        ],
+        test: [
+          { p: '¿Qué pide la cuestión 3?', o: ['Resumir otra vez el texto', 'Comparar con un autor de otra época', 'Dar tu opinión personal sin autores'], c: 1 },
+          { p: '¿Por dónde conviene empezar?', o: ['Por el problema común', 'Por la biografía del autor', 'Por la conclusión final'], c: 0 },
+          { p: 'Descartes y Ortega se pueden comparar porque…', o: ['vivieron en el mismo siglo y país', 'los dos defienden el «mundo verdadero»', 'uno parte del yo, el otro de la vida'], c: 2 }
+        ]
+      }
+    ],
+    modelo: {
+      titulo: 'Cuestión 3 resuelta',
+      pregunta: 'El tema de nuestro tiempo. Cuestión 3: compare el problema del texto con una corriente de otra época y con un autor de esa época.',
+      intro: 'La tercera cuestión, resuelta: Ortega frente al racionalismo de Descartes.\n\nFíjate en el orden: problema común, el otro autor, lo que comparten y lo que los separa.',
+      partes: [
+        { etiqueta: 'El problema común', nota: 'Empieza por lo que comparten.',
+          texto: 'El problema de la verdad y del conocimiento, que Ortega aborda en el texto, ya había sido central en la Edad Moderna, en la que el racionalismo, con Descartes a la cabeza, buscó un conocimiento absolutamente cierto.' },
+        { etiqueta: 'El otro autor', nota: 'Su tesis, en dos frases.',
+          texto: 'Descartes, tras la duda metódica, encuentra una primera verdad indudable: «pienso, luego existo». Desde ese yo pensante, y con la garantía de Dios, reconstruye el conocimiento aceptando solo lo claro y distinto.' },
+        { etiqueta: 'Lo que comparten', nota: 'Una coincidencia, bien dicha.',
+          texto: 'Ambos buscan un punto de partida firme para la filosofía y ambos rechazan el escepticismo: para los dos, la verdad es posible.' },
+        { etiqueta: 'Lo que los separa', nota: 'La diferencia de fondo.',
+          texto: 'Para Descartes, la verdad es la de un sujeto puro, separado del mundo y de la historia, igual en todos. Para Ortega, ese punto de vista «desde ninguna parte» no existe: lo primero no es el yo que piensa, sino la vida, yo con mi circunstancia, y la verdad se alcanza sumando perspectivas.' },
+        { etiqueta: 'Valoración', nota: 'Breve, para cerrar.',
+          texto: 'Ortega no niega la razón cartesiana: la sitúa. La razón sigue siendo necesaria, pero es razón vital e histórica, la de alguien que piensa desde un lugar y un tiempo concretos.' }
+      ]
+    }
+  }
 ];
 
 const Estudio = {
