@@ -24,7 +24,8 @@ const AMBIENTE_ESCENA = {
   patio: 'patio', azotea: 'azotea',
   mananaC3: 'piso', nocheC3: 'noche', aulaC3: 'aula', aulaFinC3: 'aula', departamentoC3: 'departamento', lengua: 'aula', archivo: 'departamento',
   mananaC4: 'piso', mirador: 'patio', cafeC4: 'departamento',
-  historiaC4: 'aula', nexusC4: 'oficina', nocheC4: 'noche', finC4: 'piso'
+  historiaC4: 'aula', nexusC4: 'oficina', nocheC4: 'noche', finC4: 'piso',
+  cafeC5: 'departamento', salonC5: 'oficina', nocheC5: 'noche', pauC5: 'aula', epilogoC5: 'patio'
 };
 
 // Frases de los diálogos que llevan sonido

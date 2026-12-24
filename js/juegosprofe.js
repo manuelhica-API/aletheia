@@ -6,7 +6,7 @@ const JUEGOS_PROFE = [
   {
     id: 'fedon', titulo: 'Platón · Fedón: «Lo igual en sí»', escena: 'celda', capitulo: 1,
     // La noche del informe: ese mismo día Marín ha explicado la reminiscencia en el patio
-    desde: ['informe'], requisito: r => (r.get('c1_paso') || 0) >= 12, textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
+    desde: ['informe', 'nocheC5'], requisito: r => (r.get('c1_paso') || 0) >= 12, textos: ['fedon_igual', 'fedon_recordar'], totalNotas: 7,
     comentario: [
       'Alex: Lo igual en sí... Ningún palo es igual del todo a otro, y aun así sé lo que es «igual».',
       'Alex: Como lo del cuadrado de esta mañana en el patio. Marín diría que no lo aprendí: que lo recordé.'
@@ -15,7 +15,7 @@ const JUEGOS_PROFE = [
   {
     id: 'republica', titulo: 'Platón · República VI: «El sol y la línea»', escena: 'jardin', capitulo: 1,
     // Desde la segunda noche, como repaso de la línea y del Bien antes del final del capítulo
-    desde: ['informe'], textos: ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica'], totalNotas: 11,
+    desde: ['informe', 'nocheC5'], textos: ['rep_ideas', 'rep_sol', 'rep_linea', 'rep_geometria', 'rep_dialectica'], totalNotas: 11,
     comentario: [
       'Alex: Conjetura, creencia, pensamiento discursivo, inteligencia. Ahora la línea me cabe en la cabeza.',
       'Alex: Y el sol... Si el Bien es como el sol, la caverna es lo que pasa cuando no hay sol.'
@@ -24,7 +24,7 @@ const JUEGOS_PROFE = [
   {
     id: 'discurso', titulo: 'Descartes · Discurso: «La habitación de la estufa»', escena: 'estufa', capitulo: 2,
     // La noche del capítulo 2: Alex ya no sabe de qué fiarse
-    desde: ['nocheC2'], textos: ['desc_reglas'], totalNotas: 8,
+    desde: ['nocheC2', 'nocheC5'], textos: ['desc_reglas'], totalNotas: 8,
     comentario: [
       'Alex: Evidencia, análisis, síntesis, enumeración. Cuatro reglas y ni una sola excepción.',
       'Alex: Si las aplico a lo de hoy, lo único evidente es que no sé nada. Bueno. Algo es algo.'
@@ -32,7 +32,7 @@ const JUEGOS_PROFE = [
   },
   {
     id: 'meditaciones', titulo: 'Descartes · Meditaciones: «Junto al fuego»', escena: 'meditaciones', capitulo: 2,
-    desde: ['nocheC2'], textos: ['desc_med1', 'desc_med2'], totalNotas: 12,
+    desde: ['nocheC2', 'nocheC5'], textos: ['desc_med1', 'desc_med2'], totalNotas: 12,
     comentario: [
       'Alex: Un genio maligno que lo sabe todo y te engaña en todo... Me suena. ATLAS.',
       'Alex: Pero si me engaña, es que yo estoy aquí para ser engañado. Eso no me lo puede quitar.'
@@ -40,42 +40,42 @@ const JUEGOS_PROFE = [
   },
   {
     id: 'loco', titulo: 'Nietzsche · §125: «El loco»', escena: 'plaza', capitulo: 3,
-    desde: ['nocheC3'], textos: ['niet_125'], totalNotas: 11,
+    desde: ['nocheC3', 'nocheC5'], textos: ['niet_125'], totalNotas: 11,
     comentario: ['Alex: El loco con su linterna, y la plaza riéndose. Como esta mañana en clase.', 'Alex: «Llego demasiado pronto». Ya. Yo también.']
   },
   {
     id: 'ocaso', titulo: 'Nietzsche · §343: «Nuestra alegría»', escena: 'ocaso', capitulo: 3,
-    desde: ['nocheC3'], textos: ['niet_343'], totalNotas: 9,
+    desde: ['nocheC3', 'nocheC5'], textos: ['niet_343'], totalNotas: 9,
     comentario: ['Alex: Para la mayoría, la muerte de Dios es una sombra. Para unos pocos, una aurora.', 'Alex: El mar abierto. Me gustaría verlo así.']
   },
   {
     id: 'tribu', titulo: 'Nietzsche · §110: «Errores útiles»', escena: 'tribu', capitulo: 3,
-    desde: ['nocheC3'], textos: ['niet_110'], totalNotas: 7,
+    desde: ['nocheC3', 'nocheC5'], textos: ['niet_110'], totalNotas: 7,
     comentario: ['Alex: Creencias que sirven para vivir aunque sean falsas. ATLAS es muy útil.', 'Alex: ¿Hasta qué punto soporta la verdad ser incorporada? Buena pregunta para mañana.']
   },
   {
     id: 'conocido', titulo: 'Nietzsche · §355: «Lo conocido»', escena: 'conocido', capitulo: 3,
-    desde: ['nocheC3'], textos: ['niet_355'], totalNotas: 7,
+    desde: ['nocheC3', 'nocheC5'], textos: ['niet_355'], totalNotas: 7,
     comentario: ['Alex: Lo conocido es lo acostumbrado. Y lo acostumbrado es lo más difícil de ver.', 'Alex: Mi propia cara, por ejemplo.']
   },
   {
     id: 'crepusculo', titulo: 'Nietzsche · Crepúsculo de los ídolos', escena: 'taller', capitulo: 3,
-    desde: ['nocheC3'], textos: ['niet_razon1', 'niet_razon6'], totalNotas: 16,
+    desde: ['nocheC3', 'nocheC5'], textos: ['niet_razon1', 'niet_razon6'], totalNotas: 16,
     comentario: ['Alex: Momias conceptuales. Como mi expediente: «perfil definitivo».', 'Alex: El mundo verdadero acaba siendo una fábula. ¿Y el yo verdadero?']
   },
   {
     id: 'sierra', titulo: 'Ortega · La doctrina del punto de vista', escena: 'sierra', capitulo: 4,
-    desde: ['nocheC4'], textos: ['orte_punto_vista'], totalNotas: 6,
+    desde: ['nocheC4', 'nocheC5'], textos: ['orte_punto_vista'], totalNotas: 6,
     comentario: ['Alex: La pintora y el pastor. Carla y yo en el mirador. El mismo valle, dos trozos.', 'Alex: La perspectiva no deforma: organiza. ATLAS, en cambio, te encierra en una.']
   },
   {
     id: 'feria', titulo: 'Ortega · Relativismo y racionalismo', escena: 'feria', capitulo: 4,
-    desde: ['nocheC4'], textos: ['orte_relativismo'], totalNotas: 6,
+    desde: ['nocheC4', 'nocheC5'], textos: ['orte_relativismo'], totalNotas: 6,
     comentario: ['Alex: Un espejo para cada cliente y una torre que lo ve todo desde ninguna parte.', 'Alex: ATLAS hace las dos cosas a la vez. Por eso cuesta tanto verlo.']
   },
   {
     id: 'casa', titulo: 'Ortega · Sobre la historia del ser', escena: 'casa', capitulo: 4,
-    desde: ['nocheC4'], textos: ['orte_ser'], totalNotas: 5,
+    desde: ['nocheC4', 'nocheC5'], textos: ['orte_ser'], totalNotas: 5,
     comentario: ['Alex: Descartes encerrado con su vela. Abrir la puerta era lo primero.', 'Alex: El mundo me es, y yo soy al mundo. Mi circunstancia, para bien y para mal.']
   }
 ];

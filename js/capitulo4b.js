@@ -392,7 +392,7 @@ class FinC4Scene extends PisoScene {
   salir() {
     this.irA('rotulo', {
       titulo: 'Fin del capítulo 4', subtitulo: 'La circunstancia',
-      despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 5 · La suma de perspectivas', subtitulo: 'Próximamente', despues: { escena: 'inicio' } } }
+      despues: { escena: 'rotulo', datos: { titulo: 'Capítulo 5', subtitulo: 'La suma de perspectivas', despues: { escena: 'cafeC5' } } }
     });
   }
 }
